@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Fast, 100% complete exhaustive LP enumeration of ALL avalanche-free Q 4-cycles
+"""Fixed, 100% complete exhaustive LP enumeration of ALL avalanche-free Q 4-cycles
 (s0 -> s1 -> s2 -> s3 -> s0, where Q(s) = -F_up(s)) for:
   b = (0, 0, 0), N = 3, C = C^T (strictly symmetric), symmetric drive [-U0, +U0],
   ferroelastic 3-state (-f_i < r_i < f_i).
 
-Exact symmetry reduction (zero loss of completeness):
-  - Cyclic time-shift (Z4)
-  - Global inversion s -> -s (Z2)
-  - Unit relabeling (S3)
-Exact LP prefix pruning + exact row deduplication + multiprocessing.
+CRITICAL FIX per docs/reaudit_T1a_v2.md §5:
+  - REMOVED the invalid Z2 (s -> -s) quotient on Q-cycles in low-field stable set L!
+    (Because R(s) = -s maps L to H, NOT L to L.)
+  - Keeps ONLY exact bijective symmetries of (L, F_up, parameter domain):
+    * Z4 cyclic time-shift of the 4-cycle (exact: same 4 inequalities)
+    * S3 unit relabeling (exact: simultaneous permutation of (r, f, C) is a bijection of parameter domain)
 """
 import numpy as np
 import time
+import json
 from itertools import product, permutations
 from multiprocessing import Pool, cpu_count
 import sys
@@ -24,6 +26,8 @@ from verify_witness import verify_3state
 
 PERMS = list(permutations(range(3)))
 C_MAP = {(0,1):6, (1,0):6, (0,2):7, (2,0):7, (1,2):8, (2,1):8}
+U0_V = (0,0,0,0,0,0,0,0,0,1)
+NEG_U0_V = (0,0,0,0,0,0,0,0,0,-1)
 
 def b0_thresh_up(unit, s):
     v = [0]*10
@@ -50,9 +54,6 @@ def b0_thresh_dn(unit, s):
 def vsub(a, b): return tuple(x - y for x, y in zip(a, b))
 def vneg(a): return tuple(-x for x in a)
 
-U0_V = (0,0,0,0,0,0,0,0,0,1)
-NEG_U0_V = (0,0,0,0,0,0,0,0,0,-1)
-
 def b0_add_stab(row_set, s, U_v):
     for u in range(3):
         if s[u] < 1: row_set.add(vsub(b0_thresh_up(u, s), U_v))
@@ -61,8 +62,8 @@ def b0_add_stab(row_set, s, U_v):
 def b0_base_set():
     s = {U0_V}
     for i in range(3):
-        v1 = [0]*10; v1[3+i] = 1; v1[i] = -1; s.add(tuple(v1)) # f_i - r_i > 0
-        v2 = [0]*10; v2[3+i] = 1; v2[i] = 1; s.add(tuple(v2))  # f_i + r_i > 0
+        v1 = [0]*10; v1[3+i] = 1; v1[i] = -1; s.add(tuple(v1))
+        v2 = [0]*10; v2[3+i] = 1; v2[i] = 1; s.add(tuple(v2))
     return s
 
 def sweep_rows_set(st_seq, mv_seq):
@@ -95,21 +96,18 @@ def gen_up3(s_start):
                 out.append(it); q.append(it)
     return out
 
-def canon_cycle4(cyc):
-    """Canonical representative of a directed 4-cycle under Z4 shift x Z2 inversion x S3 relabeling."""
+def canon_cycle4_NO_Z2(cyc):
+    """Exact canonical representative under Z4 cyclic shift x S3 unit relabeling ONLY (NO Z2!)."""
     best = None
-    for sign in (1, -1):
-        for p in PERMS:
-            mapped = tuple(tuple(sign * st[p[i]] for i in range(3)) for st in cyc)
-            # minimal rotation
-            for rot in range(4):
-                cand = mapped[rot:] + mapped[:rot]
-                if best is None or cand < best:
-                    best = cand
+    for p in PERMS:
+        mapped = tuple(tuple(st[p[i]] for i in range(3)) for st in cyc)
+        for rot in range(4):
+            cand = mapped[rot:] + mapped[:rot]
+            if best is None or cand < best:
+                best = cand
     return best
 
 def lp_check_set(row_set):
-    # Quick contradiction check: v and -v both in row_set or zero vector in row_set
     if (0,)*10 in row_set:
         return False, None, None
     for r in row_set:
@@ -118,7 +116,6 @@ def lp_check_set(row_set):
     A = np.array(list(row_set), dtype=np.float64)
     return lp_feasible(A)
 
-# Globals for worker pool
 G_BASE = None
 G_Q_EDGES = None
 
@@ -159,12 +156,10 @@ def worker_check_cycles(cycle_batch):
 
 
 def main():
-    global G_BASE, G_Q_EDGES
     t0 = time.time()
     all_s3 = list(product([-1, 0, 1], repeat=3))
     base = b0_base_set()
 
-    # Step 1: Feasible single Q-edges
     q_edges = {}
     q_adj = {s: set() for s in all_s3}
     n_paths = 0
@@ -179,8 +174,9 @@ def main():
                 n_paths += 1
     print(f"Step 1 ({time.time()-t0:.2f}s): {len(q_edges)} Q-edge pairs, {n_paths} feasible single paths.")
 
-    # Step 2: Enumerate ALL distinct canonical state-level 4-cycles under Z4 x Z2 x S3!
-    canon_cycles = set()
+    # Count raw Z4-only cycles AND exact (Z4 x S3) canonical cycles (NO Z2!)
+    z4_only = set()
+    z4_s3 = set()
     for s0 in all_s3:
         for s1 in q_adj[s0]:
             if s1 == s0: continue
@@ -189,13 +185,13 @@ def main():
                 for s3 in q_adj[s2]:
                     if s3 == s0 or s3 == s1 or s3 == s2: continue
                     if s0 in q_adj[s3]:
-                        canon_cycles.add(canon_cycle4((s0, s1, s2, s3)))
-    canon_list = sorted(canon_cycles)
-    print(f"Step 2 ({time.time()-t0:.2f}s): {len(canon_list)} canonical state-level Q 4-cycles (after exact Z4 x Z2 x S3 reduction).")
+                        cyc = (s0, s1, s2, s3)
+                        z4_only.add(min(cyc[r:] + cyc[:r] for r in range(4)))
+                        z4_s3.add(canon_cycle4_NO_Z2(cyc))
 
-    # Step 3: Parallel exact LP check across all canonical 4-cycles!
-    G_BASE = base
-    G_Q_EDGES = q_edges
+    canon_list = sorted(z4_s3)
+    print(f"Step 2 ({time.time()-t0:.2f}s): {len(z4_only)} Z4-distinct cycles -> {len(canon_list)} exact (Z4 x S3) canonical Q 4-cycles (NO Z2!).")
+
     n_workers = min(8, cpu_count())
     chunks = [canon_list[i::n_workers] for i in range(n_workers)]
     t1 = time.time()
@@ -209,16 +205,14 @@ def main():
 
     print(f"Step 3 ({time.time()-t1:.2f}s, {n_workers} cores):")
     print(f"  Total len-2 checked={tot2}, len-3 checked={tot3}, closed Q 4-cycles checked={tot4}")
-    print(f"  TOTAL SAT Q 4-CYCLES = {len(all_sat)}")
+    print(f"  TOTAL SAT Q 4-CYCLES (NO Z2 QUOTIENT) = {len(all_sat)}")
 
     if all_sat:
-        print("\n*** FALSIFIED! FOUND FEASIBLE b=0, N=3 STRICTLY SYMMETRIC, SYM-DRIVE T=2 (Q 4-CYCLE)! ***")
-        # Also test if ANY of them is purely superelastic (r_i > 0)!
+        print("\n*** IMPORTANT FALSIFICATION! FOUND FEASIBLE b=0, N=3 STRICTLY SYMMETRIC, SYM-DRIVE T=2 (Q 4-CYCLE)! ***")
         super_hits = 0
-        verified_any = False
-        for idx, item in enumerate(all_sat):
+        verified = False
+        for item in all_sat:
             s0, s1, s2, s3, p01, p12, p23, p30, x4 = item
-            # Check superelastic
             rs_all = base | sweep_rows_set(*p01) | sweep_rows_set(*p12) | sweep_rows_set(*p23) | sweep_rows_set(*p30)
             rs_sup = set(rs_all)
             for ri in range(3):
@@ -227,13 +221,12 @@ def main():
             if oks:
                 super_hits += 1
                 if super_hits == 1:
-                    print(f"  [PURELY SUPERELASTIC (r>0) T=2 ALSO EXISTS!] Q-cycle: {s0}->{s1}->{s2}->{s3}")
+                    print(f"  [PURELY SUPERELASTIC (r>0) b=0 T=2 EXISTS!] Q-cycle: {s0}->{s1}->{s2}->{s3}")
                     print(f"    r={np.round(xs[:3],4)}, f={np.round(xs[3:6],4)}, C_off={np.round(xs[6:9],4)}, U0={xs[9]:.4f}")
-            if not verified_any:
+            if not verified:
                 x = np.array(x4)
                 print(f"  First SAT Q-cycle: {s0} -> {s1} -> {s2} -> {s3} -> {s0}")
-                print(f"    P=Q^2 T=2 orbit: {s0} <-> {s2}  (is s2 == -s0? {s2 == tuple(-v for v in s0)})")
-                print(f"    raw LP x: r={np.round(x[:3],4)}, f={np.round(x[3:6],4)}, C_off={np.round(x[6:9],4)}, U0={x[9]:.4f}")
+                print(f"    P=Q^2 T=2 orbit: {s0} <-> {s2}")
                 for sc in [10, 50, 100, 1000]:
                     r_i = [int(round(v * sc)) for v in x[:3]]
                     f_i = [int(round(v * sc)) for v in x[3:6]]
@@ -253,16 +246,16 @@ def main():
                     }
                     try:
                         res = verify_3state(cand, verbose=False)
-                        print(f"    EXACT FRACTION INTEGER WITNESS VERIFIED (scale={sc}): r={r_i}, f={f_i}, C_off={c_i}, U0={U0_i}")
+                        print(f"    EXACT FRACTION WITNESS VERIFIED (scale={sc}): r={r_i}, f={f_i}, C_off={c_i}, U0={U0_i}")
                         print(f"      {res}")
-                        verified_any = True
+                        (PROJ / "witnesses" / "n3_ferroelastic_b0_symmetric_t2_robust.json").write_text(json.dumps(cand, indent=2) + "\n")
+                        verified = True
                         break
                     except AssertionError:
                         pass
-        print(f"  Summary: {len(all_sat)} total SAT ferroelastic Q 4-cycles, {super_hits} purely superelastic (r>0) Q 4-cycles.")
+        print(f"  Total ferroelastic SAT={len(all_sat)}, superelastic SAT={super_hits}")
     else:
-        print("\n>>> COMPLETE EXHAUSTIVE PROOF: ZERO AVALANCHE-FREE Q 4-CYCLES EXIST! <<<")
-        print("    b=0, N=3, strictly symmetric C=C^T, symmetric driving [-U0,+U0] STRICTLY FORBIDS avalanche-free T=2!")
+        print("\n>>> CONFIRMED WITHOUT Z2 QUOTIENT: ZERO AVALANCHE-FREE Q 4-CYCLES EXIST! <<<")
 
 if __name__ == "__main__":
     main()

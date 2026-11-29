@@ -1,0 +1,49 @@
+{
+  "id": "n3_ferroelastic_bnonzero_symdrive_t2_robust",
+  "model": "ferroelastic_3state",
+  "subclass": "ferroelastic_3state",
+  "coupling_class": "strict_symmetric",
+  "zero_bias": false,
+  "symmetric_drive": true,
+  "notes": "Exact field-shift of n3_tristate_symmetric_t2_robust to STRICTLY SYMMETRIC DRIVING [-130,+130], isolating nonzero bias b=[-50,-50,-70] as sufficient to unlock avalanche-free T=2 (impossible when b=0 under [-U0,+U0]).",
+  "b": [
+    -50,
+    -50,
+    -70
+  ],
+  "r": [
+    10,
+    -11,
+    20
+  ],
+  "f": [
+    50,
+    30,
+    30
+  ],
+  "C": [
+    [
+      0,
+      -60,
+      -80
+    ],
+    [
+      -60,
+      0,
+      -80
+    ],
+    [
+      -80,
+      -80,
+      0
+    ]
+  ],
+  "U_min": -130,
+  "U_max": 130,
+  "initial_state": [
+    -1,
+    -1,
+    -1
+  ],
+  "expected_period": 2
+}
