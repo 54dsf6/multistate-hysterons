@@ -1,0 +1,4 @@
+EDGE 201 {'raw_paths': 692, 'feasible_paths': 617} {'unique': 634, 'sat_exact': 604, 'unsat_exact': 30}
+CYCLES 1980 341
+RESULT (11843, 13806, 1713) 0 {'unique': 6180, 'sat_exact': 1794, 'unsat_exact': 4386} CacheInfo(hits=6864, misses=6180, maxsize=None, currsize=6180)
+T5 positive control [((1, -1, -1), (-1, 1, -1), 2), ((-1, 1, -1), (0, -1, 0), 2), ((0, -1, 0), (0, 0, -1), 2), ((0, 0, -1), (-1, 0, 1), 1), ((-1, 0, 1), (1, -1, -1), 1)] min row margin 1
