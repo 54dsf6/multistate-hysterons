@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+lean/.lake/
+.licenses/
+audit_round4_package.zip

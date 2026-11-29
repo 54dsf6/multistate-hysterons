@@ -1,0 +1,6 @@
+name = "MultistateHysterons"
+version = "0.1.0"
+defaultTargets = ["MultistateHysterons"]
+
+[[lean_lib]]
+name = "MultistateHysterons"

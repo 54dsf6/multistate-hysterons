@@ -1,0 +1,24 @@
+import MultistateHysterons
+
+#print axioms MultistateHysterons.lyapunov2_strict_descent_up
+#print axioms MultistateHysterons.lyapunov2_strict_descent_dn
+#print axioms MultistateHysterons.strict_descent_injective
+#print axioms MultistateHysterons.partial_relaxation_monotone_jump_up
+#print axioms MultistateHysterons.partial_relaxation_monotone_jump_dn
+#print axioms MultistateHysterons.oneD_periodic_T1
+#print axioms MultistateHysterons.stable_barrier_avalanche_le
+#print axioms MultistateHysterons.stable_barrier_avalanche_ge
+#print axioms MultistateHysterons.quadrant_crossing_obstruction
+#print axioms MultistateHysterons.theorem1a_branchA_on_domain
+#print axioms MultistateHysterons.theorem1a_branchA
+#print axioms MultistateHysterons.branchB_interleaving_invariance_up
+#print axioms MultistateHysterons.branchB_unidirectional_periodic_T1
+#print axioms MultistateHysterons.branchC_decoupled_periodic_T1
+#print axioms MultistateHysterons.theorem1a_universal_nogo
+#print axioms MultistateHysterons.Witnesses.T2b_superelastic_b0_symmetric_T5_verified
+#print axioms MultistateHysterons.Witnesses.T2a_ferroelastic_symmetric_T2_verified
+#print axioms MultistateHysterons.Witnesses.T2a_symdrive_bnonzero_T2_verified
+#print axioms MultistateHysterons.Witnesses.T2c_ferroelastic_b0_symmetric_T3_verified
+#print axioms MultistateHysterons.Witnesses.Q1_zero_event_verified
+#print axioms MultistateHysterons.Witnesses.Q2_zero_event_verified
+#print axioms MultistateHysterons.Witnesses.zero_margin_regression_rejected

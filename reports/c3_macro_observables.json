@@ -1,0 +1,2140 @@
+{
+  "traces": {
+    "n3_superelastic_b0_symmetric_t5_robust": {
+      "id": "n3_superelastic_b0_symmetric_t5_robust",
+      "period": 5,
+      "U_min": -10.0,
+      "U_max": 10.0,
+      "total_work_T_cycles_exact": "34",
+      "mean_dissipation_per_cycle": 6.8,
+      "minimal_periods": {
+        "S_lo": 5,
+        "fA_cycle_avg": 5,
+        "W_work": 5,
+        "loop_area_SdU": 5
+      },
+      "sequences": {
+        "S_lo": [
+          -1,
+          -1,
+          0,
+          -1,
+          -1
+        ],
+        "S_hi": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fA_cycle_avg": [
+          0.19166666666666668,
+          0.45,
+          0.15833333333333333,
+          0.375,
+          0.3416666666666667
+        ],
+        "W_work": [
+          13.0,
+          0.0,
+          15.0,
+          5.0,
+          1.0
+        ],
+        "loop_area_SdU": [
+          13.0,
+          10.0,
+          5.0,
+          5.0,
+          1.0
+        ]
+      },
+      "cycles": [
+        {
+          "cycle_index": 1,
+          "s_lo": [
+            1,
+            -1,
+            -1
+          ],
+          "s_hi": [
+            1,
+            -1,
+            1
+          ],
+          "s_next": [
+            0,
+            -1,
+            0
+          ],
+          "S_lo": -1,
+          "S_hi": 1,
+          "fA_lo": 0.0,
+          "fA_hi": 0.0,
+          "fA_cycle_avg": 0.19166666666666668,
+          "fA_cycle_avg_exact": "23/120",
+          "W_work_exact": "13",
+          "W_work": 13.0,
+          "loop_area_SdU_exact": "13",
+          "loop_area_SdU": 13.0,
+          "up_events": [
+            {
+              "U": 3.0,
+              "U_exact": "3",
+              "unit": 2,
+              "from": [
+                1,
+                -1,
+                -1
+              ],
+              "to": [
+                1,
+                -1,
+                0
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 8.0,
+              "U_exact": "8",
+              "unit": 2,
+              "from": [
+                1,
+                -1,
+                0
+              ],
+              "to": [
+                1,
+                -1,
+                1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 6.0,
+              "U_exact": "6",
+              "unit": 0,
+              "from": [
+                1,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                -1,
+                1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -8.0,
+              "U_exact": "-8",
+              "unit": 2,
+              "from": [
+                0,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                -1,
+                0
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            }
+          ]
+        },
+        {
+          "cycle_index": 2,
+          "s_lo": [
+            0,
+            -1,
+            0
+          ],
+          "s_hi": [
+            0,
+            0,
+            1
+          ],
+          "s_next": [
+            -1,
+            0,
+            1
+          ],
+          "S_lo": -1,
+          "S_hi": 1,
+          "fA_lo": 0.6666666666666666,
+          "fA_hi": 0.6666666666666666,
+          "fA_cycle_avg": 0.45,
+          "fA_cycle_avg_exact": "9/20",
+          "W_work_exact": "0",
+          "W_work": 0.0,
+          "loop_area_SdU_exact": "10",
+          "loop_area_SdU": 10.0,
+          "up_events": [
+            {
+              "U": -5.0,
+              "U_exact": "-5",
+              "unit": 2,
+              "from": [
+                0,
+                -1,
+                0
+              ],
+              "to": [
+                0,
+                -1,
+                1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 8.0,
+              "U_exact": "8",
+              "unit": 1,
+              "from": [
+                0,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                0,
+                1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 3.0,
+              "U_exact": "3",
+              "unit": 0,
+              "from": [
+                0,
+                0,
+                1
+              ],
+              "to": [
+                -1,
+                0,
+                1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            }
+          ]
+        },
+        {
+          "cycle_index": 3,
+          "s_lo": [
+            -1,
+            0,
+            1
+          ],
+          "s_hi": [
+            -1,
+            1,
+            1
+          ],
+          "s_next": [
+            -1,
+            1,
+            -1
+          ],
+          "S_lo": 0,
+          "S_hi": 1,
+          "fA_lo": 0.3333333333333333,
+          "fA_hi": 0.0,
+          "fA_cycle_avg": 0.15833333333333333,
+          "fA_cycle_avg_exact": "19/120",
+          "W_work_exact": "15",
+          "W_work": 15.0,
+          "loop_area_SdU_exact": "5",
+          "loop_area_SdU": 5.0,
+          "up_events": [
+            {
+              "U": 4.0,
+              "U_exact": "4",
+              "unit": 1,
+              "from": [
+                -1,
+                0,
+                1
+              ],
+              "to": [
+                -1,
+                1,
+                1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ],
+          "dn_events": [
+            {
+              "U": -3.0,
+              "U_exact": "-3",
+              "unit": 2,
+              "from": [
+                -1,
+                1,
+                1
+              ],
+              "to": [
+                -1,
+                1,
+                0
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -8.0,
+              "U_exact": "-8",
+              "unit": 2,
+              "from": [
+                -1,
+                1,
+                0
+              ],
+              "to": [
+                -1,
+                1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ]
+        },
+        {
+          "cycle_index": 4,
+          "s_lo": [
+            -1,
+            1,
+            -1
+          ],
+          "s_hi": [
+            0,
+            1,
+            0
+          ],
+          "s_next": [
+            0,
+            0,
+            -1
+          ],
+          "S_lo": -1,
+          "S_hi": 1,
+          "fA_lo": 0.0,
+          "fA_hi": 0.6666666666666666,
+          "fA_cycle_avg": 0.375,
+          "fA_cycle_avg_exact": "3/8",
+          "W_work_exact": "5",
+          "W_work": 5.0,
+          "loop_area_SdU_exact": "5",
+          "loop_area_SdU": 5.0,
+          "up_events": [
+            {
+              "U": -6.0,
+              "U_exact": "-6",
+              "unit": 0,
+              "from": [
+                -1,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                1,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 8.0,
+              "U_exact": "8",
+              "unit": 2,
+              "from": [
+                0,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                1,
+                0
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 5.0,
+              "U_exact": "5",
+              "unit": 2,
+              "from": [
+                0,
+                1,
+                0
+              ],
+              "to": [
+                0,
+                1,
+                -1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -8.0,
+              "U_exact": "-8",
+              "unit": 1,
+              "from": [
+                0,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                0,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            }
+          ]
+        },
+        {
+          "cycle_index": 5,
+          "s_lo": [
+            0,
+            0,
+            -1
+          ],
+          "s_hi": [
+            1,
+            0,
+            -1
+          ],
+          "s_next": [
+            1,
+            -1,
+            -1
+          ],
+          "S_lo": -1,
+          "S_hi": 0,
+          "fA_lo": 0.6666666666666666,
+          "fA_hi": 0.3333333333333333,
+          "fA_cycle_avg": 0.3416666666666667,
+          "fA_cycle_avg_exact": "41/120",
+          "W_work_exact": "1",
+          "W_work": 1.0,
+          "loop_area_SdU_exact": "1",
+          "loop_area_SdU": 1.0,
+          "up_events": [
+            {
+              "U": -3.0,
+              "U_exact": "-3",
+              "unit": 0,
+              "from": [
+                0,
+                0,
+                -1
+              ],
+              "to": [
+                1,
+                0,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            }
+          ],
+          "dn_events": [
+            {
+              "U": -4.0,
+              "U_exact": "-4",
+              "unit": 1,
+              "from": [
+                1,
+                0,
+                -1
+              ],
+              "to": [
+                1,
+                -1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "n3_superelastic_b0_st_venant_2d_lattice_t5_robust": {
+      "id": "n3_superelastic_b0_st_venant_2d_lattice_t5_robust",
+      "period": 5,
+      "U_min": -1380553.0,
+      "U_max": 1380553.0,
+      "total_work_T_cycles_exact": "3874000",
+      "mean_dissipation_per_cycle": 774800.0,
+      "minimal_periods": {
+        "S_lo": 5,
+        "fA_cycle_avg": 5,
+        "W_work": 5,
+        "loop_area_SdU": 5
+      },
+      "sequences": {
+        "S_lo": [
+          -1,
+          -1,
+          0,
+          -1,
+          -1
+        ],
+        "S_hi": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fA_cycle_avg": [
+          0.18611062620075675,
+          0.46322657176749704,
+          0.15098756319629406,
+          0.379300118623962,
+          0.34417705561949935
+        ],
+        "W_work": [
+          1560197.0,
+          -107447.0,
+          1730015.0,
+          511591.0,
+          179644.0
+        ],
+        "loop_area_SdU": [
+          1560197.0,
+          1273106.0,
+          349462.0,
+          511591.0,
+          179644.0
+        ]
+      },
+      "cycles": [
+        {
+          "cycle_index": 1,
+          "s_lo": [
+            1,
+            -1,
+            -1
+          ],
+          "s_hi": [
+            1,
+            -1,
+            1
+          ],
+          "s_next": [
+            0,
+            -1,
+            0
+          ],
+          "S_lo": -1,
+          "S_hi": 1,
+          "fA_lo": 0.0,
+          "fA_hi": 0.0,
+          "fA_cycle_avg": 0.18611062620075675,
+          "fA_cycle_avg_exact": "3083227/16566636",
+          "W_work_exact": "1560197",
+          "W_work": 1560197.0,
+          "loop_area_SdU_exact": "1560197",
+          "loop_area_SdU": 1560197.0,
+          "up_events": [
+            {
+              "U": 304606.0,
+              "U_exact": "304606",
+              "unit": 2,
+              "from": [
+                1,
+                -1,
+                -1
+              ],
+              "to": [
+                1,
+                -1,
+                0
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 941159.0,
+              "U_exact": "941159",
+              "unit": 2,
+              "from": [
+                1,
+                -1,
+                0
+              ],
+              "to": [
+                1,
+                -1,
+                1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 761515.0,
+              "U_exact": "761515",
+              "unit": 0,
+              "from": [
+                1,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                -1,
+                1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -1075947.0,
+              "U_exact": "-1075947",
+              "unit": 2,
+              "from": [
+                0,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                -1,
+                0
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            }
+          ]
+        },
+        {
+          "cycle_index": 2,
+          "s_lo": [
+            0,
+            -1,
+            0
+          ],
+          "s_hi": [
+            0,
+            0,
+            1
+          ],
+          "s_next": [
+            -1,
+            0,
+            1
+          ],
+          "S_lo": -1,
+          "S_hi": 1,
+          "fA_lo": 0.6666666666666666,
+          "fA_hi": 0.6666666666666666,
+          "fA_cycle_avg": 0.46322657176749704,
+          "fA_cycle_avg_exact": "781/1686",
+          "W_work_exact": "-107447",
+          "W_work": -107447.0,
+          "loop_area_SdU_exact": "1273106",
+          "loop_area_SdU": 1273106.0,
+          "up_events": [
+            {
+              "U": -744000.0,
+              "U_exact": "-744000",
+              "unit": 2,
+              "from": [
+                0,
+                -1,
+                0
+              ],
+              "to": [
+                0,
+                -1,
+                1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 941159.0,
+              "U_exact": "941159",
+              "unit": 1,
+              "from": [
+                0,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                0,
+                1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 304606.0,
+              "U_exact": "304606",
+              "unit": 0,
+              "from": [
+                0,
+                0,
+                1
+              ],
+              "to": [
+                -1,
+                0,
+                1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            }
+          ]
+        },
+        {
+          "cycle_index": 3,
+          "s_lo": [
+            -1,
+            0,
+            1
+          ],
+          "s_hi": [
+            -1,
+            1,
+            1
+          ],
+          "s_next": [
+            -1,
+            1,
+            -1
+          ],
+          "S_lo": 0,
+          "S_hi": 1,
+          "fA_lo": 0.3333333333333333,
+          "fA_hi": 0.0,
+          "fA_cycle_avg": 0.15098756319629406,
+          "fA_cycle_avg_exact": "625339/4141659",
+          "W_work_exact": "1730015",
+          "W_work": 1730015.0,
+          "loop_area_SdU_exact": "349462",
+          "loop_area_SdU": 349462.0,
+          "up_events": [
+            {
+              "U": 484250.0,
+              "U_exact": "484250",
+              "unit": 1,
+              "from": [
+                -1,
+                0,
+                1
+              ],
+              "to": [
+                -1,
+                1,
+                1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ],
+          "dn_events": [
+            {
+              "U": -304606.0,
+              "U_exact": "-304606",
+              "unit": 2,
+              "from": [
+                -1,
+                1,
+                1
+              ],
+              "to": [
+                -1,
+                1,
+                0
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -941159.0,
+              "U_exact": "-941159",
+              "unit": 2,
+              "from": [
+                -1,
+                1,
+                0
+              ],
+              "to": [
+                -1,
+                1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ]
+        },
+        {
+          "cycle_index": 4,
+          "s_lo": [
+            -1,
+            1,
+            -1
+          ],
+          "s_hi": [
+            0,
+            1,
+            0
+          ],
+          "s_next": [
+            0,
+            0,
+            -1
+          ],
+          "S_lo": -1,
+          "S_hi": 1,
+          "fA_lo": 0.0,
+          "fA_hi": 0.6666666666666666,
+          "fA_cycle_avg": 0.379300118623962,
+          "fA_cycle_avg_exact": "1279/3372",
+          "W_work_exact": "511591",
+          "W_work": 511591.0,
+          "loop_area_SdU_exact": "511591",
+          "loop_area_SdU": 511591.0,
+          "up_events": [
+            {
+              "U": -761515.0,
+              "U_exact": "-761515",
+              "unit": 0,
+              "from": [
+                -1,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                1,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 1075947.0,
+              "U_exact": "1075947",
+              "unit": 2,
+              "from": [
+                0,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                1,
+                0
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 744000.0,
+              "U_exact": "744000",
+              "unit": 2,
+              "from": [
+                0,
+                1,
+                0
+              ],
+              "to": [
+                0,
+                1,
+                -1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -941159.0,
+              "U_exact": "-941159",
+              "unit": 1,
+              "from": [
+                0,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                0,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            }
+          ]
+        },
+        {
+          "cycle_index": 5,
+          "s_lo": [
+            0,
+            0,
+            -1
+          ],
+          "s_hi": [
+            1,
+            0,
+            -1
+          ],
+          "s_next": [
+            1,
+            -1,
+            -1
+          ],
+          "S_lo": -1,
+          "S_hi": 0,
+          "fA_lo": 0.6666666666666666,
+          "fA_hi": 0.3333333333333333,
+          "fA_cycle_avg": 0.34417705561949935,
+          "fA_cycle_avg_exact": "1425464/4141659",
+          "W_work_exact": "179644",
+          "W_work": 179644.0,
+          "loop_area_SdU_exact": "179644",
+          "loop_area_SdU": 179644.0,
+          "up_events": [
+            {
+              "U": -304606.0,
+              "U_exact": "-304606",
+              "unit": 0,
+              "from": [
+                0,
+                0,
+                -1
+              ],
+              "to": [
+                1,
+                0,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            }
+          ],
+          "dn_events": [
+            {
+              "U": -484250.0,
+              "U_exact": "-484250",
+              "unit": 1,
+              "from": [
+                1,
+                0,
+                -1
+              ],
+              "to": [
+                1,
+                -1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "n3_ferroelastic_bnonzero_symdrive_t2_robust": {
+      "id": "n3_ferroelastic_bnonzero_symdrive_t2_robust",
+      "period": 2,
+      "U_min": -130.0,
+      "U_max": 130.0,
+      "total_work_T_cycles_exact": "222",
+      "mean_dissipation_per_cycle": 111.0,
+      "minimal_periods": {
+        "S_lo": 2,
+        "fA_cycle_avg": 2,
+        "W_work": 2,
+        "loop_area_SdU": 2
+      },
+      "sequences": {
+        "S_lo": [
+          -3,
+          -2
+        ],
+        "S_hi": [
+          1,
+          1
+        ],
+        "fA_cycle_avg": [
+          0.1346153846153846,
+          0.12051282051282051
+        ],
+        "W_work": [
+          -40.0,
+          262.0
+        ],
+        "loop_area_SdU": [
+          90.0,
+          132.0
+        ]
+      },
+      "cycles": [
+        {
+          "cycle_index": 1,
+          "s_lo": [
+            -1,
+            -1,
+            -1
+          ],
+          "s_hi": [
+            1,
+            -1,
+            1
+          ],
+          "s_next": [
+            0,
+            -1,
+            -1
+          ],
+          "S_lo": -3,
+          "S_hi": 1,
+          "fA_lo": 0.0,
+          "fA_hi": 0.0,
+          "fA_cycle_avg": 0.1346153846153846,
+          "fA_cycle_avg_exact": "7/52",
+          "W_work_exact": "-40",
+          "W_work": -40.0,
+          "loop_area_SdU_exact": "90",
+          "loop_area_SdU": 90.0,
+          "up_events": [
+            {
+              "U": -110.0,
+              "U_exact": "-110",
+              "unit": 2,
+              "from": [
+                -1,
+                -1,
+                -1
+              ],
+              "to": [
+                -1,
+                -1,
+                0
+              ],
+              "S_before": -3,
+              "S_after": -2,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -60.0,
+              "U_exact": "-60",
+              "unit": 2,
+              "from": [
+                -1,
+                -1,
+                0
+              ],
+              "to": [
+                -1,
+                -1,
+                1
+              ],
+              "S_before": -2,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": 60.0,
+              "U_exact": "60",
+              "unit": 0,
+              "from": [
+                -1,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                -1,
+                1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 120.0,
+              "U_exact": "120",
+              "unit": 0,
+              "from": [
+                0,
+                -1,
+                1
+              ],
+              "to": [
+                1,
+                -1,
+                1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 90.0,
+              "U_exact": "90",
+              "unit": 2,
+              "from": [
+                1,
+                -1,
+                1
+              ],
+              "to": [
+                1,
+                -1,
+                0
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 40.0,
+              "U_exact": "40",
+              "unit": 2,
+              "from": [
+                1,
+                -1,
+                0
+              ],
+              "to": [
+                1,
+                -1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": -80.0,
+              "U_exact": "-80",
+              "unit": 0,
+              "from": [
+                1,
+                -1,
+                -1
+              ],
+              "to": [
+                0,
+                -1,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": -2,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            }
+          ]
+        },
+        {
+          "cycle_index": 2,
+          "s_lo": [
+            0,
+            -1,
+            -1
+          ],
+          "s_hi": [
+            1,
+            1,
+            -1
+          ],
+          "s_next": [
+            -1,
+            -1,
+            -1
+          ],
+          "S_lo": -2,
+          "S_hi": 1,
+          "fA_lo": 0.3333333333333333,
+          "fA_hi": 0.0,
+          "fA_cycle_avg": 0.12051282051282051,
+          "fA_cycle_avg_exact": "47/390",
+          "W_work_exact": "262",
+          "W_work": 262.0,
+          "loop_area_SdU_exact": "132",
+          "loop_area_SdU": 132.0,
+          "up_events": [
+            {
+              "U": -40.0,
+              "U_exact": "-40",
+              "unit": 0,
+              "from": [
+                0,
+                -1,
+                -1
+              ],
+              "to": [
+                1,
+                -1,
+                -1
+              ],
+              "S_before": -2,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": 41.0,
+              "U_exact": "41",
+              "unit": 1,
+              "from": [
+                1,
+                -1,
+                -1
+              ],
+              "to": [
+                1,
+                0,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 60.0,
+              "U_exact": "60",
+              "unit": 1,
+              "from": [
+                1,
+                0,
+                -1
+              ],
+              "to": [
+                1,
+                1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 40.0,
+              "U_exact": "40",
+              "unit": 0,
+              "from": [
+                1,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                1,
+                -1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -20.0,
+              "U_exact": "-20",
+              "unit": 0,
+              "from": [
+                0,
+                1,
+                -1
+              ],
+              "to": [
+                -1,
+                1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": -101.0,
+              "U_exact": "-101",
+              "unit": 1,
+              "from": [
+                -1,
+                1,
+                -1
+              ],
+              "to": [
+                -1,
+                0,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": -2,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -120.0,
+              "U_exact": "-120",
+              "unit": 1,
+              "from": [
+                -1,
+                0,
+                -1
+              ],
+              "to": [
+                -1,
+                -1,
+                -1
+              ],
+              "S_before": -2,
+              "S_after": -3,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "n3_ferroelastic_b0_symmetric_t3_robust": {
+      "id": "n3_ferroelastic_b0_symmetric_t3_robust",
+      "period": 3,
+      "U_min": -28.0,
+      "U_max": 28.0,
+      "total_work_T_cycles_exact": "96",
+      "mean_dissipation_per_cycle": 32.0,
+      "minimal_periods": {
+        "S_lo": 1,
+        "fA_cycle_avg": 3,
+        "W_work": 3,
+        "loop_area_SdU": 3
+      },
+      "sequences": {
+        "S_lo": [
+          -2,
+          -2,
+          -2
+        ],
+        "S_hi": [
+          2,
+          2,
+          2
+        ],
+        "fA_cycle_avg": [
+          0.16964285714285715,
+          0.2916666666666667,
+          0.22916666666666666
+        ],
+        "W_work": [
+          33.0,
+          26.0,
+          37.0
+        ],
+        "loop_area_SdU": [
+          33.0,
+          26.0,
+          37.0
+        ]
+      },
+      "cycles": [
+        {
+          "cycle_index": 1,
+          "s_lo": [
+            -1,
+            0,
+            -1
+          ],
+          "s_hi": [
+            0,
+            1,
+            1
+          ],
+          "s_next": [
+            -1,
+            -1,
+            0
+          ],
+          "S_lo": -2,
+          "S_hi": 2,
+          "fA_lo": 0.3333333333333333,
+          "fA_hi": 0.3333333333333333,
+          "fA_cycle_avg": 0.16964285714285715,
+          "fA_cycle_avg_exact": "19/112",
+          "W_work_exact": "33",
+          "W_work": 33.0,
+          "loop_area_SdU_exact": "33",
+          "loop_area_SdU": 33.0,
+          "up_events": [
+            {
+              "U": -24.0,
+              "U_exact": "-24",
+              "unit": 1,
+              "from": [
+                -1,
+                0,
+                -1
+              ],
+              "to": [
+                -1,
+                1,
+                -1
+              ],
+              "S_before": -2,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": 0.0,
+              "U_exact": "0",
+              "unit": 0,
+              "from": [
+                -1,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                1,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 14.0,
+              "U_exact": "14",
+              "unit": 2,
+              "from": [
+                0,
+                1,
+                -1
+              ],
+              "to": [
+                0,
+                1,
+                0
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            },
+            {
+              "U": 21.0,
+              "U_exact": "21",
+              "unit": 2,
+              "from": [
+                0,
+                1,
+                0
+              ],
+              "to": [
+                0,
+                1,
+                1
+              ],
+              "S_before": 1,
+              "S_after": 2,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 16.0,
+              "U_exact": "16",
+              "unit": 0,
+              "from": [
+                0,
+                1,
+                1
+              ],
+              "to": [
+                -1,
+                1,
+                1
+              ],
+              "S_before": 2,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": -3.0,
+              "U_exact": "-3",
+              "unit": 1,
+              "from": [
+                -1,
+                1,
+                1
+              ],
+              "to": [
+                -1,
+                0,
+                1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -8.0,
+              "U_exact": "-8",
+              "unit": 1,
+              "from": [
+                -1,
+                0,
+                1
+              ],
+              "to": [
+                -1,
+                -1,
+                1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": -27.0,
+              "U_exact": "-27",
+              "unit": 2,
+              "from": [
+                -1,
+                -1,
+                1
+              ],
+              "to": [
+                -1,
+                -1,
+                0
+              ],
+              "S_before": -1,
+              "S_after": -2,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            }
+          ]
+        },
+        {
+          "cycle_index": 2,
+          "s_lo": [
+            -1,
+            -1,
+            0
+          ],
+          "s_hi": [
+            1,
+            0,
+            1
+          ],
+          "s_next": [
+            0,
+            -1,
+            -1
+          ],
+          "S_lo": -2,
+          "S_hi": 2,
+          "fA_lo": 0.3333333333333333,
+          "fA_hi": 0.3333333333333333,
+          "fA_cycle_avg": 0.2916666666666667,
+          "fA_cycle_avg_exact": "7/24",
+          "W_work_exact": "26",
+          "W_work": 26.0,
+          "loop_area_SdU_exact": "26",
+          "loop_area_SdU": 26.0,
+          "up_events": [
+            {
+              "U": -19.0,
+              "U_exact": "-19",
+              "unit": 0,
+              "from": [
+                -1,
+                -1,
+                0
+              ],
+              "to": [
+                0,
+                -1,
+                0
+              ],
+              "S_before": -2,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            },
+            {
+              "U": -3.0,
+              "U_exact": "-3",
+              "unit": 0,
+              "from": [
+                0,
+                -1,
+                0
+              ],
+              "to": [
+                1,
+                -1,
+                0
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 12.0,
+              "U_exact": "12",
+              "unit": 2,
+              "from": [
+                1,
+                -1,
+                0
+              ],
+              "to": [
+                1,
+                -1,
+                1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": 25.0,
+              "U_exact": "25",
+              "unit": 1,
+              "from": [
+                1,
+                -1,
+                1
+              ],
+              "to": [
+                1,
+                0,
+                1
+              ],
+              "S_before": 1,
+              "S_after": 2,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 24.0,
+              "U_exact": "24",
+              "unit": 1,
+              "from": [
+                1,
+                0,
+                1
+              ],
+              "to": [
+                1,
+                -1,
+                1
+              ],
+              "S_before": 2,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": 0.0,
+              "U_exact": "0",
+              "unit": 0,
+              "from": [
+                1,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                -1,
+                1
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -14.0,
+              "U_exact": "-14",
+              "unit": 2,
+              "from": [
+                0,
+                -1,
+                1
+              ],
+              "to": [
+                0,
+                -1,
+                0
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            },
+            {
+              "U": -21.0,
+              "U_exact": "-21",
+              "unit": 2,
+              "from": [
+                0,
+                -1,
+                0
+              ],
+              "to": [
+                0,
+                -1,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": -2,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            }
+          ]
+        },
+        {
+          "cycle_index": 3,
+          "s_lo": [
+            0,
+            -1,
+            -1
+          ],
+          "s_hi": [
+            1,
+            1,
+            0
+          ],
+          "s_next": [
+            -1,
+            0,
+            -1
+          ],
+          "S_lo": -2,
+          "S_hi": 2,
+          "fA_lo": 0.3333333333333333,
+          "fA_hi": 0.3333333333333333,
+          "fA_cycle_avg": 0.22916666666666666,
+          "fA_cycle_avg_exact": "11/48",
+          "W_work_exact": "37",
+          "W_work": 37.0,
+          "loop_area_SdU_exact": "37",
+          "loop_area_SdU": 37.0,
+          "up_events": [
+            {
+              "U": -16.0,
+              "U_exact": "-16",
+              "unit": 0,
+              "from": [
+                0,
+                -1,
+                -1
+              ],
+              "to": [
+                1,
+                -1,
+                -1
+              ],
+              "S_before": -2,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": 3.0,
+              "U_exact": "3",
+              "unit": 1,
+              "from": [
+                1,
+                -1,
+                -1
+              ],
+              "to": [
+                1,
+                0,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": 0,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": 8.0,
+              "U_exact": "8",
+              "unit": 1,
+              "from": [
+                1,
+                0,
+                -1
+              ],
+              "to": [
+                1,
+                1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": 27.0,
+              "U_exact": "27",
+              "unit": 2,
+              "from": [
+                1,
+                1,
+                -1
+              ],
+              "to": [
+                1,
+                1,
+                0
+              ],
+              "S_before": 1,
+              "S_after": 2,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            }
+          ],
+          "dn_events": [
+            {
+              "U": 19.0,
+              "U_exact": "19",
+              "unit": 0,
+              "from": [
+                1,
+                1,
+                0
+              ],
+              "to": [
+                0,
+                1,
+                0
+              ],
+              "S_before": 2,
+              "S_after": 1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.6666666666666666
+            },
+            {
+              "U": 3.0,
+              "U_exact": "3",
+              "unit": 0,
+              "from": [
+                0,
+                1,
+                0
+              ],
+              "to": [
+                -1,
+                1,
+                0
+              ],
+              "S_before": 1,
+              "S_after": 0,
+              "fA_before": 0.6666666666666666,
+              "fA_after": 0.3333333333333333
+            },
+            {
+              "U": -12.0,
+              "U_exact": "-12",
+              "unit": 2,
+              "from": [
+                -1,
+                1,
+                0
+              ],
+              "to": [
+                -1,
+                1,
+                -1
+              ],
+              "S_before": 0,
+              "S_after": -1,
+              "fA_before": 0.3333333333333333,
+              "fA_after": 0.0
+            },
+            {
+              "U": -25.0,
+              "U_exact": "-25",
+              "unit": 1,
+              "from": [
+                -1,
+                1,
+                -1
+              ],
+              "to": [
+                -1,
+                0,
+                -1
+              ],
+              "S_before": -1,
+              "S_after": -2,
+              "fA_before": 0.0,
+              "fA_after": 0.3333333333333333
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "robustness_t2b": [
+    {
+      "sigma": 0.005,
+      "survival_prob": 1.0
+    },
+    {
+      "sigma": 0.01,
+      "survival_prob": 1.0
+    },
+    {
+      "sigma": 0.02,
+      "survival_prob": 0.9505
+    },
+    {
+      "sigma": 0.03,
+      "survival_prob": 0.7845
+    },
+    {
+      "sigma": 0.04,
+      "survival_prob": 0.605
+    },
+    {
+      "sigma": 0.05,
+      "survival_prob": 0.447
+    },
+    {
+      "sigma": 0.07,
+      "survival_prob": 0.226
+    },
+    {
+      "sigma": 0.1,
+      "survival_prob": 0.0925
+    },
+    {
+      "sigma": 0.12,
+      "survival_prob": 0.045
+    },
+    {
+      "sigma": 0.15,
+      "survival_prob": 0.0215
+    }
+  ],
+  "robustness_st_venant_2d": [
+    {
+      "sigma": 0.005,
+      "survival_prob": 1.0
+    },
+    {
+      "sigma": 0.01,
+      "survival_prob": 1.0
+    },
+    {
+      "sigma": 0.02,
+      "survival_prob": 0.968
+    },
+    {
+      "sigma": 0.03,
+      "survival_prob": 0.7945
+    },
+    {
+      "sigma": 0.04,
+      "survival_prob": 0.56
+    },
+    {
+      "sigma": 0.05,
+      "survival_prob": 0.3645
+    },
+    {
+      "sigma": 0.07,
+      "survival_prob": 0.1715
+    },
+    {
+      "sigma": 0.1,
+      "survival_prob": 0.062
+    },
+    {
+      "sigma": 0.12,
+      "survival_prob": 0.0325
+    },
+    {
+      "sigma": 0.15,
+      "survival_prob": 0.009
+    }
+  ],
+  "ensemble_analysis_loop_area": {
+    "single_cluster_f_over_5_amp": 2.3858327827825407,
+    "rows": [
+      {
+        "M": 1,
+        "sync_amp": 2.3858327827825407,
+        "partial_25pct_amp": 2.3858327827825407,
+        "dephased_rms_amp": 2.3858327827825407,
+        "dephased_theory_amp": 2.3858327827825407
+      },
+      {
+        "M": 3,
+        "sync_amp": 2.3858327827825407,
+        "partial_25pct_amp": 1.4692715523674063,
+        "dephased_rms_amp": 1.3627955798804878,
+        "dephased_theory_amp": 1.3774611993809338
+      },
+      {
+        "M": 10,
+        "sync_amp": 2.3858327827825407,
+        "partial_25pct_amp": 0.9533295592134704,
+        "dephased_rms_amp": 0.7526833286441028,
+        "dephased_theory_amp": 0.7544665709890586
+      },
+      {
+        "M": 30,
+        "sync_amp": 2.3858327827825407,
+        "partial_25pct_amp": 0.7360419565630272,
+        "dephased_rms_amp": 0.4411550536868448,
+        "dephased_theory_amp": 0.4355914778551069
+      },
+      {
+        "M": 100,
+        "sync_amp": 2.3858327827825407,
+        "partial_25pct_amp": 0.6357975126252209,
+        "dephased_rms_amp": 0.24139227550172912,
+        "dephased_theory_amp": 0.23858327827825407
+      },
+      {
+        "M": 300,
+        "sync_amp": 2.3858327827825407,
+        "partial_25pct_amp": 0.6093144329743806,
+        "dephased_rms_amp": 0.13760660056448193,
+        "dephased_theory_amp": 0.13774611993809338
+      },
+      {
+        "M": 1000,
+        "sync_amp": 2.3858327827825407,
+        "partial_25pct_amp": 0.6010543039275054,
+        "dephased_rms_amp": 0.07540252171362082,
+        "dephased_theory_amp": 0.07544665709890587
+      }
+    ]
+  },
+  "elapsed_sec": 3.46
+}

@@ -1,0 +1,69 @@
+{
+  "id": "n3_superelastic_b0_st_venant_2d_lattice_t5_robust",
+  "model": "ferroelastic_3state",
+  "subclass": "superelastic_3state",
+  "coupling_class": "strict_symmetric",
+  "zero_bias": true,
+  "symmetric_drive": true,
+  "physical_kernel": "2D St. Venant compatibility U(r) = A0 * cos(4*theta) / r^2",
+  "lattice_positions_2d": [
+    [
+      0,
+      0
+    ],
+    [
+      -4,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "exact_kernel_couplings_over_A0": [
+    "-161/4913",
+    "-7/250",
+    "-1/49"
+  ],
+  "notes": "Exact 2D St. Venant crystal-lattice realization of T2b (T=5, b=0, purely superelastic r_i>0): positions [(0, 0), (-4, 1), (3, 1)] yield exact rational ratios C_ij = -A0 * cos(4*theta_ij)/r_ij^2 = [-1972250, -1685159, -1228250].",
+  "b": [
+    0,
+    0,
+    0
+  ],
+  "r": [
+    1048606,
+    287091,
+    152303
+  ],
+  "f": [
+    1380553,
+    1228250,
+    484250
+  ],
+  "C": [
+    [
+      0,
+      -1972250,
+      -1685159
+    ],
+    [
+      -1972250,
+      0,
+      -1228250
+    ],
+    [
+      -1685159,
+      -1228250,
+      0
+    ]
+  ],
+  "U_min": -1380553,
+  "U_max": 1380553,
+  "initial_state": [
+    1,
+    -1,
+    -1
+  ],
+  "expected_period": 5
+}

@@ -1,0 +1,49 @@
+{
+  "bundle": "T1c_N2_arbitrary_coupling_3state_4threshold_avalanche_free_all_T2_to_9",
+  "version": "1.0",
+  "created_utc": "2026-11-29T06:15:31Z",
+  "model_contract": "MODEL_SPEC.md v1.2",
+  "parameter_vector": [
+    "d10",
+    "a10",
+    "d11",
+    "a11",
+    "d20",
+    "a20",
+    "d21",
+    "a21",
+    "C12",
+    "C21",
+    "Umin",
+    "Umax"
+  ],
+  "domain_constraints": "S_i={-1,0,+1}, d_{i,k} < a_{i,k}, Umin < Umax, ARBITRARY C12, C21 in R (unrestricted sign; no reliance on T1a), arbitrary biases absorbed into thresholds, strict positive-margin avalanche-free",
+  "symmetries_quotiented": [
+    "Z_T cyclic shift (canonical min starting state s0)"
+  ],
+  "enumeration_counts": {
+    "feasible_1cycle_pairs": 62,
+    "feasible_1cycle_segments": 324,
+    "closed_cycles_checked_by_T": {
+      "2": 1456,
+      "3": 340
+    },
+    "sat_cycles_by_T": {},
+    "total_sat": 0
+  },
+  "certificate_counts": {
+    "total_unique_systems": 6737,
+    "sat_exact_primal_int": 510,
+    "unsat_farkas_gordan": 118,
+    "unsat_zero_row": 0,
+    "unsat_opposite_rows": 6109,
+    "cache_hits": 1628
+  },
+  "files": {
+    "n2_tristate_certificates.jsonl.gz": {
+      "sha256": "3309908673dc7623b41b92bf07f0c2cdf09ec755381c92370b6a96d6518e80d2",
+      "size_bytes": 884658
+    }
+  },
+  "elapsed_sec": 2.12
+}

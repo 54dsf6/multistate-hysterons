@@ -1,0 +1,134 @@
+{
+  "bundle": "T3_FULL_all_periods_b0_N3_strict_symmetric_symdrive_avalanche_free",
+  "version": "1.0",
+  "created_utc": "2026-11-29T06:25:23Z",
+  "model_contract": "MODEL_SPEC.md v1.2",
+  "parameter_vector": [
+    "r0",
+    "r1",
+    "r2",
+    "f0",
+    "f1",
+    "f2",
+    "C12",
+    "C13",
+    "C23",
+    "U0"
+  ],
+  "domain_constraints": "U0 > 0, -f_i < r_i < f_i (ferroelastic_3state), b=(0,0,0), C=C^T, drive=[-U0,+U0], strict positive-margin avalanche-free",
+  "symmetries_quotiented": [
+    "Lossless (Z_k x S3) canonical minimum vertex: s0[0]<=s0[1]<=s0[2], every other vertex v satisfies sorted(v)>=s0 and v>s0 (NO Z2 quotient)"
+  ],
+  "theorem_certified": {
+    "max_feasible_canonical_cycle_prefix_vertices": 7,
+    "max_feasible_canonical_cycle_prefix_note": "Bounds canonicalized simple-cycle DFS prefixes (proving no simple Q-cycle of length >= 8 exists); does NOT by itself bound arbitrary non-periodic open paths/transients.",
+    "achievable_minimal_Q_periods": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "achievable_minimal_Poincare_periods_T": [
+      1,
+      3,
+      5
+    ],
+    "all_even_Poincare_periods_forbidden": true,
+    "exact_global_ceiling_T_max": 5
+  },
+  "achievability_witnesses_Q1_Q2": {
+    "Q1_zero_event": {
+      "state": [
+        0,
+        0,
+        0
+      ],
+      "x_int": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        1
+      ],
+      "min_endpoint_margin": 2
+    },
+    "Q2_zero_event": {
+      "state": [
+        1,
+        -1,
+        0
+      ],
+      "x_int": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        -4,
+        0,
+        0,
+        1
+      ],
+      "min_endpoint_margin": 2
+    }
+  },
+  "enumeration_counts": {
+    "raw_non_self_paths": 692,
+    "feasible_single_paths": 617,
+    "feasible_prefix_nodes_by_depth": {
+      "2": 251,
+      "3": 3276,
+      "4": 1480,
+      "5": 716,
+      "6": 166,
+      "7": 10
+    },
+    "closed_cycles_checked_by_k": {
+      "3": 1178,
+      "4": 62,
+      "5": 88
+    },
+    "sat_cycles_by_k": {
+      "3": 148,
+      "5": 26
+    },
+    "on_demand_pair_prunes": 141952,
+    "prefix_prunes": 8254
+  },
+  "certificate_counts": {
+    "total_unique_systems": 60971,
+    "sat_exact_primal_int": 20013,
+    "unsat_farkas_gordan": 22627,
+    "unsat_zero_row": 0,
+    "unsat_opposite_rows": 18331
+  },
+  "positive_control_T2b_Q5": {
+    "x_int": [
+      7,
+      1,
+      1,
+      10,
+      9,
+      4,
+      -14,
+      -13,
+      -9,
+      10
+    ],
+    "n_rows": 64,
+    "min_row_margin": 1
+  },
+  "files": {
+    "t3_full_certificates.jsonl.gz": {
+      "sha256": "b776f2be02f9be57a12ef31dba2388990a262521114ead82c6ee5c0bd1e06cbe",
+      "size_bytes": 12241404
+    }
+  },
+  "elapsed_sec": 55.85
+}

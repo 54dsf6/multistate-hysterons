@@ -1,0 +1,65 @@
+{
+  "bundle": "T3_Q4_b0_N3_strict_symmetric_symdrive_avalanche_free",
+  "version": "1.0",
+  "created_utc": "2026-11-29T06:15:29Z",
+  "model_contract": "MODEL_SPEC.md v1.2",
+  "parameter_vector": [
+    "r0",
+    "r1",
+    "r2",
+    "f0",
+    "f1",
+    "f2",
+    "C12",
+    "C13",
+    "C23",
+    "U0"
+  ],
+  "domain_constraints": "U0 > 0, -f_i < r_i < f_i (ferroelastic_3state), b=(0,0,0), C=C^T, drive=[-U0,+U0], strict positive-margin avalanche-free",
+  "symmetries_quotiented": [
+    "Z4 cyclic shift",
+    "S3 unit relabeling (NO Z2 quotient)"
+  ],
+  "enumeration_counts": {
+    "raw_non_self_paths": 692,
+    "feasible_single_paths": 617,
+    "feasible_q_edge_pairs": 201,
+    "z4_distinct_cycles": 1980,
+    "z4_x_s3_canonical_cycles": 341,
+    "checked_len2": 11843,
+    "checked_len3": 13806,
+    "checked_len4_closed": 1713,
+    "sat_closed_q4": 0
+  },
+  "certificate_counts": {
+    "total_unique_systems": 17427,
+    "sat_exact_primal_int": 1794,
+    "unsat_farkas_gordan": 4386,
+    "unsat_zero_row": 0,
+    "unsat_opposite_rows": 11247,
+    "cache_hits": 10627
+  },
+  "positive_control_T2b_Q5": {
+    "x_int": [
+      7,
+      1,
+      1,
+      10,
+      9,
+      4,
+      -14,
+      -13,
+      -9,
+      10
+    ],
+    "n_rows": 64,
+    "min_row_margin": 1
+  },
+  "files": {
+    "q4_certificates.jsonl.gz": {
+      "sha256": "0436e8604812c921347535920600d473e3810fe5ade9e5e3b565d98274616092",
+      "size_bytes": 3872897
+    }
+  },
+  "elapsed_sec": 15.3
+}
