@@ -1,0 +1,63 @@
+{
+  "id": "n3_binary_weighted_reciprocal_t2_robust",
+  "model": "binary",
+  "coupling_class": "weighted_reciprocal",
+  "weights": [
+    9,
+    20,
+    15
+  ],
+  "J_symmetric": [
+    [
+      0,
+      -70,
+      -146
+    ],
+    [
+      -70,
+      0,
+      -448
+    ],
+    [
+      -146,
+      -448,
+      0
+    ]
+  ],
+  "notes": "Strict positive-margin avalanche-free T=2 witness for N=3 binary hysterons with weighted-reciprocal conservative coupling C = D^{-1} J (J=J^T, D=diag(9,20,15)>0).",
+  "u_minus": [
+    -7,
+    -3,
+    2
+  ],
+  "u_plus": [
+    14,
+    15,
+    12
+  ],
+  "C": [
+    [
+      "0",
+      "-70/9",
+      "-146/9"
+    ],
+    [
+      "-70/20",
+      "0",
+      "-448/20"
+    ],
+    [
+      "-146/15",
+      "-448/15",
+      "0"
+    ]
+  ],
+  "U_min": -5,
+  "U_max": 31,
+  "initial_state": [
+    0,
+    0,
+    0
+  ],
+  "expected_period": 2
+}

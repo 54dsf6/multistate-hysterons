@@ -1,0 +1,49 @@
+{
+  "id": "n3_ferroelastic_b0_symmetric_t3_robust",
+  "model": "ferroelastic_3state",
+  "subclass": "ferroelastic_3state",
+  "coupling_class": "strict_symmetric",
+  "zero_bias": true,
+  "symmetric_drive": true,
+  "notes": "Strict positive-margin, zero-bias (b=0), strictly symmetric (C=C^T), symmetric-drive [-U0,+U0] avalanche-free T=3 cyclic-permutation witness.",
+  "b": [
+    0,
+    0,
+    0
+  ],
+  "r": [
+    3,
+    2,
+    -3
+  ],
+  "f": [
+    13,
+    3,
+    10
+  ],
+  "C": [
+    [
+      0,
+      -16,
+      -13
+    ],
+    [
+      -16,
+      0,
+      -11
+    ],
+    [
+      -13,
+      -11,
+      0
+    ]
+  ],
+  "U_min": -28,
+  "U_max": 28,
+  "initial_state": [
+    -1,
+    0,
+    -1
+  ],
+  "expected_period": 3
+}

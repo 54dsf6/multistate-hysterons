@@ -1,0 +1,50 @@
+{
+  "id": "n3_tristate_symmetric_t2_original_zeromargin",
+  "model": "ferroelastic_3state",
+  "subclass": "ferroelastic_3state",
+  "coupling_class": "strict_symmetric",
+  "zero_bias": false,
+  "symmetric_drive": false,
+  "expect_strict_failure": true,
+  "notes": "Regression case from initial probe: hits exact 0 stability margin at U=0 after (1,-1,0)->(1,-1,-1).",
+  "b": [
+    -1,
+    -1,
+    -3
+  ],
+  "r": [
+    1,
+    -1,
+    2
+  ],
+  "f": [
+    5,
+    3,
+    3
+  ],
+  "C": [
+    [
+      0,
+      -6,
+      -8
+    ],
+    [
+      -6,
+      0,
+      -8
+    ],
+    [
+      -8,
+      -8,
+      0
+    ]
+  ],
+  "U_min": -17,
+  "U_max": 9,
+  "initial_state": [
+    -1,
+    -1,
+    -1
+  ],
+  "expected_period": 2
+}

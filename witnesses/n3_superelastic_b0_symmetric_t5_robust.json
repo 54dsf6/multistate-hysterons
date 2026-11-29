@@ -1,0 +1,49 @@
+{
+  "id": "n3_superelastic_b0_symmetric_t5_robust",
+  "model": "ferroelastic_3state",
+  "subclass": "superelastic_3state",
+  "coupling_class": "strict_symmetric",
+  "zero_bias": true,
+  "symmetric_drive": true,
+  "notes": "Strict positive-margin, zero-bias (b=0), purely superelastic (r_i>0), strictly symmetric (C=C^T), symmetric-drive [-10,+10] avalanche-free T=5 witness.",
+  "b": [
+    0,
+    0,
+    0
+  ],
+  "r": [
+    7,
+    1,
+    1
+  ],
+  "f": [
+    10,
+    9,
+    4
+  ],
+  "C": [
+    [
+      0,
+      -14,
+      -13
+    ],
+    [
+      -14,
+      0,
+      -9
+    ],
+    [
+      -13,
+      -9,
+      0
+    ]
+  ],
+  "U_min": -10,
+  "U_max": 10,
+  "initial_state": [
+    1,
+    -1,
+    -1
+  ],
+  "expected_period": 5
+}

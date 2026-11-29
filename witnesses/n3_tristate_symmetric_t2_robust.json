@@ -1,0 +1,49 @@
+{
+  "id": "n3_tristate_symmetric_t2_robust",
+  "model": "ferroelastic_3state",
+  "subclass": "ferroelastic_3state",
+  "coupling_class": "strict_symmetric",
+  "zero_bias": false,
+  "symmetric_drive": false,
+  "notes": "Strict positive-margin avalanche-free T=2 witness for N=3 strictly symmetric 3-state ferroelastic hysterons.",
+  "b": [
+    -10,
+    -10,
+    -30
+  ],
+  "r": [
+    10,
+    -11,
+    20
+  ],
+  "f": [
+    50,
+    30,
+    30
+  ],
+  "C": [
+    [
+      0,
+      -60,
+      -80
+    ],
+    [
+      -60,
+      0,
+      -80
+    ],
+    [
+      -80,
+      -80,
+      0
+    ]
+  ],
+  "U_min": -170,
+  "U_max": 90,
+  "initial_state": [
+    -1,
+    -1,
+    -1
+  ],
+  "expected_period": 2
+}
