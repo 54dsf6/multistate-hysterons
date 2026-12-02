@@ -3,6 +3,7 @@ message: "If you use this software, exact rational certificates, Lean 4 formaliz
 type: software
 title: "Coupled Ordered Multistate Hysterons: Exact Subharmonic Period Selection, Lean 4 Formalization, Rational Certificates, and Interactive Explorer"
 version: "1.0.1"
+doi: "10.5281/zenodo.24764536"
 date-released: "2026-12-03"
 license: MIT
 repository-code: "https://github.com/54dsf6/multistate-hysterons"

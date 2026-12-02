@@ -4,6 +4,10 @@
   <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a> | <a href="https://54dsf6.github.io/multistate-hysterons/">Interactive Web Demo (GitHub Pages)</a>
 </p>
 
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.24764536"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24764536.svg" alt="DOI: 10.5281/zenodo.24764536"></a>
+</p>
+
 Open-source code, interactive web visualizers, exact rational certificate archives (85,135 linear systems), Lean 4 formalization (24 audited theorems), and LaTeX manuscript sources accompanying:
 
 > **Geometric Constraints and Exact Subharmonic Period Selection in Coupled Ordered Multistate Hysterons**
@@ -79,4 +83,19 @@ pdflatex supplemental.tex && bibtex supplemental && pdflatex supplemental.tex &&
 cd ..
 python3 scripts/check_prl_length.py
 shasum -a 256 -c reports/SHA256SUMS.txt
+```
+
+## 4. Citation
+
+If you use this repository, exact rational certificates, Lean 4 formalization, or interactive web explorer, please cite:
+
+```bibtex
+@software{Chen2026MultistateHysterons,
+  author    = {Taoxu Chen},
+  title     = {Coupled Ordered Multistate Hysterons: Exact Subharmonic Period Selection, Lean 4 Formalization, Rational Certificates, and Interactive Explorer},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24764536},
+  url       = {https://doi.org/10.5281/zenodo.24764536}
+}
 ```

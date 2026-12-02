@@ -4,6 +4,10 @@
   <a href="README.md">English</a> | <strong>简体中文</strong> | <a href="https://54dsf6.github.io/multistate-hysterons/">在线交互演示（GitHub Pages）</a>
 </p>
 
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.24764536"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24764536.svg" alt="DOI: 10.5281/zenodo.24764536"></a>
+</p>
+
 本仓库包含论文《**Geometric Constraints and Exact Subharmonic Period Selection in Coupled Ordered Multistate Hysterons**》配套的全部开源代码、零依赖交互式物理图解网页、精确有理数证书档案（三套共 85,135 个线性不等式系统）、Lean 4.36.0 形式化证明（24 条内核审计定理）以及 REVTeX 4.2 论文与补充材料源文件。
 
 ---
@@ -87,7 +91,20 @@ shasum -a 256 -c reports/SHA256SUMS.txt
 
 ---
 
-## 五、开源协议与说明
+## 五、引用与开源协议
+
+- 永久归档 DOI：[`10.5281/zenodo.24764536`](https://doi.org/10.5281/zenodo.24764536)
+
+```bibtex
+@software{Chen2026MultistateHysterons,
+  author    = {Taoxu Chen},
+  title     = {Coupled Ordered Multistate Hysterons: Exact Subharmonic Period Selection, Lean 4 Formalization, Rational Certificates, and Interactive Explorer},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24764536},
+  url       = {https://doi.org/10.5281/zenodo.24764536}
+}
+```
 
 - 本仓库中的所有源代码（`scripts/`、`tests/`、`lean/`、`docs/index.html`）、精确见证与有理数证书档案均按 [MIT License](LICENSE) 开源。
-- `manuscript/` 与 `figures/` 中的论文手稿文字与成品 PDF 保留作者版权；如需引用或基于本项目开展后续研究，欢迎注明本仓库地址。
+- `manuscript/` 与 `figures/` 中的论文手稿文字与成品 PDF 保留作者版权；欢迎通过上述 DOI 引用。

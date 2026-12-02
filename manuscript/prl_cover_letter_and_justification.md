@@ -41,6 +41,6 @@ ORCID: https://orcid.org/0009-0006-1577-8191
 ## 3. Pre-Submission Checklist
 
 - [x] Author name, affiliation, corresponding email, and ORCID filled in `manuscript/prl_main.tex`, `manuscript/supplemental.tex`, and `CITATION.cff`.
+- [x] Zenodo archival DOI minted and embedded: `10.5281/zenodo.24764536` (`https://doi.org/10.5281/zenodo.24764536`).
 - [ ] Complete final human-author review and sign-off on all proofs, certificates, and tables prior to any journal submission.
-- [ ] Add minted Zenodo archival DOI badge/number after publishing Release `v1.0.0`.
 - [ ] Run final incremental arXiv literature check if submitting to a journal later.

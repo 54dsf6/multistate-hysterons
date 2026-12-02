@@ -1,7 +1,7 @@
 === Official APS PRL Length Budget Audit (Multi-Metric Transparent Report) ===
 Source: manuscript/prl_main.tex (compiled PDF pages: 8)
 Excluded per APS length-guide: Title, Author/Affiliation, Abstract (~174 words), References, End Matter
-Core Letter body text (texcount):           1696 words
+Core Letter body text (texcount):           1694 words
 Core Letter figure captions (texcount):     206 words
 Core Letter inline math spans (texcount):   296 spans
 Core Letter displayed math (7 lines x 16): 112 words
@@ -10,10 +10,10 @@ Core Letter displayed math (7 lines x 16): 112 words
   2-col Fig fig4_elastic_kernel_realizability.pdf: 455.1x171.0 pt (aspect=2.661) -> 265.5 word equiv.
 Core Letter figures subtotal:               759.1 words
 --- Core Letter Totals (APS limit = 3750; audit target <= 3650) ---
-  1) texcount bare (no inline math):        2773.1 / 3750 (margin +976.9)
-  2) APS texcount + 1 word/inline math:     3069.1 / 3750 (margin +680.9)
-  3) Stripped-TeX (1 word/inline math):     3147.1 / 3750 (margin +602.9)
-  4) Upper-bound proxy (all math tokens):   3775.1 / 3750 (margin -25.1)
+  1) texcount bare (no inline math):        2771.1 / 3750 (margin +978.9)
+  2) APS texcount + 1 word/inline math:     3067.1 / 3750 (margin +682.9)
+  3) Stripped-TeX (1 word/inline math):     3154.1 / 3750 (margin +595.9)
+  4) Upper-bound proxy (all math tokens):   3782.1 / 3750 (margin -32.1)
 
 End Matter body + captions + inline math:   439 + 69 + 77
 End Matter math (2 lines) + figs:         32 + 294.4 words
