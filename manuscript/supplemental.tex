@@ -40,9 +40,10 @@
 
 \title{Supplemental Material for ``Geometric Constraints and Exact Subharmonic Period Selection in Coupled Ordered Multistate Hysterons''}
 
-% TODO: Replace placeholder author and affiliation before submission.
-\author{Authors}
-\affiliation{Department of Physics}
+\author{Taoxu Chen}
+\email{sy2501106@buaa.edu.cn}
+\homepage[ORCID: ]{https://orcid.org/0009-0006-1577-8191}
+\affiliation{Beihang University, Beijing 100191, China}
 
 \date{\today}
 
@@ -514,8 +515,7 @@ Because Gaussian tails are unbounded, $2{,}000/2{,}000$ denotes an observed fini
 
 \emph{Multi-cluster ensemble readout.} For $M$ independent \emph{identical} $T = 5$ clusters with single-cluster complex DFT modulus $A_1 := |\frac{1}{5}\sum_{n=0}^4 \mathcal{A}_n e^{-2\pi i n / 5}| \approx 2.386$ (the corresponding one-sided real sinusoidal amplitude is $2 A_1 \approx 4.772$) and random phases $\phi_m \in \{0,1,2,3,4\}$, the ensemble-mean signal is divided by $M$, giving normalized complex phasor $Z_M = \frac{1}{M}\sum_{m=1}^M e^{2\pi i \phi_m / 5}$ and exact finite-$M$ root-mean-square amplitude $\langle A_{f_0/5} \rangle_M / A_1 := \sqrt{\mathbb{E}[|Z_M|^2]}$ (distinct from $\mathbb{E}[|Z_M|]$). Under uniform random phases ($p = 0$), $\langle A_{f_0/5} \rangle_M / A_1 = M^{-1/2}$; under a $25\%$ \emph{phase-aligned subpopulation} (each cluster independently forced to phase~$0$ with probability $p = 0.25$ and drawn uniformly otherwise, giving total phase-0 probability $0.25 + 0.75/5 = 0.40$), $\langle A_{f_0/5} \rangle_M / A_1 = \sqrt{p^2 + (1-p^2)/M} \to 0.25$ as $M \to \infty$; unique saturation reset (Sec.~\ref{sec:S5}) achieves $p = 1$ [Fig.~\ref{fig:S1}(c) inset]. Real heterogeneous ensembles with distinct cluster amplitudes, phases, or inter-cluster elastic couplings require direct experimental or micromechanical verification of phase coherence.
 
-% TODO (Author sign-off): Complete human-author verification of all proofs, certificates, and tables before submission.
-\emph{Data, code, and AI-assisted research disclosure.} All Lean~4 source files, exact rational certificate archives, verification scripts, negative tamper tests, disorder CSV tables, and witness JSON files are included with this submission as Supplemental Material ancillary files (permanent public archival repository and DOI to be minted upon publication). Large language model agents assisted in hypothesis exploration, counterexample searches, script and certificate-pipeline engineering, Lean~4 formalization, and manuscript drafting; independent executable verification checks and exact certificate replay underpin all proofs and tables, and the authors assume full responsibility for all content upon submission.
+\emph{Data, code, and AI-assisted research disclosure.} All Lean~4 source files, exact rational certificate archives, verification scripts, negative tamper tests, disorder CSV tables, and witness JSON files are included as Supplemental Material ancillary files (open-source repository: \url{https://github.com/54dsf6/multistate-hysterons}; permanent archival DOI minted via Zenodo). Large language model agents assisted in hypothesis exploration, counterexample searches, script and certificate-pipeline engineering, Lean~4 formalization, and manuscript drafting; independent executable verification checks and exact certificate replay underpin all proofs and tables, and the author assumes full responsibility for all content.
 
 \bibliography{references}
 

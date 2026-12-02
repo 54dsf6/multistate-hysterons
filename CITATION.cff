@@ -8,9 +8,12 @@ license: MIT
 repository-code: "https://github.com/54dsf6/multistate-hysterons"
 url: "https://54dsf6.github.io/multistate-hysterons/"
 authors:
-  - alias: "54dsf6"
-    name: "54dsf6"
-    email: "ctx2638903912@outlook.com"
+  - family-names: "Chen"
+    given-names: "Taoxu"
+    alias: "54dsf6"
+    affiliation: "Beihang University, Beijing 100191, China"
+    email: "sy2501106@buaa.edu.cn"
+    orcid: "https://orcid.org/0009-0006-1577-8191"
 abstract: >-
   Reproducible research archive and zero-dependency interactive web explorer
   accompanying "Geometric Constraints and Exact Subharmonic Period Selection in

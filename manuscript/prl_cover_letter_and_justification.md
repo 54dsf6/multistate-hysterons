@@ -31,15 +31,16 @@ We confirm that this manuscript is original, has not been published elsewhere, a
 
 Sincerely,
 
-`[Corresponding Author Name]`  
-`[Affiliation]`  
-`[Email]`
+Taoxu Chen  
+Beihang University, Beijing 100191, China  
+Email: sy2501106@buaa.edu.cn  
+ORCID: https://orcid.org/0009-0006-1577-8191  
 
 ---
 
-## 3. Pre-Submission Checklist (Author Action Items)
+## 3. Pre-Submission Checklist
 
-- [ ] Replace placeholder `\author{Authors}` and `\affiliation{Department of Physics}` in `manuscript/prl_main.tex` and `manuscript/supplemental.tex`.
-- [ ] Complete final human-author review and sign-off on all proofs, certificates, and tables prior to journal submission.
-- [ ] Add funding/acknowledgments if applicable, and mint permanent public archival DOI (e.g., Zenodo) upon preprint/journal release.
-- [ ] Run final pre-submission arXiv incremental literature check on submission day.
+- [x] Author name, affiliation, corresponding email, and ORCID filled in `manuscript/prl_main.tex`, `manuscript/supplemental.tex`, and `CITATION.cff`.
+- [ ] Complete final human-author review and sign-off on all proofs, certificates, and tables prior to any journal submission.
+- [ ] Add minted Zenodo archival DOI badge/number after publishing Release `v1.0.0`.
+- [ ] Run final incremental arXiv literature check if submitting to a journal later.
