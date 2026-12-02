@@ -1,5 +1,9 @@
 # Coupled Ordered Multistate Hysterons — Reproducible Research & Interactive Explorer
 
+<p align="center">
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a> | <a href="https://54dsf6.github.io/multistate-hysterons/">Interactive Web Demo (GitHub Pages)</a>
+</p>
+
 Open-source code, interactive web visualizers, exact rational certificate archives (85,135 linear systems), Lean 4 formalization (24 audited theorems), and LaTeX manuscript sources accompanying:
 
 > **Geometric Constraints and Exact Subharmonic Period Selection in Coupled Ordered Multistate Hysterons**
