@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, exact rational certificates, Lean 4 formalization, or interactive web explorer, please cite this repository."
+type: software
+title: "Coupled Ordered Multistate Hysterons: Exact Subharmonic Period Selection, Lean 4 Formalization, Rational Certificates, and Interactive Explorer"
+version: "1.0.0"
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/54dsf6/multistate-hysterons"
+url: "https://54dsf6.github.io/multistate-hysterons/"
+authors:
+  - alias: "54dsf6"
+    name: "54dsf6"
+    email: "ctx2638903912@outlook.com"
+abstract: >-
+  Reproducible research archive and zero-dependency interactive web explorer
+  accompanying "Geometric Constraints and Exact Subharmonic Period Selection in
+  Coupled Ordered Multistate Hysterons". Includes exact rational certificate
+  bundles (85,135 linear inequality systems across three bundles), a Lean 4.36.0
+  formalization (24 audited theorems, zero sorry, standard core axioms), exact
+  integer/rational witnesses including purely superelastic T=3 and T=5 clusters,
+  an 80-bit exact-rational interval proof for a 3D Eshelby cluster, REVTeX 4.2
+  manuscript and Supplemental Material sources, and a standalone four-tab
+  HTML5 interactive explorer.
+keywords:
+  - hysterons
+  - multistate hysterons
+  - subharmonic memory
+  - superelasticity
+  - ferroelasticity
+  - Lean 4
+  - Farkas lemma
+  - exact rational certificates
+  - nonlinear dynamics
+  - mechanical metamaterials
