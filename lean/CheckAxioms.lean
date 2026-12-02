@@ -19,6 +19,8 @@ import MultistateHysterons
 #print axioms MultistateHysterons.Witnesses.T2a_ferroelastic_symmetric_T2_verified
 #print axioms MultistateHysterons.Witnesses.T2a_symdrive_bnonzero_T2_verified
 #print axioms MultistateHysterons.Witnesses.T2c_ferroelastic_b0_symmetric_T3_verified
+#print axioms MultistateHysterons.Witnesses.T2c_superelastic_b0_symmetric_T3_verified
+#print axioms MultistateHysterons.Witnesses.T2b_st_venant_2d_lattice_T5_verified
 #print axioms MultistateHysterons.Witnesses.Q1_zero_event_verified
 #print axioms MultistateHysterons.Witnesses.Q2_zero_event_verified
 #print axioms MultistateHysterons.Witnesses.zero_margin_regression_rejected

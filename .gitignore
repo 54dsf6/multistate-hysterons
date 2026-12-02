@@ -4,3 +4,13 @@ __pycache__/
 lean/.lake/
 .licenses/
 audit_round4_package.zip
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*Notes.bib
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz

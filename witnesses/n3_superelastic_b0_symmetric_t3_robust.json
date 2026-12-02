@@ -1,0 +1,49 @@
+{
+  "id": "n3_superelastic_b0_symmetric_t3_robust",
+  "model": "ferroelastic_3state",
+  "subclass": "superelastic_3state",
+  "coupling_class": "strict_symmetric",
+  "zero_bias": true,
+  "symmetric_drive": true,
+  "notes": "Strict positive-margin, zero-bias (b=0), purely superelastic (r_i>0), strictly symmetric (C=C^T), symmetric-drive [-97,+97] avalanche-free T=3 (Q=3) witness; completes the exact purely superelastic period spectrum T in {1, 3, 5}.",
+  "b": [
+    0,
+    0,
+    0
+  ],
+  "r": [
+    1,
+    8,
+    9
+  ],
+  "f": [
+    29,
+    26,
+    18
+  ],
+  "C": [
+    [
+      0,
+      -32,
+      -37
+    ],
+    [
+      -32,
+      0,
+      -41
+    ],
+    [
+      -37,
+      -41,
+      0
+    ]
+  ],
+  "U_min": -97,
+  "U_max": 97,
+  "initial_state": [
+    -1,
+    -1,
+    -1
+  ],
+  "expected_period": 3
+}

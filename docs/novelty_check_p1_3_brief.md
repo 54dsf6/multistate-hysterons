@@ -1,14 +1,14 @@
 # P1-3 专项系统文献查重任务书（数学动力系统 + 反演偶周期禁行 + 全周期谱）
 
 > **用途说明**：本文档用于交给**独立分支对话**执行 **P1-3 专项深度文献查重（Systematic Novelty Audit）**。
-> 前两轮查重（[novelty_audit_branch1.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/docs/novelty_audit_branch1.md)、[novelty_audit_branch2.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/docs/novelty_audit_branch2.md)）已系统覆盖滞回子/软物质学派（van Hecke、Keim/Paulsen、Mungan/Regev、Lindeman/Nagel、Puglisi/Truskinovsky、应变玻璃等 20 篇一手文献）。
+> 前两轮查重（[novelty_audit_branch1.md](../docs/novelty_audit_branch1.md)、[novelty_audit_branch2.md](../docs/novelty_audit_branch2.md)）已系统覆盖滞回子/软物质学派（van Hecke、Keim/Paulsen、Mungan/Regev、Lindeman/Nagel、Puglisi/Truskinovsky、应变玻璃等 20 篇一手文献）。
 > 本轮查重的**核心补盲目标**是排查**数学动力系统、单调系统理论、经典滞回算子理论（Preisach / Krasnosel'skii）、磁学/铁弹对称破缺与等变分岔文献**，以及 **2025–2026 最新预印本**，严防在 PRL 投稿前出现“核心定理其实是数学动力系统老定理的直接推论”或“偶周期禁行/奇周期选择已在磁学或力学文献中被证明”的隐蔽撞车。
 
 ---
 
 ## 一、当前已冻结/已机器认证的核心待查重成果（4 大命题）
 
-模型严格契约见 [MODEL_SPEC.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/MODEL_SPEC.md)（v1.2），当前状态总账见 [CLAIM_STATUS.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/CLAIM_STATUS.md)。请务必基于以下**精确数学陈述与边界条件**检索一手原文：
+模型严格契约见 [MODEL_SPEC.md](../MODEL_SPEC.md)（v1.2），当前状态总账见 [CLAIM_STATUS.md](../CLAIM_STATUS.md)。请务必基于以下**精确数学陈述与边界条件**检索一手原文：
 
 ### 命题 A（`T1a` — 已通过第 3 轮手工审计 + Lean 4 纯内核 0 `sorry` 验证）
 - **精确陈述**：对 $N = 2$ 个线性耦合有序 $q$-态滞回子（任意有限严格递增实态集合 $S_1, S_2 \subset \mathbb{R}$，$q_1, q_2 \ge 2$，局域场 $h_i(U,s) = U + b_i + C_{i,3-i} s_{3-i}$，**仅要求单链路严格滞回 $d_{i,k} < a_{i,k}$，不要求阈值单调**），在任意连续分段单调周期标量驱动 $U(t)$ 及统一符号单侧事件语义 `(W, D)` 下：

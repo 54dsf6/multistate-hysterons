@@ -6,7 +6,7 @@ from pathlib import Path
 from fractions import Fraction
 import sys
 
-PROJ = Path("/Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons")
+PROJ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJ / "scripts"))
 from verify_witness import verify_3state, verify_binary
 

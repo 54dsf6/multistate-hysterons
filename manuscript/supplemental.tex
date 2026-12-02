@@ -1,0 +1,522 @@
+\pdfoutput=1
+\documentclass[aps,pra,onecolumn,superscriptaddress,notitlepage,11pt,longbibliography]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\setcounter{secnumdepth}{3}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+% Widen REVTeX TOC number boxes so S1 / S1.1 prefixes never overlap titles (P0-2)
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.6em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.6em}{3.6em}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+
+\title{Supplemental Material for ``Geometric Constraints and Exact Subharmonic Period Selection in Coupled Ordered Multistate Hysterons''}
+
+% TODO: Replace placeholder author and affiliation before submission.
+\author{Authors}
+\affiliation{Department of Physics}
+
+\date{\today}
+
+\maketitle
+\vspace{-1.4em}
+{\small\tableofcontents}
+\vspace{0.6em}
+
+%==============================================================================
+\section{Formal Model Contract and Unified Symbolic One-Sided Event Semantics}
+\label{sec:S1}
+%==============================================================================
+
+\subsection{General Linearly Coupled Ordered \texorpdfstring{$q$}{q}-State Hysteron Model}
+Consider $N \ge 1$ interacting hysteretic units indexed by $i \in \{1, \dots, N\}$. Unit $i$ possesses a finite totally ordered state space of cardinality $q_i \ge 2$,
+\begin{equation}
+  S_i = \{v_{i,0} < v_{i,1} < \dots < v_{i,q_i-1}\} \subset \mathbb{R}, \qquad \mathcal{S} = \prod_{i=1}^N S_i.
+\end{equation}
+For $s \in \mathcal{S}$ with $s_i = v_{i,k}$, the upward neighbor $s^{(i,+)}$ (when $k < q_i - 1$) replaces $s_i$ with $v_{i,k+1}$, and the downward neighbor $s^{(i,-)}$ (when $k > 0$) replaces $s_i$ with $v_{i,k-1}$. Under a global scalar driving field $U \in \mathbb{R}$, unit $i$ experiences the linear local field
+\begin{equation}
+  h_i(U, s) = U + b_i + \sum_{j=1}^N C_{ij} s_j, \qquad C_{ii} = 0.
+\end{equation}
+We organize couplings into a three-tier hierarchy:
+\begin{enumerate}
+  \item \textbf{Strictly symmetric (\texttt{strict\_symmetric}):} $C = C^T$ (a proper subset of weighted reciprocal).
+  \item \textbf{Weighted reciprocal (\texttt{weighted\_reciprocal}):} there exists $D = \diag(\alpha_1, \dots, \alpha_N)$ with $\alpha_i > 0$ such that $DC = C^T D = J = J^T$. For $N = 2$ with nonzero couplings, this is equivalent to $C_{12}C_{21} > 0$; unidirectional coupling ($C_{12}=0, C_{21}\neq 0$) is \emph{not} positively symmetrizable and belongs to the wider same-sign class $C_{12}C_{21} \ge 0$.
+  \item \textbf{Non-reciprocal (\texttt{non\_reciprocal}):} no positive diagonal matrix $D > 0$ satisfies $DC = C^T D$.
+\end{enumerate}
+
+Each adjacent link $(k, k+1)$ ($0 \le k \le q_i - 2$) obeys strict hysteresis $d_{i,k} < a_{i,k}$ (threshold monotonicity $a_{i,0} < \dots < a_{i,q_i-2}$ is \emph{not} assumed). Define the set of legal state-unit-direction triples (denoted $\mathcal{E}$ throughout to avoid collision with the low-field stable set $\mathcal{L}$):
+\begin{equation}
+  \mathcal{E} := \{(s, i, \uparrow) : s_i = v_{i,k},\ k < q_i - 1\} \cup \{(s, i, \downarrow) : s_i = v_{i,k},\ k > 0\},
+\end{equation}
+with external switching thresholds
+\begin{equation}
+  U_i^{\uparrow}(s) := a_{i,k} - b_i - \sum_{j \neq i} C_{ij} s_j, \qquad U_i^{\downarrow}(s) := d_{i,k-1} - b_i - \sum_{j \neq i} C_{ij} s_j.
+\end{equation}
+A state $s$ is \emph{strictly stable} at real field $U$ if and only if $m_i^{\uparrow}(s, U) := U_i^{\uparrow}(s) - U > 0$ and $m_i^{\downarrow}(s, U) := U - U_i^{\downarrow}(s) > 0$ for all legal triples at $s$. The canonical specializations are: (i)~\texttt{binary} ($S_i = \{0,1\}$, $b_i = 0$, $d_{i,0}=u_i^- < u_i^+ = a_{i,0}$); (ii)~\texttt{ferroelastic\_3state} ($S_i = \{-1,0,+1\}$, $-f_i < r_i < f_i$, $d_{i,0}=-f_i$, $a_{i,0}=-r_i$, $d_{i,1}=+r_i$, $a_{i,1}=+f_i$), with the \texttt{superelastic\_3state} subclass $0 < r_i < f_i$; and (iii)~\texttt{general\_3state\_4th} ($S_i=\{-1,0,+1\}$, $d_{i,0} < a_{i,0}$, $d_{i,1} < a_{i,1}$, $d_{i,0} < a_{i,1}$).
+
+\subsection{Scaled Lyapunov Energy and Finite Avalanche Termination}
+For any \texttt{weighted\_reciprocal} system ($DC = J = J^T$, $\alpha_i > 0$) with arbitrary spacings $\Delta v_{i,k} := v_{i,k+1} - v_{i,k} > 0$, define
+\begin{align}
+  \Phi(s; U) &:= -\frac{1}{2}\sum_{i\neq j} J_{ij} s_i s_j - \sum_{i=1}^N \alpha_i (U+b_i) s_i + \sum_{i=1}^N \alpha_i \Psi_i(s_i), \nonumber \\
+  \Psi_i(v_{i,k+1}) - \Psi_i(v_{i,k}) &:= \Delta v_{i,k} \frac{a_{i,k}+d_{i,k}}{2}.
+  \label{eq:S_lyapunov}
+\end{align}
+If $(s, i, \uparrow)$ is enabled at $U$ (i.e., $h_i(U,s) \ge a_{i,k}$, with strict inequality at the perturbed one-sided field $U_\varepsilon = U^* + \mathrm{dir}\cdot\varepsilon$), then using $J_{ij} = \alpha_i C_{ij} = J_{ji}$:
+\begin{align}
+  \Phi(s^{(i,+)}; U) - \Phi(s; U)
+  &= -\Delta v_{i,k}\sum_{j\neq i} J_{ij} s_j - \alpha_i (U+b_i)\Delta v_{i,k} + \alpha_i \Delta v_{i,k}\frac{a_{i,k}+d_{i,k}}{2} \nonumber \\
+  &= \alpha_i \Delta v_{i,k} \left[\frac{a_{i,k}+d_{i,k}}{2} - h_i(U,s)\right]
+  \le -\alpha_i \Delta v_{i,k} \frac{a_{i,k}-d_{i,k}}{2} < 0,
+\end{align}
+with strict inequality whenever $h_i(U,s) > a_{i,k}$ (in particular at $U_\varepsilon$). Dually, for $(s, i, \downarrow)$, $\Phi(s^{(i,-)}; U) - \Phi(s; U) \le -\alpha_i \Delta v_{i,k-1}(a_{i,k-1}-d_{i,k-1})/2 < 0$. Because $\mathcal{S}$ is finite, every relaxation at fixed $U$ (or $U_\varepsilon$) terminates in at most $|\mathcal{S}|-1$ elementary steps with no dynamic self-loops.
+
+\subsection{Unified Symbolic One-Sided Event Semantics \texorpdfstring{(W, D)}{(W, D)} and Robust Witnesses}
+Let $U: [0, \tau] \to \mathbb{R}$ be a continuous piecewise-monotone periodic scalar protocol [$U(0)=U(\tau)$] with turning points $0 = t_0 < t_1 < \dots < t_M = \tau$. At trigger field $U^*$ on a sweep of direction $\mathrm{dir} \in \{+1,-1\}$, the \emph{symbolic one-sided field} $W = (U^*, \mathrm{dir})$ is ordered lexicographically against $\mathbb{R}$:
+\begin{align}
+  r < (U^*, +1) &\iff r \le U^*, & (U^*, +1) < r &\iff U^* < r, \\
+  r < (U^*, -1) &\iff r < U^*, & (U^*, -1) < r &\iff U^* \le r.
+\end{align}
+A legal transition $(z, i, \uparrow) \in \mathcal{E}$ is \emph{enabled at $W$} iff $U_i^{\uparrow}(z) < W$; $(z, i, \downarrow) \in \mathcal{E}$ is \emph{enabled at $W$} iff $U_i^{\downarrow}(z) > W$ (equivalently, strict-inequality evaluation at $U_\varepsilon = U^* + \mathrm{dir}\cdot\varepsilon$ for every sufficiently small $\varepsilon > 0$). Under Dynamics Hypothesis~(D), at every event $W = (U^*, \mathrm{dir})$, relaxation proceeds by elementary nearest-neighbor flips selected by a fixed single-valued, deterministic, memoryless, terminating rule $\mathcal{R}(z, U^*, \mathrm{dir})$ until reaching a state with no enabled transitions at $W$.
+
+For \textbf{robust avalanche-free witnesses}, exact rational arithmetic (\texttt{fractions.Fraction}) additionally requires: (1)~strictly positive stability margin $> 0$ at every turning point; (2)~strictly monotone, strictly interior event fields $U^* \in (U_{\min}, U_{\max})$ with unique trigger unit and strictly positive gap $> 0$ to all competing same-direction thresholds; and (3)~strictly positive stability margin $> 0$ on every legal transition immediately after each single-unit flip (zero avalanches, completely independent of $\mathcal{R}$).
+
+%==============================================================================
+\section{Complete Proof of Theorem~2 (\texorpdfstring{$N = 2$}{N = 2} Same-Sign Ordered Multistate No-Go)}
+\label{sec:S2}
+%==============================================================================
+
+We state the explicit branch-specific genericity conditions:
+\begin{itemize}
+  \item \textbf{(G-turn)}: $U(t_r) \neq U_i^{\alpha}(s)$ for all turning points $r \in \{0,\dots,M\}$ and all $(s,i,\alpha)\in\mathcal{E}$.
+  \item \textbf{(G-sep)} (for $C_{12}C_{21} > 0$): $U_i^{\alpha}(s) \neq U_{i'}^{\alpha'}(s')$ for all distinct $(s,i,\alpha) \neq (s',i',\alpha') \in \mathcal{E}$.
+  \item \textbf{(G-cross)} (for $C_{12}=0, C_{21}\neq 0$; symmetric for $C_{21}=0, C_{12}\neq 0$): $\Theta_1 \cap \Theta_2 = \emptyset$, where $\Theta_1 := \{U_1^\alpha(s) : (s,1,\alpha)\in\mathcal{E}\}$ and $\Theta_2 := \{U_2^\beta(s) : (s,2,\beta)\in\mathcal{E}\}$.
+\end{itemize}
+\emph{Genericity remark.} In the independent parameter space $(a,d,b,C,U(t_r))$, (G-turn)+(G-sep) holds on an open dense full-measure subset of $\{C_{12}C_{21}>0\}$, and (G-turn)+(G-cross) holds on a relatively open dense subset of $\{C_{12}=0, C_{21}\neq 0\}$. For any constrained physical subfamily (e.g., $b_i=0$ or symmetric thresholds), genericity is not automatic and must be verified not to lie on an excluded hyperplane.
+
+\subsection{Branch A (\texorpdfstring{$C_{12}C_{21} > 0$}{C12 C21 > 0}, G-turn + G-sep)}
+
+\begin{proposition}[Finite Hyperplanes and One-Sided Event Properties]
+\label{prop:S2_hyperplanes}
+For fixed $S_1, S_2$ and $C_{12}C_{21} > 0$:
+\begin{enumerate}
+  \item For distinct $(s,i,\alpha) \neq (s',i',\alpha') \in \mathcal{E}$, $U_i^{\alpha}(s) = U_{i'}^{\alpha'}(s')$ is either impossible or defines a proper linear hyperplane in $(a,d,b,C)$.
+  \item Under (G-turn)+(G-sep), at any trigger event $W=(U^*,\mathrm{dir})$ initiated by a trajectory in state $x$:
+  (i)~any other trajectory in a distinct stable state $y \neq x$ is strictly stable at exact $U^*$ (hence at $W$);
+  (ii)~the initial trigger $(x,i,\alpha)$ is uniquely enabled at $W$, and every subsequent avalanche flip $(z,j,\beta)$ at $W$ has $U_j^\beta(z) \neq U^*$ (strictly enabled at exact $U^*$);
+  (iii)~the terminal state $x_{\mathrm{end}}$ is strictly stable at exact $U^*$;
+  (iv)~each monotone segment contains finitely many strictly advancing events.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)~If $(i, s_i, \alpha) = (i', s'_{i'}, \alpha')$, then $s_{3-i} \neq s'_{3-i}$, giving $U_i^\alpha(s) - U_i^\alpha(s') = -C_{i,3-i}(s_{3-i}-s'_{3-i}) \neq 0$. Otherwise distinct independent threshold coordinates enter (or opposite links $a_{i,k} - d_{i,k} = C_{i,3-i}(s_{3-i}-s'_{3-i})$ when $s_{3-i} \neq s'_{3-i}$, impossible when $s_{3-i}=s'_{3-i}$ since $d_{i,k} < a_{i,k}$), defining a proper hyperplane.
+(2)(i)~Since $y \neq x$, every legal triple $(y,j,\beta)$ differs from $(x,i,\alpha)$, so $U_j^\beta(y) \neq U^*$ by (G-sep), preserving strict stability at $U^*$ and $W$.
+(2)(ii)~At $W$, $(x,i,\alpha)$ is enabled by lexicographic order and unique by (G-sep). No later state $z$ in the avalanche at $W$ can revisit $x$, because determinism and memorylessness of $\mathcal{R}(\cdot, U^*, \mathrm{dir})$ would loop forever, contradicting finite termination~(D). Thus every subsequent triple differs from $(x,i,\alpha)$, so $U_j^\beta(z) \neq U^*$.
+(2)(iii)--(iv) follow immediately from (G-sep) and finiteness of $\mathcal{E}$.
+\end{proof}
+
+\begin{lemma}[Stable Barrier Invariance at $W$]
+\label{lem:S2_barrier}
+Let $\sigma \in \{+1,-1\}$ satisfy $\sigma C_{12} > 0, \sigma C_{21} > 0$. Define the partial order $\preceq_\sigma$ and the componentwise strict dual order $\ll_{-\sigma}$ on $S_1 \times S_2$ by
+\begin{align}
+  (x_1, x_2) \preceq_\sigma (y_1, y_2) &\iff x_1 \le y_1 \wedge \sigma x_2 \le \sigma y_2, \nonumber \\
+  (x_1, x_2) \ll_{-\sigma} (y_1, y_2) &\iff x_1 < y_1 \wedge \sigma x_2 > \sigma y_2.
+  \label{eq:S2_orders}
+\end{align}
+If $y$ is strictly stable at $W=(U^*,\mathrm{dir})$ and $z \preceq_\sigma y$ (resp.\ $y \preceq_\sigma z$), then every elementary nearest-neighbor flip $z \to z'$ enabled at $W$ satisfies $z' \preceq_\sigma y$ (resp.\ $y \preceq_\sigma z'$).
+\end{lemma}
+\begin{proof}
+Represent $W$ by $U_\varepsilon = U^* + \mathrm{dir}\cdot\varepsilon$ for sufficiently small $\varepsilon > 0$. For $z \preceq_\sigma y$: if unit~1 flips upward from $z_1 = v_{1,k}$, then if $z_1 < y_1$ nearest-neighbor ordered switching gives $z'_1 = v_{1,k+1} \le y_1$ automatically; if $z_1 = y_1 = v_{1,k}$, then $h_1(U_\varepsilon, z) - h_1(U_\varepsilon, y) = (\sigma C_{12})\sigma(z_2 - y_2) \le 0$, so $h_1(U_\varepsilon, z) \le h_1(U_\varepsilon, y) < a_{1,k}$, impossible. Similarly, if unit~2 flips in the direction increasing $\sigma s_2$, then whenever $\sigma z_2 < \sigma y_2$ nearest-neighbor switching yields $\sigma z'_2 \le \sigma y_2$; at the boundary $z_2 = y_2 = v_{2,\ell}$, $\sigma[h_2(U_\varepsilon, z) - h_2(U_\varepsilon, y)] = (\sigma C_{21})(z_1 - y_1) \le 0$, contradicting strict stability of $y$ at $U_\varepsilon$ in both cases $\sigma = \pm 1$. Flips decreasing $z_1$ or $\sigma z_2$ trivially preserve $z' \preceq_\sigma y$. Induction over avalanche steps preserves $\preceq_\sigma y$; the case $y \preceq_\sigma z$ is dual.
+\end{proof}
+
+\begin{corollary}[Flow and Poincar\'e Monotonicity]
+\label{cor:S2_monotone}
+Under Branch~A, $x(t_0) \preceq_\sigma y(t_0) \implies x(t) \preceq_\sigma y(t)$ for all $t \ge t_0$. In particular, $P: \mathcal{S}_{\mathrm{stab}}(U(0)) \to \mathcal{S}_{\mathrm{stab}}(U(0))$ is $\preceq_\sigma$-monotone.
+\end{corollary}
+\begin{proof}
+There are finitely many events in $[t_0, t]$. If $x(t_1) = y(t_1)$ at any stable phase, memoryless determinism~(D) yields confluence $x(\tau')=y(\tau')$ for all $\tau' \ge t_1$. Otherwise $x \neq y$ at each event $W$, so Proposition~\ref{prop:S2_hyperplanes}(2)(i) guarantees the non-triggering trajectory is strictly stable at $W$, and Lemma~\ref{lem:S2_barrier} preserves $\preceq_\sigma$.
+\end{proof}
+
+\begin{lemma}[Antichain Duality and 2D Quadrant-Crossing Obstruction]
+\label{lem:S2_quadrant}
+Under Branch~A, every periodic orbit $O \subseteq \mathcal{S}_{\mathrm{stab}}(U(0))$ of $P$ has minimal period $T = 1$.
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{cor:S2_monotone}, $P|_O$ is a $\preceq_\sigma$-monotone bijection of finite $O$. If $x^{(a)} \prec_\sigma x^{(b)}$ with $d=(b-a)\bmod T \ge 1$, iterating $P^d$ gives $x^{(a)} \prec_\sigma P^d(x^{(a)}) \preceq_\sigma \dots \preceq_\sigma P^{Td}(x^{(a)}) = x^{(a)}$, contradicting antisymmetry. Hence $O$ is a $\preceq_\sigma$-antichain. Because $N=2$ and $S_1, S_2$ are totally ordered, two points $u, v \in S_1 \times S_2$ are $\preceq_\sigma$-incomparable if and only if either $u \ll_{-\sigma} v$ or $v \ll_{-\sigma} u$; thus $O$ is totally ordered by $\ll_{-\sigma}$.
+
+Suppose $T \ge 2$. A $T$-cycle on a finite totally ordered set cannot preserve $\ll_{-\sigma}$, so there exist $u, v \in O$ with $u \ll_{-\sigma} v$ and $P(v) \ll_{-\sigma} P(u)$. Since $P(u) \neq P(v)$, confluence gives $u(t) \neq v(t)$ at all stable phases. Expand the finitely many events of $u,v$ in $[0,\tau]$ into chronological elementary single-unit flips $k = 0,\dots,K$, and set $\Delta(k) := (v_1(k)-u_1(k), -\sigma(v_2(k)-u_2(k)))$. At $k=0$, $\Delta(0) \in Q_{\mathrm{I}}^{\circ}$ ($\Delta_1>0, \Delta_2>0$); at $k=K$, $\Delta(K) \in Q_{\mathrm{III}}^{\circ}$ ($\Delta_1<0, \Delta_2<0$). Let $k^* \ge 1$ be the first step leaving $Q_{\mathrm{I}}^{\circ}$. At the event $W$ containing $k^*$, Proposition~\ref{prop:S2_hyperplanes}(2)(i) ensures one trajectory (say $u$) flips a single coordinate while $v$ is strictly stable at $W$. A single-coordinate flip cannot jump directly from $Q_{\mathrm{I}}^{\circ}$ into $Q_{\mathrm{III}}^{\circ}$; it must enter closed $Q_{\mathrm{II}}$ [$v \preceq_\sigma u(k^*)$] or closed $Q_{\mathrm{IV}}$ [$u(k^*) \preceq_\sigma v$]. Lemma~\ref{lem:S2_barrier} preserves this $\preceq_\sigma$ comparability through the remainder of the avalanche at $W$, and Corollary~\ref{cor:S2_monotone} preserves it to $t = \tau$, contradicting $\preceq_\sigma$-incomparability of $P(u)$ and $P(v)$. Hence $T = 1$.
+\end{proof}
+
+\emph{Relation to Smith's planar competitive condition \texttt{(O+)}.} In Smith~\cite{Smith1998} and Kulenovi\'c \emph{et al.}~\cite{Kulenovic2011}, the Southeast and Northeast orders on $\mathbb{R}^2$ are componentwise partial orders: $(x_1, x_2) \le_{\mathrm{SE}} (y_1, y_2) \iff x_1 \le y_1 \wedge x_2 \ge y_2$, and $(x_1, x_2) \le_{\mathrm{NE}} (y_1, y_2) \iff x_1 \le y_1 \wedge x_2 \le y_2$. A planar map $T$ monotone in $\le_{\mathrm{SE}}$ satisfies condition~\texttt{(O+)} if $T(x) \le_{\mathrm{NE}} T(y) \implies x \le_{\mathrm{NE}} y$ globally on its domain (an inverse order-preserving property in the dual Northeast order, which forbids all minimal periods $T \ge 2$, whereas the order-reversing condition \texttt{(O-)} permits $T = 2$). For a nonsmooth hysteron Poincar\'e map $P$, coalescence of trajectories (e.g., reaching saturation) makes $P$ non-injective: distinct $x, y$ with $x \not\le_{\mathrm{NE}} y$ can map to $P(x) = P(y)$ (hence $P(x) \le_{\mathrm{NE}} P(y)$), violating global \texttt{(O+)}. Lemma~\ref{lem:S2_quadrant} instead derives a strictly weaker \emph{no-strict-reversal} property directly from single-coordinate switching and Lemma~\ref{lem:S2_barrier}: $u \ll_{-\sigma} v \implies \neg[P(v) \ll_{-\sigma} P(u)]$, which suffices on any finite periodic orbit (where $P|_O$ is automatically bijective).
+
+\subsection{Branches B and C (\texorpdfstring{$C_{12}C_{21} = 0$}{C12 C21 = 0})}
+
+\begin{lemma}[1D Ordered $q$-State Hysteron Under Monotone Jumps and Partial Relaxation]
+\label{lem:S2_1D}
+Consider one ordered $q$-state hysteron $s \in S = \{v_0 < \dots < v_{q-1}\}$ with strict link hysteresis $d_k < a_k$ (non-monotone thresholds permitted).
+\begin{enumerate}
+  \item \emph{(Direction lock)} At fixed $H \notin \{a_k, d_k\}$, any enabled flip sequence moves monotonically in the direction of its first step and terminates finitely.
+  \item \emph{(Unique monotone relaxation from strict stability)} If $s = v_k$ is strictly stable at $H_0$ and $H_1 > H_0$ ($H_1 \notin \{a_j, d_j\}$), downward flips are disabled and every relaxation terminates uniquely at $R_{H_1}^{\uparrow}(v_k) := v_{m^*}$, where $m^* := \min\{m \ge k : m = q-1 \text{ or } H_1 < a_m\}$ (exact dual $R_{H_1}^{\downarrow}(v_k)$ for $H_1 < H_0$).
+  \item \emph{(Partial-relaxation monotone-jump invariance)} If $v_k$ is strictly stable at $H_0$ and $H_0 < H_1 < \dots < H_m$ ($H_j \notin \{a_\ell, d_\ell\}$), then performing any number (zero, partial, or full) of enabled steps at each $H_1,\dots,H_{m-1}$ followed by full relaxation at $H_m$ \emph{always} terminates at $R_{H_m}^{\uparrow}(v_k)$ (exact dual for decreasing jumps).
+  \item \emph{(Order preservation and 1D $T=1$)} Under any periodic piecewise-monotone signal $H(t)$ with finitely many jumps avoiding $\{a_r, d_r\}$ at turning points and one-sided jump limits, $P_{1\mathrm{D}}: \mathcal{S}_{\mathrm{stab}}(H(0)) \to \mathcal{S}_{\mathrm{stab}}(H(0))$ is order-preserving on a finite totally ordered set, so every periodic orbit has $T = 1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1)--(2) follow directly from $d_j < a_j$ and strict stability at $H_0$.
+(3) Induct on $j = 1,\dots,m$ maintaining $k \le \ell \le m^*$ and $d_{\ell-1} < H_j$ (when $\ell > 0$): downward flips remain disabled at $H_j$ (and stay disabled after any upward flip across link $r$ since $H_j > a_r > d_r$), while upward flips cannot pass $m^*$ since $H_j \le H_m < a_{m^*}$. At $j=m$, full relaxation reaches $v_{m^*} = R_{H_m}^{\uparrow}(v_k)$.
+(4) For $k \le \ell$, $m^*(k) \le m^*(\ell)$ preserves order across jumps; any continuous monotone segment $[H_0, H_1]$ is represented identically by a strictly monotone sequence $H_0 < U_1^*+\varepsilon < \dots < U_p^*+\varepsilon < H_1$ of threshold-avoiding fields, so part~(3) yields $R_{H_1}^{\uparrow}(v_k)$, which is order-preserving. An order-preserving bijection of a finite totally ordered set is the identity, giving $T=1$.
+\end{proof}
+
+\begin{lemma}[Branches B and C]
+\label{lem:S2_BC}
+\begin{enumerate}
+  \item \emph{(Branch~C: decoupled $C_{12}=C_{21}=0$, G-turn)} Even when both units trigger simultaneously at a shared threshold $U^*$, their enabled sets at $W=(U^*,\mathrm{dir})$ are completely independent. Each unit moves monotonically in the sweep direction for at most $q_i - 1$ steps per monotone segment (guaranteeing finitely many events per cycle and $P(\mathcal{S}_{\mathrm{stab}}) \subseteq \mathcal{S}_{\mathrm{stab}}$), and any interleaving chosen by $\mathcal{R}$ yields the exact Cartesian product of the two independent 1D outcomes. Lemma~\ref{lem:S2_1D}(4) applied to each unit gives $T = 1$.
+  \item \emph{(Branch~B: unidirectional $C_{12}=0, C_{21}\neq 0$ or symmetrically $C_{21}=0, C_{12}\neq 0$, G-turn + G-cross)} Unit~1 is autonomous ($h_1 = U+b_1$) with at most $q_1 - 1$ flips per monotone segment, so on any periodic orbit $s_1(t+\tau)=s_1(t)$ by Lemma~\ref{lem:S2_1D}(4). By (G-cross) ($\Theta_1 \cap \Theta_2 = \emptyset$), whenever unit~1 triggers at $U^* \in \Theta_1$, unit~2 is strictly stable at $H_0 = U^* + b_2 + C_{21} s_1^{\text{before}}$, and unit~1's monotone cascade $v_{1,k_0}\to\dots\to v_{1,k_m}$ shifts unit~2's field strictly monotonically through threshold-avoiding values $H_0, H_1, \dots, H_m$. By Lemma~\ref{lem:S2_1D}(3), regardless of how $\mathcal{R}$ interleaves unit-1 and unit-2 flips at $W$, unit~2 always reaches the unique state $R_{H_m}(s_2^{\text{before}})$. Between unit-1 jumps, $s_1$ is constant and any unit-2-only trigger at $U^* \in \Theta_2$ holds $s_1$ strictly stable (again by G-cross), moving unit~2 monotonically for at most $q_2 - 1$ steps per sub-segment (guaranteeing finitely many total events per cycle). Thus unit~2 is driven by the autonomous periodic signal with jumps $H_2(t) = U(t) + b_2 + C_{21} s_1(t)$, so Lemma~\ref{lem:S2_1D}(4) yields $s_2(t+\tau)=s_2(t)$ and $T = 1$.
+\end{enumerate}
+\end{lemma}
+
+{\sloppy
+\emph{Boundary regression tests.} The ancillary regression suite \texttt{tests/test\_audit\_boundary\_cases.py} verifies both necessity counterexamples (non-unique relaxation from an unstable initial state when $d_k < a_k$ is non-monotone; scheduler-dependent downstream outcome when G-cross fails) and positive tests of five-state non-monotone partial relaxation, G-cross interleaving, and simultaneous decoupled triggers.
+\par}
+
+%==============================================================================
+\section{Lean~4 Machine-Checked Formalization and Axiom Audit}
+\label{sec:S3}
+%==============================================================================
+
+{\sloppy
+The Lean~4 formalization (\texttt{lean/}, built cleanly with Lean~4.36.0 and Lake~5.0.0; zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms) consists of six pure-core modules over a polymorphic linearly ordered commutative ring \texttt{LinOrdCommRing K}. All $24$ audited theorems in \texttt{CheckAxioms.lean} (logged in \texttt{reports/lean\_build.log}, $16/16$ Lake jobs) depend solely on standard Lean core axioms \texttt{[propext, Quot.sound]} or \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean_interface} specifies the formal mathematical hypotheses and conclusions of the core Lean theorems and maps each abstract hypothesis to the analytic lemma in Sec.~\ref{sec:S2} that discharges it for continuous piecewise-monotone driving protocols.
+\par}
+
+\begin{table}[ht]
+  \centering
+  \caption{Core Lean~4.36.0 theorem interfaces, verified conclusions, and exact bridge to the analytic lemmas of Sec.~\ref{sec:S2} (24 audited theorems total, 0 \texttt{sorry}, standard core axioms only).}
+  \label{tab:lean_interface}
+  \footnotesize
+  \begin{tabular}{@{}p{4.9cm}p{4.4cm}p{3.6cm}p{3.1cm}@{}}
+    \toprule
+    Lean theorem & Formal Lean hypotheses & Checked conclusion & Analytic bridge \\
+    \midrule
+    \texttt{lyapunov2\_strict\_descent} & $DC = J = J^T$ ($\alpha_i>0$), strictly enabled flip & $\Phi_2(s') < \Phi_2(s)$ & Sec.~\ref{sec:S1} (at $U_\varepsilon$) \\
+    \texttt{partial\_relaxation\_monotone} & $d_k < a_k$, strict stab.\ at $H_0$, monotone $H_0,\dots,H_m$ & Final state $= R_{H_m}(v_k)$ & Lemma~\ref{lem:S2_1D}(3) \\
+    \texttt{stable\_barrier\_avalanche} & $\sigma C_{12}>0, \sigma C_{21}>0$, $y$ stable at $W$, $z \preceq_\sigma y$ & Avalanche keeps $\preceq_\sigma y$ & Lemma~\ref{lem:S2_barrier} \\
+    \texttt{theorem1a\_branchA\_on\_domain} & Stable subtype \texttt{Dom}, \texttt{JointTraceBranchA} & Periodic orbits on \texttt{Dom}: $T=1$ & Prop.~\ref{prop:S2_hyperplanes} + Cor.~\ref{cor:S2_monotone} \\
+    \texttt{branchB\_interleaving\_inv} & $C_{12}=0$, monotone unit-1 cascade avoiding $\Theta_2$ & Unique unit-2 target & Lemma~\ref{lem:S2_BC}(2) \\
+    \texttt{theorem1a\_universal\_nogo} & \texttt{SameSignRegime} (Branch A/B/C) & Periodic orbits: $T=1$ & Sec.~\ref{sec:S2} \\
+    \texttt{Witnesses.*} (8 three-state + zero-margin reject) & Exact integer params, \texttt{Option Int} margins & Kernel \texttt{decide} orbit \& period & Sec.~\ref{sec:S5} (Table~\ref{tab:witnesses}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Exact Rational Farkas/Gordan Certificates and Zero-Dependency Replay}
+\label{sec:S4}
+%==============================================================================
+
+\subsection{Explicit Linear Feasibility Encoding \texorpdfstring{$Ax > 0$}{Ax > 0} for Avalanche-Free Half-Sweeps}
+For Theorem~1 ($N = 3$, $b = 0$, $C = C^T$, ferroelastic three-state, symmetric drive $[-U_0, +U_0]$), the $10$-dimensional real parameter vector is
+\begin{equation}
+  x = (r_1, r_2, r_3, f_1, f_2, f_3, C_{12}, C_{13}, C_{23}, U_0)^T \in \mathbb{R}^{10}.
+\end{equation}
+The model domain imposes $7$ homogeneous strict linear inequalities:
+\begin{equation}
+  U_0 > 0, \qquad f_i + r_i > 0, \qquad f_i - r_i > 0 \qquad (i = 1, 2, 3).
+  \label{eq:S4_domain}
+\end{equation}
+No sign restriction on $C_{ij}$ and no superelastic constraint $r_i > 0$ are imposed. For any candidate $L$-event ($0 \le L \le 6$) monotone up-sweep flip sequence $z^{(0)} \xrightarrow{i_1} z^{(1)} \xrightarrow{i_2} \dots \xrightarrow{i_L} z^{(L)}$ in $\{-1,0,+1\}^3$ (where step $m$ increments unit $i_m$ by $+1$ at threshold $U^{(m)} := U_{i_m}^\uparrow(z^{(m-1)})$, a linear form in $x$), the strict positive-margin avalanche-free acceptance criteria (Sec.~\ref{sec:S1}) are \emph{necessary and sufficient} to the following exact finite system of homogeneous strict linear inequalities in $x$:
+\begin{enumerate}
+  \item \textbf{Initial low-field stability at $-U_0$:} for every legal $(z^{(0)}, i, \uparrow) \in \mathcal{E}$, $U_i^\uparrow(z^{(0)}) + U_0 > 0$; for every legal $(z^{(0)}, i, \downarrow) \in \mathcal{E}$, $-U_0 - U_i^\downarrow(z^{(0)}) > 0$.
+  \item \textbf{Strictly monotone interior event thresholds (when $L \ge 1$):}
+  \begin{equation}
+    U^{(1)} + U_0 > 0, \qquad U^{(m)} - U^{(m-1)} > 0 \;\;(2 \le m \le L), \qquad U_0 - U^{(L)} > 0.
+  \end{equation}
+  \item \textbf{Unique trigger at each step $m = 1, \dots, L$:} for every competing unit $j \neq i_m$ with $z^{(m-1)}_j < +1$, $U_j^\uparrow(z^{(m-1)}) - U^{(m)} > 0$.
+  \item \textbf{Zero avalanches (post-flip strict stability at $U^{(m)}$):} for every $m = 1, \dots, L$, every legal $(z^{(m)}, j, \uparrow) \in \mathcal{E}$ satisfies $U_j^\uparrow(z^{(m)}) - U^{(m)} > 0$, and every legal $(z^{(m)}, j, \downarrow) \in \mathcal{E}$ satisfies $U^{(m)} - U_j^\downarrow(z^{(m)}) > 0$.
+  \item \textbf{Final high-field stability at $+U_0$:} for every legal $(z^{(L)}, i, \uparrow) \in \mathcal{E}$, $U_i^\uparrow(z^{(L)}) - U_0 > 0$; for every legal $(z^{(L)}, i, \downarrow) \in \mathcal{E}$, $U_0 - U_i^\downarrow(z^{(L)}) > 0$. (When $L = 0$, conditions~(2)--(4) are vacuous and only~(1) and~(5) apply.)
+\end{enumerate}
+Because each unit can increment by $+1$ at most twice during an avalanche-free up-sweep, enumerating all ordered multiset permutations of increments from every $z^{(0)} \in \{-1,0,+1\}^3$ yields exactly $804$ possible up-sweep flip orderings (including $L=0$ and self-loops; $692$ non-self-loop $Q$-edges $z^{(0)} \to -z^{(L)}$). By inversion symmetry ($b=0, [-U_0,+U_0]$), an avalanche-free $Q$-cycle $(v_0 \to v_1 \to \dots \to v_{k-1} \to v_0)$ with chosen half-sweep encodings $(e_0, \dots, e_{k-1})$ is realizable if and only if the union of Eq.~\eqref{eq:S4_domain} and the row sets of $e_0, \dots, e_{k-1}$ admits a real solution $Ax > 0$.
+
+\subsection{Gordan's Alternative, Lossless \texorpdfstring{$(Z_k \times S_3)$}{(Zk x S3)} Prefix Extinction, and Non-Reciprocal \texorpdfstring{$N = 2$}{N = 2} Enumeration}
+By Gordan's / Farkas' alternative for integer matrix $A \in \mathbb{Z}^{m \times n}$:
+\begin{equation}
+  \exists\, x \in \mathbb{R}^n \text{ with } Ax > 0
+  \;\iff\;
+  \neg\,\exists\, y \in \mathbb{Q}_{\ge 0}^m \text{ with } \sum_{j=1}^m y_j = 1 \text{ and } A^T y = 0.
+\end{equation}
+Every system encountered is certified by either an integer primal solution $x \in \mathbb{Z}^n$ with $Ax > 0$ (\texttt{sat\_int}), a sparse exact rational dual vector $y \in \mathbb{Q}_{\ge 0}^m$ (\texttt{farkas}), or an opposite-row pair $a_p + a_q = 0$ (\texttt{opposite\_rows}, i.e., $y_p = y_q = 1/2$).
+
+For Theorem~1, let $C = (v_0 \to v_1 \to \dots \to v_{k-1} \to v_0)$ be any feasible simple $Q$-cycle of length $k \ge 3$, and let $\mathrm{sort}(v)$ denote the tuple obtained by sorting the three coordinates of $v$ in non-decreasing order. Choose a vertex $v^*$ minimizing $\mathrm{sort}(v)$ lexicographically across $C$, let $m = \mathrm{sort}(v^*)$, pick a unit permutation $\pi \in S_3$ with $\pi(v^*) = m$, and cyclically shift $v^*$ to position~$0$. Then every other vertex $v'$ satisfies $\mathrm{sort}(v') \ge m$ and $v' \ge \mathrm{sort}(v') \ge m$ under lexicographic comparison; since $C$ is simple and $\pi$ is bijective, $v' \neq m$, so $v' > m$ lexicographically. Relabeling $(r_i, f_i, C_{ij})$ by $\pi$ preserves $b=0$, $C=C^T$, Eq.~\eqref{eq:S4_domain}, and $[-U_0,+U_0]$. No $Z_2$ quotient on $\mathcal{L}$ is applied. The depth-first search branches over all compatible half-sweep flip orderings $e_r$ (not merely vertex pairs), pruning any open canonical prefix whose combined row set is infeasible without imposing cycle closure or an artificial depth cap. Because $0$ canonical prefixes survive at depth $8$ vertices (counts by depth $2\dots 8$: $251, 3276, 1480, 716, 166, 10, 0$), no simple $Q$-cycle of any length $k \ge 8$ can exist.
+
+{\sloppy
+For the $N = 2, q = 3$ certification under arbitrary real directed linear couplings (\texttt{certificates/n2\_tristate/}), the $12$-dimensional parameter vector is $x = (d_{10}, a_{10}, d_{11}, a_{11}, d_{20}, a_{20}, d_{21}, a_{21}, C_{12}, C_{21}, U_{\min}, U_{\max})^T \in \mathbb{R}^{12}$ with base domain rows $d_{i,k} < a_{i,k}$ and $U_{\min} < U_{\max}$ (biases $b_i$ are absorbed into threshold shifts; no middle-state window constraint $d_{i,0} < a_{i,1}$ is enforced in the base rows, so UNSAT certifies a strict superset of \texttt{general\_3state\_4th} without invoking Theorem~2). There are $53$ monotone up-sweep flip orderings and $53$ monotone down-sweep flip orderings ($106$ total half-sweeps in $\{-1,0,+1\}^2$). Each full cycle pairs one up-sweep $s_{\mathrm{lo}}^{(n)} \to s_{\mathrm{hi}}^{(n)}$ with one down-sweep $s_{\mathrm{hi}}^{(n)} \to s_{\mathrm{lo}}^{(n+1)}$. Because $F_\uparrow$ and $F_\downarrow$ are deterministic on the orbit, all $T$ low-field states $\{s_{\mathrm{lo}}^{(n)}\}$ are pairwise distinct and all $T$ high-field states $\{s_{\mathrm{hi}}^{(n)}\}$ are pairwise distinct (though $s_{\mathrm{lo}}$ and $s_{\mathrm{hi}}$ may overlap), implying $T \le |\mathcal{S}| = 3^2 = 9$. Canonicalizing by the lexicographically minimal low-field starting vertex $s_{\mathrm{lo}}^{(0)}$ (cyclic $Z_T$ reduction) and pruning open prefixes incrementally exhausts all closed cycles ($T=2$: $1{,}456$ checked; $T=3$: $340$ checked; $T \ge 4$: $0$ surviving prefixes) with $0$ SAT.
+\par}
+
+\subsection{Certificate Inventory, Negative Tamper Tests, and Independent Replay}
+{\sloppy
+All three persistent gzipped JSONL archives are verified from scratch by the zero-dependency standard-library verifier (\texttt{python3 -O scripts/verify\_certificates.py q4 n2\_tristate t3\_full}, using explicit \texttt{require()} guards raising \texttt{ValueError} immune to \texttt{-O}, verifying SHA-256 digests, row lengths, strict \texttt{type(v) is int} checks rejecting \texttt{bool}, exact \texttt{Fraction} primal/dual equations, and full deterministic enumeration replay). The negative regression suite \texttt{tests/test\_p3\_audit\_regressions.py} verifies under both normal Python and \texttt{python3 -O} that $7$ maliciously tampered archives (SHA-256 mismatch, zero-margin SAT vector, \texttt{bool}-as-\texttt{int} injection, $A^T y \neq 0$, $\sum y_j \neq 1$, wrong row width, and hash mismatch) are all strictly rejected with \texttt{ValueError}. Independently, \texttt{reports/round4\_independent\_rows.py} re-derived all $804$ three-unit and $106$ two-unit half-sweep inequality sets directly from scalar local-field evaluations on unit basis vectors, matching $100\%$. Note that the $85{,}135$ sum in Table~\ref{tab:certificates} is the sum of per-bundle unique systems (not deduplicated across \texttt{Q4} and \texttt{T3 Full}). Main-text-to-archive ID mapping: Theorem~1 $\leftrightarrow$ \texttt{T3 (Full)}, $k=4$ sub-bundle $\leftrightarrow$ \texttt{T3 (Q4)}, Theorem~2 $\leftrightarrow$ \texttt{T1a}, $N=2$ arbitrary-coupling certification $\leftrightarrow$ \texttt{T1c}, superelastic $T=5$ witness $\leftrightarrow$ \texttt{T2b}, 2D lattice witness $\leftrightarrow$ \texttt{T2b-2D}, purely superelastic $T=3$ witness $\leftrightarrow$ \texttt{T2c-Sup}, ferroelastic hidden-$T=3$ witness $\leftrightarrow$ \texttt{T2c}, biased $T=2$ witness $\leftrightarrow$ \texttt{T2a}, and weighted-reciprocal binary control $\leftrightarrow$ \texttt{B1}.
+\par}
+
+\begin{table}[ht]
+  \centering
+  \caption{Summary of the three independently audited exact rational certificate bundles ($85{,}135$ linear systems summed across the three bundles; zero \texttt{numpy}/\texttt{scipy} dependencies at verification time).}
+  \label{tab:certificates}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrrl@{}}
+    \toprule
+    Archive bundle & Scope & Per-bundle unique & SAT int & Farkas/Gordan & Opposite rows & Certified result \\
+    \midrule
+    \texttt{certificates/q4/} & $N=3, b=0, C=C^T$, $k=4$ (\texttt{Q4}) & $17{,}427$ & $1{,}794$ & $4{,}386$ & $11{,}247$ & $341$ classes / $1{,}713$ closed $\to 0$ SAT \\
+    \texttt{certificates/n2\_tristate/} & $N=2, q=3$, arb.\ $C_{12}, C_{21}$ (\texttt{T1c}) & $6{,}737$ & $510$ & $118$ & $6{,}109$ & $T\in\{2,\dots,9\}$ ($1{,}796$ closed) $\to 0$ SAT \\
+    \texttt{certificates/t3\_full/} & $N=3, b=0, C=C^T$, all $k \ge 3$ (\texttt{T3 Full}) & $60{,}971$ & $20{,}013$ & $22{,}627$ & $18{,}331$ & Max canonical prefix $7$; $Q\in\{1,2,3,5\}$, $T\in\{1,3,5\}$ \\
+    \midrule
+    \textbf{Sum across bundles} & & $\mathbf{85{,}135}$ & $\mathbf{22{,}317}$ & $\mathbf{27{,}131}$ & $\mathbf{35{,}687}$ & \textbf{100\% PASS (\texttt{python3 -O})} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+%==============================================================================
+\section{Exact Witness Tables, Orbit-Parity Proof, Saturation Reset, and Six-Binary Embedding}
+\label{sec:S5}
+%==============================================================================
+
+\subsection{Self-Contained Proof of the \texorpdfstring{$Q(O) = O$}{Q(O) = O} Orbit-Parity Lemma}
+\begin{lemma}[Orbit-Parity Criterion for Robust Orbits under Inversion Equivariance]
+\label{lem:S5_parity}
+Assume $b = 0$ and symmetric driving $[-U_0,+U_0]$, and let $O = \{x_0, x_1, \dots, x_{T-1}\} \subseteq \mathcal{L}$ be any minimal $T$-periodic robust avalanche-free orbit of $P = F_\downarrow \circ F_\uparrow$ [$P(x_m) = x_{(m+1)\bmod T}$] (so each up-sweep $x_m \to h_m := F_\uparrow(x_m)$ and down-sweep $h_m \to x_{m+1}$ is strictly positive-margin and avalanche-free). Set $Q(x_m) := R(h_m) = -h_m \in \mathcal{L}$. Then:
+\begin{enumerate}
+  \item $Q$ is well defined and robust avalanche-free on the closed finite set $O \cup Q(O)$, satisfying $Q^2(x_m) = P(x_m)$ and $Q(P(x_m)) = P(Q(x_m))$; in particular, $Q(O)$ is also a minimal $T$-periodic robust avalanche-free orbit of $P$.
+  \item If $Q(O) = O$, then $T$ is odd and $Q$ acts on $O$ as a single $T$-cycle ($k = T$).
+  \item If $Q(O) \neq O$, then $O \cap Q(O) = \emptyset$ and $O \cup Q(O)$ is a single $Q$-cycle of length $k = 2T$. In particular, every even-$T$ orbit of $P$ must occur as a disjoint partner pair $(O, Q(O))$ inside a $Q$-cycle of length $k = 2T$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1)~Because $b = 0$, $d_{i,0}=-f_i=-a_{i,1}$, $a_{i,0}=-r_i=-d_{i,1}$, and the drive $[-U_0,+U_0]$ is symmetric, applying state-field inversion $(s, U) \mapsto (-s, -U)$ maps every strictly positive-margin avalanche-free down-sweep $h_m \to x_{m+1}$ bijectively onto a strictly positive-margin avalanche-free up-sweep $Q(x_m) = -h_m \to -x_{m+1} \in \mathcal{H}$, so $F_\uparrow(Q(x_m)) = -x_{m+1}$ and hence $Q^2(x_m) = R(-x_{m+1}) = x_{m+1} = P(x_m)$. Likewise, inverting the robust up-sweep $x_{m+1} \to h_{m+1}$ produces a robust down-sweep $-x_{m+1} \to -h_{m+1} = Q(x_{m+1})$, yielding $P(Q(x_m)) = F_\downarrow(F_\uparrow(Q(x_m))) = Q(x_{m+1}) = Q(P(x_m))$. Thus $Q$ is closed and robust on $O \cup Q(O)$ without assuming global well-definedness of avalanche-free $F_\uparrow$ on all of $\mathcal{L}$. Since $P$ and $Q$ commute on $O \cup Q(O)$, $P^r(Q(x_0)) = Q(x_0) \implies P^{r+1}(x_0) = Q^2(P^r(x_0)) = Q(Q(x_0)) = P(x_0) \implies P^r(x_0) = x_0 \implies T \mid r$, so $Q(O)$ has minimal period $T$.
+
+(2)~If $Q(O) = O$, write $Q(x_0) = x_j$ ($0 \le j < T$). Then $Q(x_m) = Q(P^m(x_0)) = P^m(Q(x_0)) = x_{(m+j)\bmod T}$, so $Q|_O = P^j|_O$. Hence $P|_O = Q^2|_O = P^{2j}|_O$, which gives $2j \equiv 1 \pmod T$. Consequently both $\gcd(2, T) = 1$ ($T$ is odd) and $\gcd(j, T) = 1$ (so $P^j|_O = Q|_O$ generates a single $T$-cycle on $O$).
+
+(3)~If $Q(O) \neq O$, distinct $P$-orbits are disjoint, so $O \cap Q(O) = \emptyset$. Iterating $Q$ alternates between $O$ and $Q(O)$, returning to $x_0$ for the first time at $Q^{2T}(x_0) = P^T(x_0) = x_0$, giving a single $Q$-cycle of length $k = 2T$. In general, any $Q$-cycle of length $k$ induces $P$-orbits of minimal period $T = k / \gcd(k, 2)$.
+\end{proof}
+Applying this identity to the exact minimal $Q$-spectrum $k \in \{1, 2, 3, 5\}$ gives $T = k/\gcd(k,2) \in \{1, 1, 3, 5\} = \{1, 3, 5\}$.
+
+\clearpage
+\subsection{Complete Catalog of Verified Exact Witnesses}
+Table~\ref{tab:witnesses} summarizes all ten exact witnesses analyzed in the main text and Supplemental Material.
+
+\begin{table}[ht!]
+  \centering
+  \caption{Complete catalog of verified witnesses. Exact integer/rational witnesses are checked by \texttt{scripts/verify\_witness.py} in exact \texttt{fractions.Fraction} arithmetic; all $8$ three-state integer witnesses (\texttt{T2b}, \texttt{T2b-2D}, \texttt{T2c-Sup}, \texttt{T2c}, \texttt{T2a}, \texttt{T2a-Sym}, \texttt{Q1}, \texttt{Q2}) are additionally verified by Lean~4.36.0 kernel \texttt{decide} (column ``Lean''). Margins list $(\text{post\_stab}, \text{ep}, \text{gap})$. \texttt{T2b-3D} is certified over true irrational $r^{-3}$ couplings by exact-rational interval arithmetic (Sec.~\ref{sec:S6}).}
+  \label{tab:witnesses}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllccccc@{}}
+    \toprule
+    ID & Model / Class & Parameters & Drive $[U_{\min}, U_{\max}]$ & $s^{(0)}$ & $T$ ($Q$) & Ev. & $(\text{post\_stab}, \text{ep}, \text{gap})$ & Lean \\
+    \midrule
+    \texttt{T2b} & Superelastic, $b=0$, $C=C^T$ & $r=(7,1,1),\, f=(10,9,4),\, C=(-14,-13,-9)$ & $[-10,10]$ & $(1,-1,-1)$ & $5$ ($5$) & $16$ & $(1,2,1)$ & Yes \\
+    \texttt{T2b-2D} & 2D St.\ Venant $\mathbb{Z}^2$ cluster & $r=(1048606,287091,152303),\, f=(1380553,1228250,484250)$ & $[-1380553,1380553]$ & $(1,-1,-1)$ & $5$ ($5$) & $16$ & $(179644,152303,152303)$ & Yes \\
+     & & $C=(-1972250,-1685159,-1228250)$ & & & & & & \\
+    \texttt{T2b-3D} & 3D Eshelby $\mathbb{Z}^3$ ($\nu=1/3$) & $r=(0.4974,0.2494,0.0496),\, f=(0.6514,0.6018,0.2036)$ & $[-0.6514,0.6514]$ & $(1,-1,-1)$ & $5$ ($5$) & $16$ & $\ge 4.95\%\,|C_{12}|$ (interval) & No \\
+     & & $C=(-1.0000,-0.7506,-0.6018)$ & & & & & & \\
+    \texttt{T2c-Sup} & Superelastic, $b=0$, $C=C^T$ & $r=(1,8,9),\, f=(29,26,18),\, C=(-32,-37,-41)$ & $[-97,97]$ & $(-1,-1,-1)$ & $3$ ($3$) & $28$ & $(1,1,1)$ & Yes \\
+    \texttt{T2c} & Ferroelastic, $b=0$, $C=C^T$ & $r=(3,2,-3),\, f=(13,3,10),\, C=(-16,-13,-11)$ & $[-28,28]$ & $(-1,0,-1)$ & $3$ ($3$) & $24$ & $(1,2,1)$ & Yes \\
+    \texttt{T2a} & Ferroelastic, $b\neq 0$, $C=C^T$ & $b=(-10,-10,-30),\, r=(10,-11,20),\, f=(50,30,30)$ & $[-170,90]$ & $(-1,-1,-1)$ & $2$ (--) & $14$ & $(1,10,9)$ & Yes \\
+     & & $C=(-60,-80,-80)$ & & & & & & \\
+    \texttt{T2a-Sym} & Field-shifted \texttt{T2a} & Same $(r,f,C)$, $b=(-50,-50,-70)$ & $[-130,130]$ & $(-1,-1,-1)$ & $2$ (--) & $14$ & $(1,10,9)$ & Yes \\
+    \texttt{Q1} & Zero-event fixed point & $b=0,\, r=(1,1,1),\, f=(3,3,3),\, C=(0,0,0)$ & $[-1,1]$ & $(0,0,0)$ & $1$ ($1$) & $0$ & $(\text{--}, 2, \text{--})$ & Yes \\
+    \texttt{Q2} & Zero-event $Q$-2-cycle & $b=0,\, r=(1,1,1),\, f=(3,3,3),\, C=(-4,0,0)$ & $[-1,1]$ & $(1,-1,0)$ & $1$ ($2$) & $0$ & $(\text{--}, 2, \text{--})$ & Yes \\
+    \texttt{B1} & Binary, $DC=J=J^T$ & $D=\diag(9,20,15),\, u^-=(-7,-3,2),\, u^+=(14,15,12)$ & $[-5,31]$ & $(0,0,0)$ & $2$ (--) & $6$ & $(\tfrac{34}{9}, 2, \tfrac{5}{18})$ & No \\
+     & & $J=(-70,-146,-448)$ & & & & & & \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Complete 16-Event Sequence, Transient Analysis, Unique Saturation Bounds, and Six-Binary Embedding}
+For the superelastic $T = 5$ witness (\texttt{T2b}: $r=(7,1,1)$, $f=(10,9,4)$, $C=(-14,-13,-9)$, $U\in[-10,10]$), the five low-field turning states are
+\begin{equation}
+  (1,-1,-1) \xrightarrow{P} (0,-1,0) \xrightarrow{P} (-1,0,1) \xrightarrow{P} (-1,1,-1) \xrightarrow{P} (0,0,-1) \xrightarrow{P} (1,-1,-1),
+\end{equation}
+{\sloppy
+with $Q$-cycle $(1,-1,-1) \to (-1,1,-1) \to (0,-1,0) \to (0,0,-1) \to (-1,0,1) \to (1,-1,-1)$, where every edge satisfies $s_a + s_b \le (0,0,0)$. The complete exact $16$-event trace and all three per-cycle thermodynamic quantities are listed in Table~\ref{tab:t2b_events}. For the purely superelastic $T = 3$ witness (\texttt{T2c-Sup}: $r=(1,8,9)$, $f=(29,26,18)$, $C=(-32,-37,-41)$, $U\in[-97,+97]$), the $Q$-cycle is $(-1,-1,-1) \to (0,-1,-1) \to (-1,0,-1) \to (-1,-1,-1)$ with up-sweep events $(-87,3)$, $(-60,3)$, $(1,2)$, $(35,2)$, $(68,1)$; $(-50,3)$, $(-23,3)$, $(33,2)$, $(66,1)$; and $(-47,2)$, $(-6,1)$, $(24,1)$, $(69,3)$, $(96,3)$, yielding $P$-orbit $(-1,-1,-1) \to (-1,0,-1) \to (0,-1,-1)$ with visible $S_{\mathrm{lo}} = (-3,-2,-2)$, $\langle f_A \rangle_n = (86/291, 197/1164, 361/1164)$, $\mathcal{A}_n = (80, 93, 65)$, $W_n = (-17, 93, 162)$, and $Q_{\mathrm{diss},n} = (73, 87, 78)$ (sum $238$).
+\par}
+
+\begin{table}[ht]
+  \centering
+  \caption{Complete exact 16-event sequence of the superelastic $T = 5$ witness (\texttt{T2b}, zero avalanches) and its exact per-cycle observables: low-field strain $S_{\mathrm{lo}}$, uniform-$U$ austenite fraction $\langle f_A \rangle_n$, signed branch-area integral $\mathcal{A}_n$, open-path mechanical work $W_n$, and discrete hysteretic dissipation $Q_{\mathrm{diss},n}$.}
+  \label{tab:t2b_events}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}cllccrrr@{}}
+    \toprule
+    Cycle $n$ & Start $s_{\mathrm{lo}}$ & Up-sweep events $(U^*,\; \text{unit}: \text{old}\to\text{new})$ & Down-sweep events $(U^*,\; \text{unit}: \text{old}\to\text{new})$ & $S_{\mathrm{lo}}$ & $\langle f_A \rangle_n$ & $\mathcal{A}_n$ ($W_n$) & $Q_{\mathrm{diss},n}$ \\
+    \midrule
+    1 & $(1,-1,-1)$ & $(3,\; u_3:-1\to 0),\; (8,\; u_3:0\to 1)$ & $(6,\; u_1:1\to 0),\; (-8,\; u_3:1\to 0)$ & $-1$ & $23/120$ & $13$ ($13$) & $6$ \\
+    2 & $(0,-1,0)$ & $(-5,\; u_3:0\to 1),\; (8,\; u_2:-1\to 0)$ & $(3,\; u_1:0\to -1)$ & $-1$ & $9/20$ & $10$ ($0$) & $7$ \\
+    3 & $(-1,0,1)$ & $(4,\; u_2:0\to 1)$ & $(-3,\; u_3:1\to 0),\; (-8,\; u_3:0\to -1)$ & $0$ & $19/120$ & $5$ ($15$) & $7$ \\
+    4 & $(-1,1,-1)$ & $(-6,\; u_1:-1\to 0),\; (8,\; u_3:-1\to 0)$ & $(5,\; u_3:0\to -1),\; (-8,\; u_2:1\to 0)$ & $-1$ & $3/8$ & $5$ ($5$) & $17/2$ \\
+    5 & $(0,0,-1)$ & $(-3,\; u_1:0\to 1)$ & $(-4,\; u_2:0\to -1)$ & $-1$ & $41/120$ & $1$ ($1$) & $11/2$ \\
+    \midrule
+    \textbf{Sum} & & & & & & $\mathbf{34}$ ($\mathbf{34}$) & $\mathbf{34}$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\emph{Full $7$-state low-field map and transient zero-margin caveat.} Exact enumeration over all $27$ states of \texttt{T2b} shows that exactly $7$ states are strictly stable at $U_{\min} = -10$: the $5$ cycle states plus $2$ transient states, mapping under one-sided semantics as $(-1,0,0) \xrightarrow{P} (-1,1,-1)$ (strict positive margins, minimum post-flip margin $3$ at $U^*=-9$) and $(-1,-1,1) \xrightarrow{P} (-1,0,1)$. On the transient from $(-1,-1,1)$, the first up-sweep flip of unit~1 at $U^* = -8$ leads to $(0,-1,1)$, where unit~3 experiences $h_3 = -8 + 9 = +1 = r_3$ (zero downward stability margin at exact $U^* = -8$, strictly stable at the right-sided field $U = -8 + \varepsilon$, then flipping unit~2 at $U^*=8$ and unit~1 down at $U^*=3$). In \texttt{T2b-2D}, $(-1,-1,1)$ triggers a single downward avalanche of unit~3 at $U^* = -1{,}335{,}697$ (margin $-259{,}750$) before likewise locking onto the $T = 5$ orbit. Thus, while all $7$ low-field states are attracted within $1$ cycle at the exact witness parameters under one-sided semantics, the strict positive-margin avalanche-free open-neighborhood guarantee applies to the $T = 5$ periodic orbit and its saturation-reset paths, not uniformly to every transient state.
+
+{\sloppy
+\emph{Unique saturation sufficiency bounds vs.\ first trigger fields (\texttt{tests/test\_p3\_audit\_regressions.py}).} A sufficient condition guaranteeing that \emph{every} non-saturated state has at least one enabled downward (resp.\ upward) flip---and hence by weighted-reciprocal Lyapunov termination that $(-1,-1,-1)$ [resp.\ $(+1,+1,+1)$] is the \emph{unique} stable state reachable from any arbitrary initial configuration---is
+\par}
+\begin{equation}
+  U_{\mathrm{sat}}^- < \min \{U_i^\downarrow(s) : s \in \mathcal{S},\, s_i > -1\}, \qquad
+  U_{\mathrm{sat}}^+ > \max \{U_i^\uparrow(s) : s \in \mathcal{S},\, s_i < +1\}.
+\end{equation}
+For \texttt{T2b}, this sufficient bound is $U_{\mathrm{sat}}^- < -37$ and $U_{\mathrm{sat}}^+ > +37$: crucially, at $U = -35$ (below the first loading trigger $-34$ of $(-1,-1,-1)$), the non-saturated state $(0,-1,-1)$ remains strictly stable (its strict stability window is $(-37, -17)$, approaching $-37$ from above), whereas at $U = -38$ only $(-1,-1,-1)$ is stable. Similarly, for \texttt{T2b-2D}, $U_{\mathrm{sat}}^- < -5{,}037{,}962$ and $U_{\mathrm{sat}}^+ > +5{,}037{,}962$ are sufficient for unique saturation (while $(0,-1,-1)$ remains strictly stable at $U = -4{,}706{,}016$). Once prepared in $(-1,-1,-1)$, ramping upward to $U_{\min}$ executes two strictly positive-margin avalanche-free flips of unit~1, landing deterministically at $s^{(0)} = (1,-1,-1)$: at $U^* = -34, -17$ for \texttt{T2b} and at $U^* = -4{,}706{,}015, -2{,}276{,}856$ for \texttt{T2b-2D}. Once prepared in $(+1,+1,+1)$, ramping downward all the way to $U_{\min}$ (passing through $(-1,1,1)$ at $U_{\max}$) executes four strictly positive-margin avalanche-free flips, landing deterministically at $s^{(3)} = (-1,1,-1)$ (index $3$ in the $0$-based $P$-orbit $s^{(0)}=(1,-1,-1), s^{(1)}=(0,-1,0), s^{(2)}=(-1,0,1), s^{(3)}=(-1,1,-1), s^{(4)}=(0,0,-1)$): at $U^* = 34, 17, -3, -8$ for \texttt{T2b} and at $U^* = 4{,}706{,}015, 2{,}276{,}856, -304{,}606, -941{,}159$ for \texttt{T2b-2D}.
+
+{\sloppy
+\emph{Exact six-binary strictly symmetric embedding (\texttt{tests/test\_t2b\_6binary\_embedding.py}).} Introduce binary bits $z = (x_1, y_1, x_2, y_2, x_3, y_3) \in \{0,1\}^6$ with $s_i = x_i + y_i - 1$ ($i \in \{1,2,3\}$) and legal pairs $(0,0)\mapsto -1$, $(1,0)\mapsto 0$, $(1,1)\mapsto +1$. Define the $6\times 6$ strictly symmetric block coupling matrix $K_{(i,\alpha),(j,\beta)} = C_{ij}$ for $i \neq j$ and $K_{(i,\alpha),(i,\beta)} = 0$ ($\alpha, \beta \in \{x, y\}$), with thresholds $a_{x,i} = -r_i + \sum_{j \neq i} C_{ij}$, $d_{x,i} = -f_i + \sum_{j \neq i} C_{ij}$, $a_{y,i} = f_i + \sum_{j \neq i} C_{ij}$, and $d_{y,i} = r_i + \sum_{j \neq i} C_{ij}$. For \texttt{T2b}, $a = (-34,-17,-24,-14,-23,-18)$ and $d = (-37,-20,-32,-22,-26,-21)$. Because $r_i > 0$, an illegal pair $(x_i,y_i)=(0,1)$ would require simultaneously $h_i < -r_i$ and $h_i > +r_i$, which is impossible; thus $(0,1)$ cannot be stable at any field and is never visited by avalanche-free trajectories from legal states. Exact integer simulation from $z^{(0)}=(1,1,0,0,0,0)$ reproduces all $16$ single-bit events, $0$ avalanches, zero illegal $(0,1)$ states, and minimal period $T = 5$ with $(\text{post\_stab}, \text{ep}, \text{gap}) = (1, 2, 1)$. On legal states both $S = \sum_i(x_i + y_i) - 3$ and $f_A = \frac{1}{3}\sum_i(x_i - y_i)$ are linear functions of the six bits, so abstract time series of $S(U)$ or $f_A(U)$ cannot universally exclude six-binary models; physical distinguishability relies on structural probes resolving a single physical element's parent crystal phase or direct counting of physical elements.
+\par}
+
+%==============================================================================
+\section{Idealized Elastic Compatibility Kernel Derivations}
+\label{sec:S6}
+%==============================================================================
+
+\subsection{2D Saint-Venant Strain Compatibility Kernel on \texorpdfstring{$\mathbb{Z}^2$}{Z2}}
+In 2D square-to-rectangle ferroelasticity~\cite{Kartha1995,Shenoy1999}, integrating out non-order-parameter strains under Saint-Venant compatibility $\nabla \times (\nabla \times \bm{\varepsilon})^T = 0$ in an elastically isotropic matrix yields the far-field dipolar-quadrupolar interaction between deviatoric shear domains $s_i \in \{-1, 0, +1\}$:
+\begin{equation}
+  H_{\mathrm{int}} = \frac{1}{2}\sum_{i\neq j} A_0 \frac{\cos(4\theta_{ij})}{r_{ij}^2} s_i s_j
+  \implies
+  C_{ij} = -A_0 \frac{\cos(4\theta_{ij})}{r_{ij}^2}
+  = -A_0 \frac{\Delta x_{ij}^4 - 6\Delta x_{ij}^2\Delta y_{ij}^2 + \Delta y_{ij}^4}{(\Delta x_{ij}^2 + \Delta y_{ij}^2)^3},
+\end{equation}
+{\sloppy
+using $\cos(4\theta) = \cos^4\theta - 6\cos^2\theta\sin^2\theta + \sin^4\theta$ with $\cos\theta = \Delta x / r$ and $\sin\theta = \Delta y / r$. Thus for any integer lattice positions $\mathbf{r}_i \in \mathbb{Z}^2$, $C_{ij}/A_0 \in \mathbb{Q}$ is an exact rational number. In \texttt{scripts/analyze\_elastic\_kernel\_c2.py}, we fix $\mathbf{r}_1=(0,0)$, reduce $\mathbf{r}_2 \in \{(x,y) \in \mathbb{Z}^2 : 1 \le x \le 7,\ 0 \le y \le x\}$ using square-lattice $C_{4v}$ symmetry, scan $\mathbf{r}_3 \in [-7,7]^2 \setminus \{\mathbf{r}_1, \mathbf{r}_2\}$, and test all $6$ unit-label permutations of each all-antiferromagnetic triangle against the open polyhedral feasible cone of the \emph{fixed} $16$-event superelastic \texttt{T2b} orbit topology (maximizing $\min_k (Ax)_k$ over all domain, $r_i > 0$, endpoint, monotonicity, competitor-gap, and post-flip inequalities normalized by $|C_{12}|$). This finite scan finds $38$ feasible configurations (counting unit permutations); the highest-margin cluster in this scan is $\mathbf{r}_1=(0,0)$, $\mathbf{r}_2=(-4,1)$, $\mathbf{r}_3=(3,1)$, giving exact ratios $(-161/4913, -7/250, -1/49)$ and normalized margin $7.72\%\,|C_{12}|$ (exact integer witness \texttt{T2b-2D} in Table~\ref{tab:witnesses}).
+\par}
+
+\subsection{3D Isotropic Eshelby Pure-Shear Dipole Kernel and Strict Interval Proof}
+For a 3D isotropic elastic medium with shear modulus $\mu$ and Poisson's ratio $\nu$, the Kelvin Green's tensor is~\cite{Eshelby1957,Siems1968}
+\begin{equation}
+  G_{ik}(\mathbf{r}) = \frac{1}{16\pi\mu(1-\nu)r}\left[(3-4\nu)\delta_{ik} + n_i n_k\right], \qquad \mathbf{n} = \mathbf{r}/r.
+\end{equation}
+Define the state-independent reference pure-shear Eshelby force-dipole tensor $\bar{P}_{ab} := P_0(\delta_{a1}\delta_{b1} - \delta_{a2}\delta_{b2})$, so unit $i$ carries dipole tensor $P^{(i)}_{ab} = s_i \bar{P}_{ab}$. The far-field displacement generated by dipole $j$ is $u_a = -s_j \bar{P}_{cd}\partial_d G_{ac}$, and the linear-elastic interaction energy is $H_{\mathrm{int}} = \frac{1}{2}\sum_{i\neq j} U_{\mathrm{3D}}(\mathbf{r}_{ij}) s_i s_j$ with state-independent kernel $U_{\mathrm{3D}}(\mathbf{r}) = +\bar{P}_{ab} \bar{P}_{cd} \partial_b \partial_d G_{ac}(\mathbf{r})$~\cite{Siems1968}. Evaluating the second derivatives explicitly yields $C_{ij}^{\mathrm{3D}}(\mathbf{r}) = -U_{\mathrm{3D}}(\mathbf{r})$:
+\begin{equation}
+  C_{ij}^{\mathrm{3D}}(\mathbf{r}) = -\frac{P_0^2}{16\pi\mu(1-\nu)r^3}\Big[(-4+8\nu) - 12\nu(n_x^2 + n_y^2) + 15(n_x^2 - n_y^2)^2\Big],
+\end{equation}
+which is antiferromagnetic ($C_{ij}^{\mathrm{3D}} < 0$) along $[100]/[010]$ and ferromagnetic ($C_{ij}^{\mathrm{3D}} > 0$) along $[110]$ and $[001]$ for $\nu < 1/2$. At $\nu = 1/3$, random sampling of $15{,}000$ integer-lattice triangles in $[-6,6]^3$ produces $19$ realizations inside the fixed-topology superelastic $T = 5$ feasible cone. Relabeling units $1 \leftrightarrow 2$ and shifting the origin so that $|C_{12}| > |C_{13}| > |C_{23}|$ gives $\mathbf{r}_1 = (0,0,0)$, $\mathbf{r}_2 = (2,-5,1)$, $\mathbf{r}_3 = (1,-9,-2)$ ($r_{12}^2 = 30$, $r_{13}^2 = 86$, $r_{23}^2 = 26$), dimensionless couplings $C_{ij}^{\mathrm{3D}} / [P_0^2/(16\pi\mu(1-\nu))] = (-0.013084, -0.009821, -0.007874)$, and LP optimum $4.96\%\,|C_{12}|$.
+
+\emph{Strict exact-rational interval certification (\texttt{tests/test\_p3\_audit\_regressions.py}).} Because $r_{ij}^{-3} = (r_{ij}^2 \sqrt{r_{ij}^2})^{-1}$ is irrational, we enclose $\sqrt{30}$, $\sqrt{86}$, and $\sqrt{26}$ in $80$-bit exact integer-square-root rational intervals $\ell \le \sqrt{n} \le u$ ($\ell^2 \le n \le u^2$), obtaining exact rational enclosures of $C_{13}^{\mathrm{3D}}/|C_{12}^{\mathrm{3D}}|$ and $C_{23}^{\mathrm{3D}}/|C_{12}^{\mathrm{3D}}|$ of width $< 2 \times 10^{-25}$. Evaluating the guaranteed lower bound of all $67$ homogeneous linear inequalities defining the fixed $16$-event superelastic $T = 5$ feasible cone at the exact rational thresholds of \texttt{T2b-3D} (Table~\ref{tab:witnesses}) proves rigorously without floating-point rounding that $\min_k (Ax)_k / |C_{12}^{\mathrm{3D}}| \ge 0.049578 > 0$ for the exact irrational 3D Eshelby couplings.
+
+\emph{Physical idealizations.} Both elastic-kernel examples test compatibility of the discrete bilinear model with idealized far-field point-dipole kernels in an isotropic matrix (with self-energy/contact terms absorbed into local thresholds), rather than solving a continuous phase-field or three-well continuum-mechanics boundary-value problem. They neglect finite-size multipoles, cubic elastic anisotropy, twin-boundary interfacial energy, and surrounding-domain screening, and assume athermal quasistatic switching with equal dipole weights ($\alpha_1 = \alpha_2 = \alpha_3$, yielding $C = C^T$) alongside heterogeneous weak-hysteresis thresholds ($|C_{12}|/f_i \in [1.43, 4.07]$ for \texttt{T2b-2D}).
+
+%==============================================================================
+\section{Macroscopic Observables, Open-Cycle Thermodynamics, and Disorder Statistics}
+\label{sec:S7}
+%==============================================================================
+
+\subsection{First-Law Thermodynamics of Open Sub-Cycles and Austenite Averaging}
+For a conservative strictly symmetric discrete isothermal cluster ($C = C^T, \alpha_i = 1$), split Eq.~\eqref{eq:S_lyapunov} as $\Phi(s; U) = E_{\mathrm{int}}(s) - U S(s)$, where $S(s) = \sum_{i=1}^N s_i$ is the equal-weight dimensionless transformation strain (measured in experiment after subtracting linear elastic background) and the internal stored energy is
+\begin{equation}
+  E_{\mathrm{int}}(s) := -\frac{1}{2}\sum_{i\neq j} C_{ij} s_i s_j - \sum_{i=1}^N b_i s_i + \sum_{i=1}^N \Psi_i(s_i),
+\end{equation}
+with $\Psi_i(0) = 0$ and $\Psi_i(\pm 1) = (f_i + r_i)/2$ for ferroelastic three-state units. Across an open sub-cycle $n$ ($U: U_{\min} \to U_{\max} \to U_{\min}$) connecting $s_{\mathrm{lo}}^{(n)}$ to $s_{\mathrm{lo}}^{(n+1)}$, three distinct quantities enter the First Law (in dimensionless energy units $[U]\cdot[S]$):
+\begin{enumerate}
+  \item \textbf{External open-path mechanical work:} $W_n := \int_n U\,dS = \sum_{\text{up in } n} U^* - \sum_{\text{dn in } n} U^*$.
+  \item \textbf{Signed branch-area integral:}
+  \begin{equation}
+    \mathcal{A}_n := \int_{U_{\min}}^{U_{\max}} \big[S_\downarrow(U) - S_\uparrow(U)\big]\,dU
+    = W_n - U_{\min}\big(S_{\mathrm{lo}}^{(n+1)} - S_{\mathrm{lo}}^{(n)}\big),
+  \end{equation}
+  which geometrically closes the open sub-cycle with a vertical segment at $U_{\min}$.
+  \item \textbf{Discrete isothermal hysteretic dissipation:} every quasistatic avalanche-free flip of unit $i$ dissipates $-\Delta\Phi_{\mathrm{flip}} = (f_i - r_i)/2 > 0$, giving
+  \begin{equation}
+    \begin{aligned}
+      Q_{\mathrm{diss},n} &:= \sum_{\text{flips in } n} \frac{f_i - r_i}{2}
+      = W_n - \big[E_{\mathrm{int}}(s_{\mathrm{lo}}^{(n+1)}) - E_{\mathrm{int}}(s_{\mathrm{lo}}^{(n)})\big] \\
+      &= \mathcal{A}_n - \big[\Phi(s_{\mathrm{lo}}^{(n+1)}; U_{\min}) - \Phi(s_{\mathrm{lo}}^{(n)}; U_{\min})\big].
+    \end{aligned}
+  \end{equation}
+\end{enumerate}
+Cycle-to-cycle variation of $Q_{\mathrm{diss},n}$ directly reflects which switching links are traversed on cycle $n$, while $\Delta E_{\mathrm{int}}^{(n)} = W_n - Q_{\mathrm{diss},n}$ is the reversible internal energy change stored or released; real transient calorimetric signals additionally contain reversible latent-heat/thermoelastic terms and heat transfer. Summing over a closed super-period telescopes all boundary energy differences:
+\begin{equation}
+  \sum_{n=1}^{T} Q_{\mathrm{diss},n} = \sum_{n=1}^{T} W_n = \sum_{n=1}^{T} \mathcal{A}_n \ge 0,
+\end{equation}
+with strict inequality ($> 0$) whenever the super-period contains at least one switching event (and $= 0$ for zero-event orbits such as \texttt{Q1} and \texttt{Q2}).
+Exact rational evaluation (\texttt{scripts/analyze\_macro\_observables\_c3.py}) verifies all three identities for every active-event witness:
+\begin{itemize}
+  \item \texttt{T2b} ($T=5$): $\mathcal{A}_n = (13, 10, 5, 5, 1)$ ($13:1$), $W_n = (13, 0, 15, 5, 1)$, $Q_{\mathrm{diss},n} = (6, 7, 7, 8.5, 5.5)$ ($17/11 \approx 1.545\times$, sum $34$).
+  \item \texttt{T2b-2D} ($T=5$): $\mathcal{A}_n = (1560197, 1273106, 349462, 511591, 179644)$,\\
+  $W_n = (1560197, -107447, 1730015, 511591, 179644)$,\\
+  $Q_{\mathrm{diss},n} = (663894, 802526.5, 802526.5, 968500, 636553)$ (sum $3{,}874{,}000$).
+  \item \texttt{T2c-Sup} ($T=3$, superelastic): $S_{\mathrm{lo}} = (-3,-2,-2)$, $\mathcal{A}_n = (80, 93, 65)$, $W_n = (-17, 93, 162)$, $Q_{\mathrm{diss},n} = (73, 87, 78)$ (sum $238$).
+  \item \texttt{T2c} ($T=3$, hidden): $S_{\mathrm{lo}} \equiv -2$, $\mathcal{A}_n = W_n = (33, 26, 37)$, $Q_{\mathrm{diss},n} = (31, 35.5, 29.5)$ (sum $96$).
+  \item \texttt{T2a-Sym} ($T=2$): $\mathcal{A}_n = (90, 132)$, $W_n = (-40, 262)$, $Q_{\mathrm{diss},n} = (80, 142)$ (sum $222$).
+\end{itemize}
+The cycle-averaged equal-volume parent austenite fraction is defined as the uniform-$U$ average (equivalent to constant-$|dU/dt|$ triangular driving) of $f_A(s) = \frac{1}{N}\sum_{i=1}^N \delta_{s_i, 0}$ over both half-sweeps:
+\begin{equation}
+  \langle f_A \rangle_n := \frac{1}{2(U_{\max} - U_{\min})}\int_{U_{\min}}^{U_{\max}} \big[f_A(s_\uparrow^{(n)}(U)) + f_A(s_\downarrow^{(n)}(U))\big]\,dU.
+\end{equation}
+
+\subsection{Disorder Monte Carlo Protocol (10-Parameter vs.\ 23-Parameter), Wilson Intervals, and Ensemble Scaling}
+In \texttt{scripts/analyze\_macro\_observables\_c3.py} ($N_{\mathrm{trials}} = 2{,}000$ independent samples per $\sigma$, deterministic NumPy PCG64 seeds $2026$--$2029$, full raw counts/rejections/Wilson bounds archived in \texttt{reports/c3\_disorder\_summary.csv}), each sample is evaluated numerically with scale-normalized tolerance $\epsilon = 10^{-12} U_0$ (not exact rational arithmetic). Non-physical draws are counted as failures in the $N_{\mathrm{trials}} = 2{,}000$ denominator without resampling (zero rejections occur for all $\sigma \le 4\%$). A draw is counted as surviving if and only if starting from the \emph{fixed} initial state $s^{(0)} = (1,-1,-1)$ (this measures direct orbit persistence from $s^{(0)}$, not full-basin attraction from arbitrary initial states) it stays strictly stable at all endpoints, executes strictly interior monotone unique-trigger avalanche-free sweeps over five cycles, and returns to $s^{(0)}$ with minimal period $T = 5$ (allowing event-order variation; under non-reciprocal perturbations $C_{ij} \neq C_{ji}$, the reciprocal Lyapunov dissipation formula does not apply). Two protocols are tested:
+\begin{enumerate}
+  \item \textbf{10-parameter symmetry-preserving (sym):} $p \mapsto p(1+\eta_p)$, $\eta_p \sim \mathcal{N}(0,\sigma^2)$ independently on $(r_i, f_i, C_{12}, C_{13}, C_{23}, U_0)$ ($3+3+3+1=10$ independent draws), rejecting $U_0 \le 0$, $r_i \le 0$, or $r_i \ge f_i$, while keeping $b=0, C=C^T$, and symmetric drive.
+  \item \textbf{23-parameter full symmetry-breaking (SB):} independent multiplicative $\mathcal{N}(0,\sigma^2)$ noise on all $12$ thresholds $(d_{i,0}, a_{i,0}, d_{i,1}, a_{i,1})$ and all $6$ directed off-diagonal couplings $C_{ij}$ ($C_{ij} \neq C_{ji}$), plus $3$ independent additive $\mathcal{N}(0, (\sigma U_0)^2)$ biases $b_i$ (sampled independently even though mathematically absorbable into thresholds) and $2$ independent drive endpoints $U_{\min}, U_{\max}$ ($12+6+3+2=23$ independent random draws; rejecting $U_{\min} \ge U_{\max}$, $d_{i,0} \ge a_{i,0}$, or $d_{i,1} \ge a_{i,1}$; note that this tests the wider link-hysteresis domain rather than enforcing the \texttt{general\_3state\_4th} auxiliary window $d_{i,0} < a_{i,1}$). Full up- and down-sweeps are simulated over all five cycles.
+\end{enumerate}
+Because Gaussian tails are unbounded, $2{,}000/2{,}000$ denotes an observed finite-sample survival fraction ($95\%$ Wilson interval $[99.81\%, 100.0\%]$), not mathematical probability $1$.
+
+\begin{table}[ht!]
+  \centering
+  \caption{Observed numerical avalanche-free $T = 5$ survival counts $k/2{,}000$ (with non-physical rejections $n_{\mathrm{rej}}$ in parentheses when nonzero) under $10$-parameter symmetry-preserving (sym; $\sigma \in [0.5\%, 15\%]$) and $23$-parameter full symmetry-breaking (SB; $\sigma \in [0.5\%, 10\%]$) Gaussian disorder. Every plotted point in Fig.~\ref{fig:S1}(c) and all $95\%$ Wilson confidence intervals are archived in \texttt{reports/c3\_disorder\_summary.csv}.}
+  \label{tab:robustness}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccccccc@{}}
+    \toprule
+    Protocol ($\sigma$) & $0.5\%$ & $1.0\%$ & $2.0\%$ & $3.0\%$ & $4.0\%$ & $5.0\%$ & $7.0\%$ & $10.0\%$ & $12.0\%$ & $15.0\%$ \\
+    \midrule
+    \texttt{T2b} (10p sym, 2026) & $2000$ & $2000$ & $1901$ ($95.1\%$) & $1569$ ($78.5\%$) & $1210$ ($60.5\%$) & $894$ ($44.7\%$) & $452$ ($22.6\%$) & $185$ (rej $13$) & $90$ (rej $39$) & $43$ (rej $104$) \\
+    \texttt{T2b-2D} (10p sym, 2027) & $2000$ & $2000$ & $1936$ ($96.8\%$) & $1589$ ($79.5\%$) & $1120$ ($56.0\%$) & $729$ (rej $1$) & $343$ (rej $1$) & $124$ (rej $62$) & $65$ (rej $83$) & $18$ (rej $201$) \\
+    \texttt{T2b} (23p SB, 2028) & $2000$ & $1995$ ($99.8\%$) & $1524$ ($76.2\%$) & $803$ ($40.2\%$) & $392$ ($19.6\%$) & $188$ ($9.4\%$) & $60$ ($3.0\%$) & $8$ (rej $30$) & -- & -- \\
+    \texttt{T2b-2D} (23p SB, 2029) & $2000$ & $1999$ ($99.95\%$) & $1609$ ($80.5\%$) & $722$ ($36.1\%$) & $292$ ($14.6\%$) & $121$ ($6.1\%$) & $16$ (rej $18$) & $1$ (rej $116$) & -- & -- \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/figS1_dft_biased_disorder.pdf}
+  \caption{Supplemental spectral, biased-drive, and disorder signatures. (a)~One-sided normalized zero-mean DFT amplitude ($\le f_0/2$ Nyquist) of $\mathcal{A}_n$ and $\langle f_A \rangle_n$ for \texttt{T2b} over $100$ steady cycles ($20$ super-periods), showing sharp $f_0/5$ and $2f_0/5$ peaks and exact zero at $f_0/2$. (b)~Inversion-breaking bias witness \texttt{T2a-Sym} [$b = (-50,-50,-70)$] under symmetric driving $[-130,+130]$, unlocking a robust $14$-event $T = 2$ orbit ($S_{\mathrm{lo}} = -3 \leftrightarrow -2$). (c)~Observed numerical $T = 5$ survival fraction from fixed $s^{(0)} = (1,-1,-1)$ ($N_{\mathrm{trials}} = 2{,}000$ per point; exact data in Table~\ref{tab:robustness} and \texttt{reports/c3\_disorder\_summary.csv}) under $10$-parameter symmetry-preserving disorder (solid, up to $15\%$) and $23$-parameter full symmetry-breaking disorder (dotted, up to $10\%$); inset shows exact finite-$M$ ensemble-mean RMS amplitude $\langle A_{f_0/5}\rangle_M / A_1$ for synchronized, $25\%$ phase-aligned subpopulation, and uniformly dephased identical clusters.}
+  \label{fig:S1}
+\end{figure}
+
+\emph{Multi-cluster ensemble readout.} For $M$ independent \emph{identical} $T = 5$ clusters with single-cluster complex DFT modulus $A_1 := |\frac{1}{5}\sum_{n=0}^4 \mathcal{A}_n e^{-2\pi i n / 5}| \approx 2.386$ (the corresponding one-sided real sinusoidal amplitude is $2 A_1 \approx 4.772$) and random phases $\phi_m \in \{0,1,2,3,4\}$, the ensemble-mean signal is divided by $M$, giving normalized complex phasor $Z_M = \frac{1}{M}\sum_{m=1}^M e^{2\pi i \phi_m / 5}$ and exact finite-$M$ root-mean-square amplitude $\langle A_{f_0/5} \rangle_M / A_1 := \sqrt{\mathbb{E}[|Z_M|^2]}$ (distinct from $\mathbb{E}[|Z_M|]$). Under uniform random phases ($p = 0$), $\langle A_{f_0/5} \rangle_M / A_1 = M^{-1/2}$; under a $25\%$ \emph{phase-aligned subpopulation} (each cluster independently forced to phase~$0$ with probability $p = 0.25$ and drawn uniformly otherwise, giving total phase-0 probability $0.25 + 0.75/5 = 0.40$), $\langle A_{f_0/5} \rangle_M / A_1 = \sqrt{p^2 + (1-p^2)/M} \to 0.25$ as $M \to \infty$; unique saturation reset (Sec.~\ref{sec:S5}) achieves $p = 1$ [Fig.~\ref{fig:S1}(c) inset]. Real heterogeneous ensembles with distinct cluster amplitudes, phases, or inter-cluster elastic couplings require direct experimental or micromechanical verification of phase coherence.
+
+% TODO (Author sign-off): Complete human-author verification of all proofs, certificates, and tables before submission.
+\emph{Data, code, and AI-assisted research disclosure.} All Lean~4 source files, exact rational certificate archives, verification scripts, negative tamper tests, disorder CSV tables, and witness JSON files are included with this submission as Supplemental Material ancillary files (permanent public archival repository and DOI to be minted upon publication). Large language model agents assisted in hypothesis exploration, counterexample searches, script and certificate-pipeline engineering, Lean~4 formalization, and manuscript drafting; independent executable verification checks and exact certificate replay underpin all proofs and tables, and the authors assume full responsibility for all content upon submission.
+
+\bibliography{references}
+
+\end{document}

@@ -1,6 +1,6 @@
 # Geometric Constraints and Exact Subharmonic Period Selection in Coupled Ordered Multistate Hysterons
 
-*(PRL Main Manuscript Draft — Revised post-Round 4 Mathematical Audit & P1-3 Independent Novelty Re-Audit; References in [references.bib](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/manuscript/references.bib); Technical Details in [prl_supplemental_outline.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/manuscript/prl_supplemental_outline.md))*
+*(PRL Main Manuscript Draft — Revised post-Round 4 Mathematical Audit & P1-3 Independent Novelty Re-Audit; References in [references.bib](../manuscript/references.bib); Technical Details in [prl_supplemental_outline.md](../manuscript/prl_supplemental_outline.md))*
 
 ---
 

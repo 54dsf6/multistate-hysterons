@@ -498,6 +498,76 @@ theorem T2c_ferroelastic_b0_symmetric_T3_verified :
   decide
 
 -- =====================================================================
+-- 3a2. PURELY SUPERELASTIC (`r_i > 0`) ZERO-BIAS `T = 3` (`Q = 3`) WITNESS
+-- =====================================================================
+
+def paramsT2cSuperelastic : Ferro3Params :=
+  { b0 := 0, b1 := 0, b2 := 0
+    r0 := 1, r1 := 8, r2 := 9
+    f0 := 29, f1 := 26, f2 := 18
+    c01 := -32, c02 := -37, c12 := -41
+    uMin := -97, uMax := 97 }
+
+def initT2cSuperelastic : State3 := ⟨-1, -1, -1⟩
+
+/-- **Machine-Checked Purely Superelastic `T = 3` (`Q = 3`) Witness**:
+    Completes the exact purely superelastic (`r_i > 0`) period spectrum `T ∈ {1, 3, 5}`
+    with `28` single-unit events, zero avalanches, margins `(1, 1, 1)`, and visible `S_lo = (-3, -2, -2)`. -/
+theorem T2c_superelastic_b0_symmetric_T3_verified :
+    paramsT2cSuperelastic.isPurelySuperelastic = true ∧
+    paramsT2cSuperelastic.isZeroBiasSymDrive = true ∧
+    halfCycleQ paramsT2cSuperelastic ⟨-1, -1, -1⟩ = some ⟨0, -1, -1⟩ ∧
+    halfCycleQ paramsT2cSuperelastic ⟨0, -1, -1⟩ = some ⟨-1, 0, -1⟩ ∧
+    halfCycleQ paramsT2cSuperelastic ⟨-1, 0, -1⟩ = some ⟨-1, -1, -1⟩ ∧
+    verifyRobustOrbit paramsT2cSuperelastic initT2cSuperelastic 3 =
+      some {
+        period := 3
+        totalEvents := 28
+        minPostMargin := some 1
+        minGap := some 1
+        minEndMargin := 1
+        lowStates := [⟨-1, -1, -1⟩, ⟨-1, 0, -1⟩, ⟨0, -1, -1⟩]
+        macroSMin := [-3, -2, -2]
+      } ∧
+    hasMinimalPeriod [-3, -2, -2] 3 = true := by
+  decide
+
+-- =====================================================================
+-- 3a3. 2D SAINT-VENANT LATTICE `T = 5` (`Q = 5`) INTEGER WITNESS (`T2b-2D`)
+-- =====================================================================
+
+def paramsT2b2D : Ferro3Params :=
+  { b0 := 0, b1 := 0, b2 := 0
+    r0 := 1048606, r1 := 287091, r2 := 152303
+    f0 := 1380553, f1 := 1228250, f2 := 484250
+    c01 := -1972250, c02 := -1685159, c12 := -1228250
+    uMin := -1380553, uMax := 1380553 }
+
+/-- **Machine-Checked 2D Saint-Venant Crystal-Lattice `T = 5` (`Q = 5`) Witness**:
+    Exact integer realization at `r1=(0,0), r2=(-4,1), r3=(3,1)` with `16` events,
+    zero avalanches, margins `(179644, 152303, 152303)`. -/
+theorem T2b_st_venant_2d_lattice_T5_verified :
+    paramsT2b2D.isPurelySuperelastic = true ∧
+    paramsT2b2D.isZeroBiasSymDrive = true ∧
+    halfCycleQ paramsT2b2D ⟨1, -1, -1⟩ = some ⟨-1, 1, -1⟩ ∧
+    halfCycleQ paramsT2b2D ⟨-1, 1, -1⟩ = some ⟨0, -1, 0⟩ ∧
+    halfCycleQ paramsT2b2D ⟨0, -1, 0⟩ = some ⟨0, 0, -1⟩ ∧
+    halfCycleQ paramsT2b2D ⟨0, 0, -1⟩ = some ⟨-1, 0, 1⟩ ∧
+    halfCycleQ paramsT2b2D ⟨-1, 0, 1⟩ = some ⟨1, -1, -1⟩ ∧
+    verifyRobustOrbit paramsT2b2D initT2b 5 =
+      some {
+        period := 5
+        totalEvents := 16
+        minPostMargin := some 179644
+        minGap := some 152303
+        minEndMargin := 152303
+        lowStates := [⟨1, -1, -1⟩, ⟨0, -1, 0⟩, ⟨-1, 0, 1⟩, ⟨-1, 1, -1⟩, ⟨0, 0, -1⟩]
+        macroSMin := [-1, -1, 0, -1, -1]
+      } ∧
+    hasMinimalPeriod [-1, -1, 0, -1, -1] 5 = true := by
+  decide
+
+-- =====================================================================
 -- 3b. ZERO-EVENT ACHIEVABILITY WITNESSES FOR `Q = 1` AND `Q = 2` (`T = 1`)
 -- =====================================================================
 

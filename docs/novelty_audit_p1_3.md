@@ -1,8 +1,8 @@
 # P1-3 专项系统文献查重报告：数学动力系统、反演偶周期禁行与 2025–2026 预印本补盲
 
 - **日期**：2026-11-29
-- **对应任务书**：[novelty_check_p1_3_brief.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/docs/novelty_check_p1_3_brief.md)
-- **模型与总账基线**：[MODEL_SPEC.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/MODEL_SPEC.md)（v1.2）、[CLAIM_STATUS.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/CLAIM_STATUS.md)（2026-11-29）、[theorem_n2_reciprocal_nogo_v3.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/proofs/theorem_n2_reciprocal_nogo_v3.md)（v3.1）
+- **对应任务书**：[novelty_check_p1_3_brief.md](../docs/novelty_check_p1_3_brief.md)
+- **模型与总账基线**：[MODEL_SPEC.md](../MODEL_SPEC.md)（v1.2）、[CLAIM_STATUS.md](../CLAIM_STATUS.md)（2026-11-29）、[theorem_n2_reciprocal_nogo_v3.md](../proofs/theorem_n2_reciprocal_nogo_v3.md)（v3.1）
 - **检索数据源与合规说明**：本轮查重综合使用了 `literature-search-openalex`（OpenAlex 期刊/预印本/学位论文库，检索时间跨度至 2026 年 11 月 29 日）、`literature-search-arxiv`（arXiv `cond-mat.soft` / `cond-mat.dis-nn` / `cond-mat.mtrl-sci` / `nlin.CD` / `math.DS` / `math.OC` 实时索引与一手全文检索）及公开网络检索，核验了 40 余篇一手文献的精确元数据/DOI/摘要及关键全文（包括 `arXiv:2505.09517` 完整 HTML 文本扫描）。请遵守 [arXiv API 使用条款](https://info.arxiv.org/help/api/index.html)、[OpenAlex 使用文档](https://help.openalex.org/) 及各单篇论文的版权协议。
 
 ---
@@ -19,7 +19,7 @@
 
 ### 评级总表
 
-> 判定标准（与前两轮 [novelty_audit_branch1.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/docs/novelty_audit_branch1.md)、[novelty_audit_branch2.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/docs/novelty_audit_branch2.md) 完全一致）：
+> 判定标准（与前两轮 [novelty_audit_branch1.md](../docs/novelty_audit_branch1.md)、[novelty_audit_branch2.md](../docs/novelty_audit_branch2.md) 完全一致）：
 > - **`[A]`**：当前系统检索未见直接重复或等价证明（真实研究空白 / 候选原创）；
 > - **`[B]`**：存在较强先行工作或局部重叠，但精确数学/物理缺口清晰；
 > - **`[C]`**：已被明确证明或公开发表。

@@ -1,19 +1,19 @@
-=== Lean 4 Clean Build & Axiom Audit Log (Post-Round 4 Refinements) ===
-UTC: 2026-11-29T07:02:04Z
+=== Lean 4 Clean Build & Axiom Audit Log (Post-P3 Rev2 Audit) ===
+UTC: 2026-11-29T10:09:06Z
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 
 --- Check for sorry / axiom / native_decide / admit in lean/MultistateHysterons ---
-lean/MultistateHysterons/Witnesses.lean:6:**zero `sorry`** and **zero extra axioms**:
+MultistateHysterons/Witnesses.lean:6:**zero `sorry`** and **zero extra axioms**:
 
 --- lake clean && lake build ---
-✔ [2/16] Built MultistateHysterons.Basic (7.3s)
-✔ [4/16] Built MultistateHysterons.Lyapunov (6.6s)
-✔ [6/16] Built MultistateHysterons.Lemma4a_1D (9.5s)
-✔ [8/16] Built MultistateHysterons.BranchA_2D (10s)
-✔ [10/16] Built MultistateHysterons.Witnesses (18s)
-✔ [12/16] Built MultistateHysterons.BranchBC_2D (1.1s)
-✔ [14/16] Built MultistateHysterons (636ms)
+✔ [2/16] Built MultistateHysterons.Basic (2.3s)
+✔ [4/16] Built MultistateHysterons.Lyapunov (894ms)
+✔ [6/16] Built MultistateHysterons.Lemma4a_1D (1.0s)
+✔ [8/16] Built MultistateHysterons.BranchA_2D (1.3s)
+✔ [10/16] Built MultistateHysterons.BranchBC_2D (296ms)
+✔ [12/16] Built MultistateHysterons.Witnesses (3.9s)
+✔ [14/16] Built MultistateHysterons (169ms)
 Build completed successfully (16 jobs).
 
 --- Axiom Audit (#print axioms) ---
@@ -42,6 +42,12 @@ Build completed successfully (16 jobs).
  Classical.choice,
  Quot.sound]
 'MultistateHysterons.Witnesses.T2c_ferroelastic_b0_symmetric_T3_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultistateHysterons.Witnesses.T2c_superelastic_b0_symmetric_T3_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultistateHysterons.Witnesses.T2b_st_venant_2d_lattice_T5_verified' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'MultistateHysterons.Witnesses.Q1_zero_event_verified' depends on axioms: [propext, Classical.choice, Quot.sound]

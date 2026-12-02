@@ -1,7 +1,7 @@
 # HANDOFF.md — `multistate-hysterons` 项目交接文档（P0 冻结 → P1 启动）
 
 - **交接日期**：2026-11-29
-- **项目根目录**：`/Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons`
+- **项目根目录**：`<repo-root>`
 - **Git 里程碑**：tag `p0-frozen`（建议新对话直接将本目录设为工作区）
 - **研究定位**：面向 **Physical Review Letters (PRL)** 的凝聚态/铁弹/应变玻璃与软物质理论物理研究 + **Lean 4 形式化证明**。核心主题：**线性耦合有序多态滞回子（Linearly Coupled Ordered Multistate Hysterons）的最小多周期门槛定理、严格对称破界构造与反演对称性周期选择机制**。
 
@@ -11,10 +11,10 @@
 
 请新对话先阅读以下 4 个核心文件以建立完整上下文（其余文件按需查阅）：
 
-1. [MODEL_SPEC.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/MODEL_SPEC.md)（**v1.2，已冻结**）：一般有序 $q$-态、二态基准、铁弹/纯超弹性三态定义，三层耦合分类（$C=C^T$ / $C=D^{-1}J$ / 非互易），统一符号单侧事件语义 `(W, D)`，以及严格正裕量无雪崩见证验收标准。
-2. [CLAIM_STATUS.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/CLAIM_STATUS.md)：全部命题（`T1a–T3`, `B1`）的查重等级、当前独立审计状态与证据路径总账。
-3. [proofs/theorem_n2_reciprocal_nogo_v3.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/proofs/theorem_n2_reciprocal_nogo_v3.md)（**v3.1，已通过第三轮独立手工数学审计**）：`Theorem 1a` 完整严格证明。
-4. [docs/audit_round3_T1a_v3_T3.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/docs/audit_round3_T1a_v3_T3.md)：最新第三轮独立审计结论与剩余 P1/P2 任务标准。
+1. [MODEL_SPEC.md](./MODEL_SPEC.md)（**v1.2，已冻结**）：一般有序 $q$-态、二态基准、铁弹/纯超弹性三态定义，三层耦合分类（$C=C^T$ / $C=D^{-1}J$ / 非互易），统一符号单侧事件语义 `(W, D)`，以及严格正裕量无雪崩见证验收标准。
+2. [CLAIM_STATUS.md](./CLAIM_STATUS.md)：全部命题（`T1a–T3`, `B1`）的查重等级、当前独立审计状态与证据路径总账。
+3. [proofs/theorem_n2_reciprocal_nogo_v3.md](./proofs/theorem_n2_reciprocal_nogo_v3.md)（**v3.1，已通过第三轮独立手工数学审计**）：`Theorem 1a` 完整严格证明。
+4. [docs/audit_round3_T1a_v3_T3.md](./docs/audit_round3_T1a_v3_T3.md)：最新第三轮独立审计结论与剩余 P1/P2 任务标准。
 
 ### 仓库目录地图
 ```text
@@ -58,7 +58,7 @@ multistate-hysterons/
 
 **一键回归自检命令**（新对话接手后可先跑一遍确认基线绿灯）：
 ```bash
-cd /Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons
+cd <repo-root>
 python3 tests/test_audit_boundary_cases.py && python3 scripts/verify_witness.py witnesses/*.json
 ```
 

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupled Ordered Multistate Hysterons — Interactive Explorer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #dbe3ee;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #0072b2;
+      --primary-fg: #ffffff;
+      --teal: #009e73;
+      --verm: #d55e00;
+      --amber: #c77d00;
+      --navy: #183153;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-alt: #18253d;
+      --border: #263654;
+      --fg: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-fg: #082f49;
+      --teal: #34d399;
+      --verm: #fb923c;
+      --amber: #fbbf24;
+      --navy: #e2e8f0;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .btn.primary:hover { opacity: 0.92; }
+    .btn.sm { padding: 4px 9px; font-size: 0.8rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--surface-alt); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .muted { color: var(--muted); }
+    canvas { display: block; width: 100%; border-radius: 6px; }
+    .unit-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .unit-card:last-child { margin-bottom: 0; }
+    .unit-card.flipped {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0, 114, 178, 0.22);
+    }
+    .unit-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .state-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .pill {
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+      opacity: 0.7;
+    }
+    .pill.on {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+      opacity: 1;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .note-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      margin-top: 12px;
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+    .orbit-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .explain-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+    }
+    .explain-list li { margin-bottom: 6px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .mini-stat strong { display: block; color: var(--navy); margin-bottom: 2px; }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Coupled Ordered Multistate Hysterons — Interactive Explorer</h1>
+        <p class="subtitle">耦合有序多态滞回元：纯超弹性双旗形滞回、精确 T=5 逐事件回放、2 单元禁行与 3 单元奇周期选择律</p>
+      </div>
+      <div class="hdr-actions">
+        <button id="theme-toggle" class="btn sm">切换深色 / 浅色</button>
+        <a class="btn sm" href="https://github.com/54dsf6/multistate-hysterons" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="0">① 单开关：纯超弹性 r&gt;0 vs 铁弹性 r&lt;0</button>
+      <button class="tab-btn" data-tab="1">② 3 单元精确 T=5 逐事件交互器 (16 步)</button>
+      <button class="tab-btn" data-tab="2">③ 为什么 2 单元永远 T=1 (Theorem 2)</button>
+      <button class="tab-btn" data-tab="3">④ 为什么 3 单元只留奇数 {1,3,5} (Theorem 1)</button>
+    </div>
+
+    <!-- TAB 0: Single Switch -->
+    <section id="panel-0" class="panel active">
+      <div class="card">
+        <div class="toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="mode-sup" class="btn sm primary">纯超弹性 r = +1（记忆合金眼镜架）</button>
+            <button id="mode-fer" class="btn sm">普通铁弹性 r = -1（可塑铁丝）</button>
+          </div>
+          <label class="mono" style="display:flex;align-items:center;gap:8px;font-size:0.84rem;">
+            <span class="muted">局域场 h:</span>
+            <input id="h-slider" type="range" min="-5.5" max="5.5" step="0.1" value="-5.0" style="width:155px;" />
+            <span id="h-val" style="min-width:42px;text-align:right;font-weight:700;">-5.0</span>
+          </label>
+          <button id="btn-sweep" class="btn sm">自动来回推拉</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <canvas id="c-switch" style="height:260px;"></canvas>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div class="muted" style="font-size:0.82rem;text-align:center;font-weight:600;">物理弹片实时弯曲状态</div>
+            <canvas id="c-blade" style="height:165px;"></canvas>
+            <div id="switch-note" class="note-box" style="margin-top:0;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: Exact T=5 16-Event Explorer -->
+    <section id="panel-1" class="panel">
+      <div class="card">
+        <div class="toolbar">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="muted" style="font-size:0.82rem;font-weight:600;">跳转周期：</span>
+            <button data-cyc="0" class="btn sm cyc-btn mono">C1</button>
+            <button data-cyc="1" class="btn sm cyc-btn mono">C2</button>
+            <button data-cyc="2" class="btn sm cyc-btn mono">C3</button>
+            <button data-cyc="3" class="btn sm cyc-btn mono">C4</button>
+            <button data-cyc="4" class="btn sm cyc-btn mono">C5</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="btn-prev" class="btn sm">◀ 上一步</button>
+            <button id="btn-next" class="btn sm primary">下一步 ▶</button>
+            <button id="btn-play" class="btn sm">自动播放</button>
+          </div>
+        </div>
+        <div class="status-bar mono">
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+            <strong id="lbl-cycle" style="color:var(--primary);">第 1 / 5 圈</strong>
+            <span id="lbl-dir">起点 U = -10</span>
+            <span id="lbl-strain">总应变 S = -1</span>
+          </div>
+          <span id="lbl-obs" class="muted"></span>
+        </div>
+        <div class="grid-2">
+          <div id="units-container"></div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;background:var(--surface-alt);border:1px solid var(--border);border-radius:9px;padding:10px 12px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:6px;">
+              <strong>当前圈滞回曲线 S(U)</strong>
+              <span class="muted">实线上扫 · 虚线下扫</span>
+            </div>
+            <canvas id="loopCanvas" style="height:195px;"></canvas>
+            <div id="orbit-strip" class="orbit-strip mono"></div>
+          </div>
+        </div>
+        <div id="commentary" class="note-box"></div>
+        <div class="muted mono" style="margin-top:8px;font-size:0.78rem;">
+          精确整数见证 T2b（主文 Eq. 3）：r = (7, 1, 1), f = (10, 9, 4), (C₁₂, C₁₃, C₂₃) = (-14, -13, -9), b = 0, U ∈ [-10, +10]；共 16 次单单元翻转、0 次雪崩，严格正裕量 (1, 2, 1)，经精确有理数与 Lean 4 内核双重验证。
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: N=2 Quadrant Barrier -->
+    <section id="panel-2" class="panel">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <canvas id="c-n2" style="height:290px;"></canvas>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div>
+              <strong style="color:var(--primary);font-size:0.98rem;">为什么 2 个有序多态开关永远锁死在 T = 1？</strong>
+              <p class="muted" style="font-size:0.84rem;margin:6px 0 0;">即使 2 个三态开关共有 3² = 9 个状态（多于 3 个二态的 8 个状态），在同号耦合（C₁₂C₂₁ &gt; 0）、单向或解耦下仍严格满足 T = 1：</p>
+              <ol class="explain-list">
+                <li><strong>多周期必须“交换顺序”</strong>：在二维差值平面 (Δ₁, Δ₂) 中，对应从右上第一象限 <strong>Q₁</strong> 跳到左下对角的 <strong>Q₃</strong>。</li>
+                <li><strong>单步翻转禁止斜穿原点</strong>：一次仅有一个单元翻转一档，轨迹只能纯水平或纯竖直移动，绝对不能直接斜跳 Q₁ → Q₃。</li>
+                <li><strong>稳定态壁垒（Stable Barrier）锁死绿区</strong>：无论横走还是竖走，都必然先踏入绿色区 <strong>Q₂ / Q₄</strong>，同号耦合的序单调性会把两条轨道永久锁在绿区里无法互换顺序。</li>
+              </ol>
+              <p class="muted" style="font-size:0.82rem;margin-top:8px;">此外，即使放开任意实数非互易耦合，精确有理数证书（6,737 个系统）也排除了均匀间距 N=2, q=3 无雪崩单扫的全部 T ≥ 2。</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="n2-btn-try" class="btn primary" style="flex:1;justify-content:center;">演示：尝试从 Q₁ 跳到 Q₃</button>
+              <button id="n2-btn-reset" class="btn">重置</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: N=3 Odd-Only Period Selection -->
+    <section id="panel-3" class="panel">
+      <div class="card">
+        <div class="toolbar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="n3-mode-odd" class="btn sm primary">看自对偶奇周期 T = 5（存活 ✓）</button>
+            <button id="n3-mode-even" class="btn sm">看成对偶周期 T = 2 ⇔ Q-4（证书击毙 ✕）</button>
+          </div>
+          <span class="muted mono" style="font-size:0.8rem;">前缀树灭绝序列 (k=2..8)：251 → 3276 → 1480 → 716 → 166 → 10 → 0</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <canvas id="c-n3" style="height:285px;"></canvas>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div>
+              <strong style="color:var(--primary);font-size:0.98rem;">为什么 N = 3, b = 0, C = Cᵀ 精确筛出 T ∈ {1, 3, 5}？</strong>
+              <ol class="explain-list">
+                <li><strong>第一刀：Z₂ 镜像对称（P = Q²）</strong><br/>无偏置加对称单扫 [-U₀, +U₀] 时，把状态和外场同时取反（R(s) = -s），下半圈就是上半圈的精确镜像，因此全圈映射满足 P = Q²。若轨道自对偶（Q(O) = O），必有 2j ≡ 1 (mod T)，<strong>纯代数即禁止所有自对偶偶周期</strong>。</li>
+                <li><strong>第二刀：60,971 套精确有理数证书</strong><br/>对称性本身无法排除“成双成对”的偶周期（O 与 Q(O) 互为镜像，拼成一个长度为 2T 的 Q-圈）。我们无深度截断穷举全部规范简单 Q-圈，用精确整数解与 Farkas/Gordan 有理数对偶证明：所有 Q=4, 6, 7 及 k ≥ 8 全部无解，最终精确锁定 <strong>Q ∈ {1, 2, 3, 5} ⇒ T ∈ {1, 3, 5}</strong>。</li>
+              </ol>
+            </div>
+            <div class="note-box" style="margin-top:0;font-size:0.82rem;">
+              <strong>实验与弹性核落地</strong>：2D Saint-Venant 晶格三角形 r₁=(0,0), r₂=(-4,1), r₃=(3,1)（裕量 7.72%）与 3D Eshelby 晶格簇（80-bit 精确区间证伪误差，裕量 ≥ 4.95%）均落在此 T=5 开放多面体可行域内部。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-grid">
+      <div class="mini-stat">
+        <strong>Theorem 1 — 奇周期选择律</strong>
+        <span class="muted">N=3, b=0, C=Cᵀ 无雪崩单扫严格锁定 T ∈ {1, 3, 5}，纯超弹性子类同样完整实现。</span>
+      </div>
+      <div class="mini-stat">
+        <strong>Theorem 2 — 二单元维度壁垒</strong>
+        <span class="muted">同号耦合 N=2 任意多态（含确定性雪崩）严格 T=1；Lean 4.36.0 验证 24 条核心定理。</span>
+      </div>
+      <div class="mini-stat">
+        <strong>85,135 精确有理数证书</strong>
+        <span class="muted">三套持久化证书包（Q4 / T1c / T3 Full）零依赖标准库重放 + 7 类篡改负面测试全过。</span>
+      </div>
+      <div class="mini-stat">
+        <strong>MIT 开源代码与交互网页</strong>
+        <span class="muted">本网页零外部依赖，支持本地双击打开或 GitHub Pages 直接托管浏览。</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setupHiDPI(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(240, Math.round(rect.width));
+      const h = Math.max(140, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, W: w, H: h };
+    }
+
+    function colors() {
+      const cs = getComputedStyle(document.documentElement);
+      const g = k => cs.getPropertyValue(k).trim();
+      return {
+        bg: g("--surface"),
+        alt: g("--surface-alt"),
+        border: g("--border"),
+        fg: g("--fg"),
+        muted: g("--muted"),
+        primary: g("--primary"),
+        teal: g("--teal"),
+        verm: g("--verm"),
+        amber: g("--amber"),
+        navy: g("--navy"),
+      };
+    }
+
+    // ---- Theme & Tabs ----
+    let activeTab = 0;
+    document.getElementById("theme-toggle").onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      redrawActive();
+    };
+    function setTab(idx) {
+      activeTab = idx;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.tab) === idx);
+      });
+      document.querySelectorAll(".panel").forEach((p, i) => {
+        p.classList.toggle("active", i === idx);
+      });
+      requestAnimationFrame(redrawActive);
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => setTab(Number(b.dataset.tab)));
+
+    // =========================================================================
+    // TAB 0: Single Switch (Superelastic vs Ferroelastic)
+    // =========================================================================
+    let isSuper = true, curH = -5.0, prevH = -5.0, curS = -1, sweepTimer = null, sweepDir = 1;
+    const F_TH = 4.0;
+
+    function updateSwitch(newH) {
+      const r = isSuper ? 1.0 : -1.0;
+      if (newH >= prevH) {
+        if (curS === -1 && newH >= -r) curS = 0;
+        if (curS === 0 && newH >= F_TH) curS = 1;
+      } else {
+        if (curS === 1 && newH <= r) curS = 0;
+        if (curS === 0 && newH <= -F_TH) curS = -1;
+      }
+      prevH = newH; curH = newH;
+      drawTab0();
+    }
+
+    function drawTab0() {
+      const T = colors();
+      const r = isSuper ? 1.0 : -1.0;
+      const { ctx, W, H } = setupHiDPI(document.getElementById("c-switch"));
+      ctx.clearRect(0, 0, W, H);
+      const pad = { l: 42, r: 18, t: 22, b: 32 };
+      const xOf = h => pad.l + ((h + 5.8) / 11.6) * (W - pad.l - pad.r);
+      const yOf = s => pad.t + ((1.35 - s) / 2.7) * (H - pad.t - pad.b);
+
+      ctx.strokeStyle = T.border; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(xOf(0), pad.t); ctx.lineTo(xOf(0), H - pad.b);
+      ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(W - pad.r, yOf(0));
+      ctx.stroke();
+
+      ctx.fillStyle = isSuper ? "rgba(0,114,178,0.11)" : "rgba(213,94,0,0.12)";
+      ctx.fillRect(xOf(-F_TH), yOf(0), xOf(-r) - xOf(-F_TH), yOf(-1) - yOf(0));
+      ctx.fillRect(xOf(r), yOf(1), xOf(F_TH) - xOf(r), yOf(0) - yOf(1));
+
+      ctx.strokeStyle = T.fg; ctx.lineWidth = 2.8; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(xOf(-5.5), yOf(-1)); ctx.lineTo(xOf(-r), yOf(-1));
+      ctx.moveTo(xOf(-F_TH), yOf(0)); ctx.lineTo(xOf(F_TH), yOf(0));
+      ctx.moveTo(xOf(r), yOf(1)); ctx.lineTo(xOf(5.5), yOf(1));
+      ctx.stroke();
+
+      function vArrow(x, y1, y2, col) {
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+        const dir = y2 < y1 ? -1 : 1;
+        ctx.beginPath();
+        ctx.moveTo(x, y2); ctx.lineTo(x - 4.5, y2 - dir * 8); ctx.lineTo(x + 4.5, y2 - dir * 8);
+        ctx.closePath(); ctx.fill();
+      }
+      vArrow(xOf(-r), yOf(-1) - 3, yOf(0) + 4, T.primary);
+      vArrow(xOf(F_TH), yOf(0) - 3, yOf(1) + 4, T.primary);
+      vArrow(xOf(r), yOf(1) + 3, yOf(0) - 4, T.verm);
+      vArrow(xOf(-F_TH), yOf(0) + 3, yOf(-1) - 4, T.verm);
+
+      ctx.font = "11px ui-monospace, monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = T.muted;
+      ctx.fillText("-f = -4", xOf(-F_TH), H - 10);
+      ctx.fillText("+f = +4", xOf(F_TH), H - 10);
+      ctx.fillText("0", xOf(0), H - 10);
+      ctx.fillStyle = T.primary;
+      ctx.fillText(isSuper ? "-r = -1" : "-r = +1", xOf(-r), yOf(-1) + 16);
+      ctx.fillStyle = T.verm;
+      ctx.fillText(isSuper ? "+r = +1" : "+r = -1", xOf(r), yOf(1) - 8);
+
+      ctx.fillStyle = T.muted; ctx.textAlign = "right";
+      ctx.fillText("+1", pad.l - 8, yOf(1) + 4);
+      ctx.fillText("0", pad.l - 8, yOf(0) + 4);
+      ctx.fillText("-1", pad.l - 8, yOf(-1) + 4);
+
+      ctx.strokeStyle = T.primary; ctx.lineWidth = 1.1; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(xOf(curH), pad.t); ctx.lineTo(xOf(curH), H - pad.b); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = T.teal; ctx.beginPath(); ctx.arc(xOf(curH), yOf(curS), 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = T.bg; ctx.lineWidth = 1.8; ctx.stroke();
+
+      // Blade canvas
+      const { ctx: bctx, W: BW, H: BH } = setupHiDPI(document.getElementById("c-blade"));
+      bctx.clearRect(0, 0, BW, BH);
+      bctx.fillStyle = T.border;
+      bctx.fillRect(BW / 2 - 42, BH - 24, 84, 13);
+      const tipX = BW / 2 + curS * Math.min(72, BW * 0.28);
+      const tipY = 34 + Math.abs(curS) * 18;
+      bctx.strokeStyle = curS === 0 ? T.teal : (curS === -1 ? T.primary : T.verm);
+      bctx.lineWidth = 7; bctx.lineCap = "round";
+      bctx.beginPath();
+      bctx.moveTo(BW / 2, BH - 24);
+      bctx.quadraticCurveTo(BW / 2, BH * 0.54, tipX, tipY);
+      bctx.stroke();
+      if (Math.abs(curH) > 0.2) {
+        const fLen = (curH / 5.5) * 52;
+        bctx.strokeStyle = T.fg; bctx.fillStyle = T.fg; bctx.lineWidth = 2.2;
+        bctx.beginPath(); bctx.moveTo(tipX, tipY); bctx.lineTo(tipX + fLen, tipY); bctx.stroke();
+        const dir = fLen > 0 ? 1 : -1;
+        bctx.beginPath();
+        bctx.moveTo(tipX + fLen, tipY);
+        bctx.lineTo(tipX + fLen - dir * 7, tipY - 4.5);
+        bctx.lineTo(tipX + fLen - dir * 7, tipY + 4.5);
+        bctx.closePath(); bctx.fill();
+      }
+      bctx.fillStyle = T.fg; bctx.font = "bold 13px sans-serif"; bctx.textAlign = "center";
+      bctx.fillText(curS === -1 ? "s = -1（左弯马氏体 M−）" : curS === 0 ? "s = 0（笔直奥氏体 A）" : "s = +1（右弯马氏体 M+）", BW / 2, 18);
+
+      document.getElementById("h-val").textContent = (curH >= 0 ? "+" : "") + curH.toFixed(1);
+      document.getElementById("switch-note").innerHTML = isSuper
+        ? `<strong>纯超弹性 (r = +1 &gt; 0)</strong>：外力刚松到 <code class="mono">h = -1</code>（仍在向左拉！）弹片就靠自身恢复力弹回笔直 <code class="mono">0</code>；零场 <code class="mono">h = 0</code> 无残余应变。`
+        : `<strong>普通铁弹性 (r = -1 &lt; 0)</strong>：外力松到 <code class="mono">h = 0</code> 仍弯在 <code class="mono">-1</code>，必须<strong>反向向右推过 +1</strong> 才能扳回 <code class="mono">0</code>。`;
+    }
+
+    document.getElementById("h-slider").oninput = e => updateSwitch(parseFloat(e.target.value));
+    document.getElementById("mode-sup").onclick = () => {
+      isSuper = true;
+      document.getElementById("mode-sup").className = "btn sm primary";
+      document.getElementById("mode-fer").className = "btn sm";
+      updateSwitch(curH);
+    };
+    document.getElementById("mode-fer").onclick = () => {
+      isSuper = false;
+      document.getElementById("mode-fer").className = "btn sm primary";
+      document.getElementById("mode-sup").className = "btn sm";
+      updateSwitch(curH);
+    };
+    document.getElementById("btn-sweep").onclick = e => {
+      if (sweepTimer) { clearInterval(sweepTimer); sweepTimer = null; e.target.textContent = "自动来回推拉"; }
+      else {
+        e.target.textContent = "暂停";
+        sweepTimer = setInterval(() => {
+          let next = curH + sweepDir * 0.25;
+          if (next >= 5.4) { next = 5.4; sweepDir = -1; }
+          if (next <= -5.4) { next = -5.4; sweepDir = 1; }
+          document.getElementById("h-slider").value = next.toFixed(1);
+          updateSwitch(next);
+        }, 70);
+      }
+    };
+
+    // =========================================================================
+    // TAB 1: Exact T=5 16-Event Explorer (T2b)
+    // =========================================================================
+    const R = [7, 1, 1], F = [10, 9, 4];
+    const C = [[0, -14, -13], [-14, 0, -9], [-13, -9, 0]];
+    const CYCLES = [
+      { n: 1, s_lo: [1,-1,-1], s_hi: [1,-1,1], s_next: [0,-1,0], A: 13, fA: "19.2%",
+        up: [{ U: 3, u: 2, from: [1,-1,-1], to: [1,-1,0] }, { U: 8, u: 2, from: [1,-1,0], to: [1,-1,1] }],
+        dn: [{ U: 6, u: 0, from: [1,-1,1], to: [0,-1,1] }, { U: -8, u: 2, from: [0,-1,1], to: [0,-1,0] }] },
+      { n: 2, s_lo: [0,-1,0], s_hi: [0,0,1], s_next: [-1,0,1], A: 10, fA: "45.0%",
+        up: [{ U: -5, u: 2, from: [0,-1,0], to: [0,-1,1] }, { U: 8, u: 1, from: [0,-1,1], to: [0,0,1] }],
+        dn: [{ U: 3, u: 0, from: [0,0,1], to: [-1,0,1] }] },
+      { n: 3, s_lo: [-1,0,1], s_hi: [-1,1,1], s_next: [-1,1,-1], A: 5, fA: "15.8%",
+        up: [{ U: 4, u: 1, from: [-1,0,1], to: [-1,1,1] }],
+        dn: [{ U: -3, u: 2, from: [-1,1,1], to: [-1,1,0] }, { U: -8, u: 2, from: [-1,1,0], to: [-1,1,-1] }] },
+      { n: 4, s_lo: [-1,1,-1], s_hi: [0,1,0], s_next: [0,0,-1], A: 5, fA: "37.5%",
+        up: [{ U: -6, u: 0, from: [-1,1,-1], to: [0,1,-1] }, { U: 8, u: 2, from: [0,1,-1], to: [0,1,0] }],
+        dn: [{ U: 5, u: 2, from: [0,1,0], to: [0,1,-1] }, { U: -8, u: 1, from: [0,1,-1], to: [0,0,-1] }] },
+      { n: 5, s_lo: [0,0,-1], s_hi: [1,0,-1], s_next: [1,-1,-1], A: 1, fA: "34.2%",
+        up: [{ U: -3, u: 0, from: [0,0,-1], to: [1,0,-1] }],
+        dn: [{ U: -4, u: 1, from: [1,0,-1], to: [1,-1,-1] }] }
+    ];
+    const STEPS = [];
+    let evIdx = 0;
+    CYCLES.forEach((c, ci) => {
+      STEPS.push({ ci, dir: "start", U: -10, s: c.s_lo, flipped: -1, evNum: evIdx,
+        msg: `第 ${c.n} 圈起点（U = -10）：3 个单元处于 (${c.s_lo.join(", ")})，全部严格稳定。开始向上拉外场 U: -10 → +10。` });
+      c.up.forEach(e => {
+        evIdx++;
+        const oldVal = e.from[e.u], newVal = e.to[e.u];
+        const th = oldVal === -1 ? `-r_${e.u+1} = -${R[e.u]}` : `+f_${e.u+1} = +${F[e.u]}`;
+        const hBefore = e.U + C[e.u][0]*e.from[0] + C[e.u][1]*e.from[1] + C[e.u][2]*e.from[2];
+        STEPS.push({ ci, dir: "up", U: e.U, s: e.to, flipped: e.u, evNum: evIdx,
+          msg: `事件 #${evIdx}（上扫 U = ${e.U >= 0 ? "+"+e.U : e.U}）：单元 ${e.u+1} 的局域场 h = ${hBefore} 撞到上跳阈值 ${th}，独自从 ${oldVal} 跳到 ${newVal}；其余两单元仍严格稳定（无雪崩）！` });
+      });
+      STEPS.push({ ci, dir: "turn", U: 10, s: c.s_hi, flipped: -1, evNum: evIdx,
+        msg: `第 ${c.n} 圈顶点（U = +10）：到达高场态 (${c.s_hi.join(", ")})。反向拉回外场 U: +10 → -10。` });
+      c.dn.forEach(e => {
+        evIdx++;
+        const oldVal = e.from[e.u], newVal = e.to[e.u];
+        const th = oldVal === 1 ? `+r_${e.u+1} = +${R[e.u]}` : `-f_${e.u+1} = -${F[e.u]}`;
+        const hBefore = e.U + C[e.u][0]*e.from[0] + C[e.u][1]*e.from[1] + C[e.u][2]*e.from[2];
+        STEPS.push({ ci, dir: "dn", U: e.U, s: e.to, flipped: e.u, evNum: evIdx,
+          msg: `事件 #${evIdx}（下扫 U = ${e.U >= 0 ? "+"+e.U : e.U}）：单元 ${e.u+1} 的局域场 h = ${hBefore} 跌破下跳阈值 ${th}，从 ${oldVal} 跌回 ${newVal}（无雪崩）！` });
+      });
+      if (ci === 4) {
+        STEPS.push({ ci, dir: "end", U: -10, s: c.s_next, flipped: -1, evNum: evIdx,
+          msg: `第 5 圈结束（U = -10）：精准回到起点 (1, -1, -1)！历时 5 圈、16 次单单元翻转、0 次雪崩，这就是极小周期 T = 5！` });
+      }
+    });
+
+    let curStep = 0, playTimer = null;
+    function localField(i, U, s) { return U + C[i][0]*s[0] + C[i][1]*s[1] + C[i][2]*s[2]; }
+    function stabWin(i, v) { return v === -1 ? `(-∞, -${R[i]})` : v === 0 ? `(-${F[i]}, +${F[i]})` : `(+${R[i]}, +∞)`; }
+
+    function drawTab1() {
+      const T = colors();
+      const step = STEPS[curStep], cyc = CYCLES[step.ci];
+      const S = step.s[0] + step.s[1] + step.s[2];
+      document.getElementById("lbl-cycle").textContent = `第 ${cyc.n} / 5 圈`;
+      document.getElementById("lbl-dir").textContent =
+        step.dir === "start" ? "起点 U = -10" :
+        step.dir === "up" ? `上扫 ↑ · U = ${step.U >= 0 ? "+"+step.U : step.U}` :
+        step.dir === "turn" ? "顶点 U = +10" :
+        step.dir === "dn" ? `下扫 ↓ · U = ${step.U >= 0 ? "+"+step.U : step.U}` : "完成 5 圈回归！U = -10";
+      document.getElementById("lbl-strain").textContent = `总应变 S = ${S}`;
+      document.getElementById("lbl-obs").textContent = `面积 A${cyc.n} = ${cyc.A} · 奥氏体均值 ${cyc.fA} · 事件 ${step.evNum}/16`;
+
+      document.querySelectorAll(".cyc-btn").forEach(btn => {
+        btn.className = Number(btn.dataset.cyc) === step.ci ? "btn sm cyc-btn mono primary" : "btn sm cyc-btn mono";
+      });
+
+      document.getElementById("units-container").innerHTML = [0, 1, 2].map(i => {
+        const v = step.s[i], h = localField(i, step.U, step.s), isFlip = step.flipped === i;
+        const badge = isFlip ? `<span class="badge">刚翻转!</span>` : `<span class="muted mono" style="font-size:0.78rem;">稳定窗 ${stabWin(i, v)}</span>`;
+        const pills = [-1, 0, 1].map(sv => {
+          const lbl = sv === -1 ? "-1 (M−)" : sv === 0 ? "0 (奥氏体)" : "+1 (M+)";
+          return `<div class="pill mono ${sv === v ? "on" : ""}">${lbl}</div>`;
+        }).join("");
+        return `<div class="unit-card ${isFlip ? "flipped" : ""}">
+          <div class="unit-hdr">
+            <span><strong>单元 ${i+1}</strong> <span class="muted mono">(r=${R[i]}, f=${F[i]})</span></span>
+            <span class="mono">h<sub>${i+1}</sub> = <strong>${h >= 0 ? "+"+h : h}</strong></span>
+            ${badge}
+          </div>
+          <div class="state-pills">${pills}</div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("orbit-strip").innerHTML =
+        CYCLES.map((c, idx) => `<span style="${idx === step.ci ? "color:var(--primary);font-weight:700;text-decoration:underline;" : "color:var(--muted);"}">C${c.n}</span>`)
+          .join(`<span class="muted">→</span>`) + `<span class="muted">→ C1</span>`;
+      document.getElementById("commentary").textContent = step.msg;
+
+      const { ctx, W, H } = setupHiDPI(document.getElementById("loopCanvas"));
+      ctx.clearRect(0, 0, W, H);
+      const pad = { l: 28, r: 12, t: 12, b: 24 };
+      const xOf = u => pad.l + ((u + 10) / 20) * (W - pad.l - pad.r);
+      const yOf = s => pad.t + ((1.4 - s) / 2.8) * (H - pad.t - pad.b);
+      ctx.strokeStyle = T.border; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(W - pad.r, yOf(0));
+      ctx.moveTo(xOf(0), pad.t); ctx.lineTo(xOf(0), H - pad.b);
+      ctx.stroke();
+      ctx.fillStyle = T.muted; ctx.font = "11px ui-monospace, monospace";
+      ctx.textAlign = "center"; [-10, 0, 10].forEach(u => ctx.fillText(u, xOf(u), H - 7));
+      ctx.textAlign = "right"; [-1, 0, 1].forEach(s => ctx.fillText(s, pad.l - 6, yOf(s) + 4));
+
+      const sum = a => a[0] + a[1] + a[2];
+      const upPts = [[-10, sum(cyc.s_lo)]];
+      cyc.up.forEach(e => { upPts.push([e.U, sum(e.from)]); upPts.push([e.U, sum(e.to)]); });
+      upPts.push([10, sum(cyc.s_hi)]);
+      const dnPts = [[10, sum(cyc.s_hi)]];
+      cyc.dn.forEach(e => { dnPts.push([e.U, sum(e.from)]); dnPts.push([e.U, sum(e.to)]); });
+      dnPts.push([-10, sum(cyc.s_next)]);
+
+      ctx.strokeStyle = T.primary; ctx.lineWidth = 2.4; ctx.setLineDash([]);
+      ctx.beginPath(); upPts.forEach(([u, s], k) => k ? ctx.lineTo(xOf(u), yOf(s)) : ctx.moveTo(xOf(u), yOf(s))); ctx.stroke();
+      ctx.strokeStyle = T.verm; ctx.lineWidth = 2.2; ctx.setLineDash([5, 3]);
+      ctx.beginPath(); dnPts.forEach(([u, s], k) => k ? ctx.lineTo(xOf(u), yOf(s)) : ctx.moveTo(xOf(u), yOf(s))); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = T.teal; ctx.beginPath(); ctx.arc(xOf(step.U), yOf(S), 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = T.fg; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+
+    document.getElementById("btn-prev").onclick = () => { curStep = (curStep - 1 + STEPS.length) % STEPS.length; drawTab1(); };
+    document.getElementById("btn-next").onclick = () => { curStep = (curStep + 1) % STEPS.length; drawTab1(); };
+    document.getElementById("btn-play").onclick = e => {
+      if (playTimer) { clearInterval(playTimer); playTimer = null; e.target.textContent = "自动播放"; }
+      else {
+        e.target.textContent = "暂停";
+        playTimer = setInterval(() => { curStep = (curStep + 1) % STEPS.length; drawTab1(); }, 1150);
+      }
+    };
+    document.querySelectorAll(".cyc-btn").forEach(btn => {
+      btn.onclick = () => { curStep = STEPS.findIndex(s => s.ci === Number(btn.dataset.cyc)); drawTab1(); };
+    });
+
+    // =========================================================================
+    // TAB 2: N=2 Quadrant Barrier
+    // =========================================================================
+    let n2Anim = 0;
+    function drawTab2() {
+      const T = colors();
+      const { ctx, W, H } = setupHiDPI(document.getElementById("c-n2"));
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2 + 8, cy = H / 2 - 4, Rq = Math.min(W * 0.36, H * 0.40);
+
+      ctx.fillStyle = "rgba(230,159,0,0.12)"; ctx.fillRect(cx, cy - Rq, Rq, Rq);
+      ctx.fillStyle = "rgba(213,94,0,0.12)"; ctx.fillRect(cx - Rq, cy, Rq, Rq);
+      ctx.fillStyle = "rgba(0,158,115,0.13)"; ctx.fillRect(cx - Rq, cy - Rq, Rq, Rq);
+      ctx.fillStyle = "rgba(0,158,115,0.13)"; ctx.fillRect(cx, cy, Rq, Rq);
+
+      ctx.strokeStyle = T.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx - Rq, cy); ctx.lineTo(cx + Rq, cy);
+      ctx.moveTo(cx, cy - Rq); ctx.lineTo(cx, cy + Rq);
+      ctx.stroke();
+
+      ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = T.amber; ctx.fillText("Q₁（起点顺序）", cx + Rq / 2, cy - Rq + 18);
+      ctx.fillStyle = T.verm; ctx.fillText("Q₃（目标：互换顺序）", cx - Rq / 2, cy + Rq - 10);
+      ctx.fillStyle = T.teal; ctx.fillText("Q₂ 绿区（锁死）", cx - Rq / 2, cy - Rq + 18);
+      ctx.fillStyle = T.teal; ctx.fillText("Q₄ 绿区（壁垒锁死）", cx + Rq / 2, cy + Rq - 10);
+
+      const sx = cx + Rq * 0.55, sy = cy - Rq * 0.55, tx = cx - Rq * 0.55, ty = cy + Rq * 0.55;
+      ctx.fillStyle = T.fg; ctx.beginPath(); ctx.arc(sx, sy, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = T.verm; ctx.fillRect(tx - 6, ty - 6, 12, 12);
+
+      ctx.strokeStyle = T.verm; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(sx - 6, sy + 6); ctx.lineTo(tx + 8, ty - 8); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = T.bg; ctx.fillRect(cx - 56, cy - 13, 112, 26);
+      ctx.strokeStyle = T.verm; ctx.lineWidth = 1.2; ctx.strokeRect(cx - 56, cy - 13, 112, 26);
+      ctx.fillStyle = T.verm; ctx.font = "bold 12px sans-serif";
+      ctx.fillText("✕ 禁止斜穿原点", cx, cy + 4);
+
+      if (n2Anim === 1) {
+        const mx = sx, my = cy + Rq * 0.36;
+        ctx.strokeStyle = T.primary; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(sx, sy + 7); ctx.lineTo(mx, my - 6); ctx.stroke();
+        ctx.fillStyle = T.primary;
+        ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx - 5.5, my - 10); ctx.lineTo(mx + 5.5, my - 10); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.arc(mx, my, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "bold 11.5px sans-serif"; ctx.fillStyle = T.teal;
+        ctx.fillText("只翻1个开关→掉进绿区被锁死!", cx + Rq * 0.45, my + 24);
+      }
+
+      ctx.fillStyle = T.muted; ctx.font = "11.5px ui-monospace, monospace";
+      ctx.fillText("Δ₁ = v₁ - u₁", cx, H - 8);
+      ctx.save(); ctx.translate(16, cy); ctx.rotate(-Math.PI / 2);
+      ctx.fillText("Δ₂ = -σ(v₂ - u₂)", 0, 0); ctx.restore();
+    }
+    document.getElementById("n2-btn-try").onclick = () => { n2Anim = 1; drawTab2(); };
+    document.getElementById("n2-btn-reset").onclick = () => { n2Anim = 0; drawTab2(); };
+
+    // =========================================================================
+    // TAB 3: N=3 Odd vs Even
+    // =========================================================================
+    let n3ShowOdd = true;
+    function drawTab3() {
+      const T = colors();
+      const { ctx, W, H } = setupHiDPI(document.getElementById("c-n3"));
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2 + 8;
+
+      if (n3ShowOdd) {
+        ctx.fillStyle = T.teal; ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("自对偶奇周期 T = 5（实线 Q 半圈镜像，虚线 P = Q² 整圈跳 2 步）✓", cx, 20);
+        const Rad = Math.min(W * 0.25, H * 0.34);
+        const pts = [];
+        for (let i = 0; i < 5; i++) {
+          const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+          pts.push([cx + Rad * Math.cos(a), cy + Rad * Math.sin(a)]);
+        }
+        ctx.strokeStyle = T.amber; ctx.lineWidth = 1.7; ctx.setLineDash([5, 3]);
+        for (let i = 0; i < 5; i++) {
+          const [x1, y1] = pts[i], [x2, y2] = pts[(i + 2) % 5];
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.strokeStyle = T.primary; ctx.lineWidth = 2.6;
+        for (let i = 0; i < 5; i++) {
+          const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % 5];
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        }
+        const names = ["C1", "C4", "C2", "C5", "C3"];
+        pts.forEach(([x, y], i) => {
+          ctx.fillStyle = i === 0 ? T.teal : T.bg;
+          ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = T.primary; ctx.lineWidth = 2.2; ctx.stroke();
+          ctx.fillStyle = i === 0 ? "#ffffff" : T.fg; ctx.font = "bold 12px ui-monospace, monospace";
+          ctx.fillText(names[i], x, y + 4);
+        });
+        ctx.fillStyle = T.muted; ctx.font = "11.5px sans-serif";
+        ctx.fillText("奇数长度保证 P = Q² 仍遍历全部 5 个态：C1 → C2 → C3 → C4 → C5 → C1", cx, H - 10);
+      } else {
+        ctx.fillStyle = T.verm; ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("成对偶周期 T = 2 ⇔ Q-4 圈（60,971 精确证书证明：0 解 ✕）", cx, 20);
+        const dx = Math.min(125, W * 0.28), dy = Math.min(58, H * 0.22);
+        const pts = [[cx - dx, cy - dy], [cx + dx, cy - dy], [cx + dx, cy + dy], [cx - dx, cy + dy]];
+        ctx.strokeStyle = T.verm; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+        ctx.closePath(); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = T.muted; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[2][0], pts[2][1]);
+        ctx.moveTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[3][0], pts[3][1]);
+        ctx.stroke();
+        const labels = ["O: a₁", "Q(O): b₁", "O: a₂", "Q(O): b₂"];
+        pts.forEach(([x, y], i) => {
+          ctx.fillStyle = T.bg; ctx.beginPath(); ctx.arc(x, y, 27, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = T.verm; ctx.lineWidth = 2.2; ctx.stroke();
+          ctx.fillStyle = T.fg; ctx.font = "bold 11px ui-monospace, monospace"; ctx.fillText(labels[i], x, y + 4);
+        });
+        ctx.fillStyle = T.bg; ctx.fillRect(cx - 68, cy - 18, 136, 36);
+        ctx.strokeStyle = T.verm; ctx.lineWidth = 2; ctx.strokeRect(cx - 68, cy - 18, 136, 36);
+        ctx.fillStyle = T.verm; ctx.font = "bold 13px sans-serif";
+        ctx.fillText("✕ Farkas 证伪: 0 解", cx, cy + 5);
+        ctx.fillStyle = T.muted; ctx.font = "11.5px sans-serif";
+        ctx.fillText("纯对称性允许这对孪生 T=2，但线性不等式系统无任何实数解", cx, H - 10);
+      }
+    }
+    document.getElementById("n3-mode-odd").onclick = () => {
+      n3ShowOdd = true;
+      document.getElementById("n3-mode-odd").className = "btn sm primary";
+      document.getElementById("n3-mode-even").className = "btn sm";
+      drawTab3();
+    };
+    document.getElementById("n3-mode-even").onclick = () => {
+      n3ShowOdd = false;
+      document.getElementById("n3-mode-even").className = "btn sm primary";
+      document.getElementById("n3-mode-odd").className = "btn sm";
+      drawTab3();
+    };
+
+    function redrawActive() {
+      if (activeTab === 0) drawTab0();
+      if (activeTab === 1) drawTab1();
+      if (activeTab === 2) drawTab2();
+      if (activeTab === 3) drawTab3();
+    }
+    window.addEventListener("resize", redrawActive);
+    redrawActive();
+  </script>
+</body>
+</html>

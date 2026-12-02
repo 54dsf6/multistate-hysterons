@@ -11,7 +11,7 @@
 - Strict positive-margin acceptance criteria for avalanche-free witnesses (`MODEL_SPEC.md` §4.2).
 
 ## S2. Complete Proof of Theorem 1 (`T1a` v3.1: $N = 2$ Same-Sign Ordered Multistate No-Go)
-- Full self-contained reproduction of [theorem_n2_reciprocal_nogo_v3.md](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/proofs/theorem_n2_reciprocal_nogo_v3.md):
+- Full self-contained reproduction of [theorem_n2_reciprocal_nogo_v3.md](../proofs/theorem_n2_reciprocal_nogo_v3.md):
   - **Branch A ($C_{12}C_{21} > 0$, `G-turn` + `G-sep`)**: Proposition 0 (hyperplane codimension & disjoint trigger stability), Lemma 1 (Stable Barrier Invariance at $W$), Corollary 1 (flow & Poincaré monotonicity), Lemma 2 (antichain duality $\preceq_\sigma \leftrightarrow \preceq_{-\sigma}$), Lemma 3 (2D quadrant-crossing obstruction $Q_{\mathrm{I}} \not\to Q_{\mathrm{III}}$).
   - **Branch B ($C_{12} = 0, C_{21} \neq 0$, `G-turn` + `G-cross`) & Branch C ($C_{12}=C_{21}=0$, `G-turn`)**: Lemma 4a (1D non-monotone-threshold direction lock, unique monotone relaxation from strictly stable states, partial-relaxation monotone-jump invariance, 1D $T=1$), Lemma 4b (simultaneous decoupled interleaving & unidirectional cascade invariance).
   - Explicit boundary counterexamples (`tests/test_audit_boundary_cases.py`) demonstrating necessity of strict initial stability (`P0-A`) and `G-cross` (`P0-B`), plus positive verification of 5-state non-monotone partial relaxation, `G-cross` interleaving, and simultaneous decoupled ties.
@@ -20,7 +20,7 @@
 - Honest scope statement (per Round 4 independent audit):
   - **Kernel-verified (Lean 4.36.0, 0 `sorry`, 0 `native_decide`, standard core axioms `[propext, Classical.choice, Quot.sound]` only)**: polymorphic `LinOrdCommRing K` order-ring library (`Basic.lean`), scaled weighted-reciprocal Lyapunov energy descent (`Lyapunov.lean`), 1D non-monotone Lemma 4a(1)–(4) (`Lemma4a_1D.lean`), 2D stable barrier invariance, antichain duality, quadrant-crossing obstruction, and stable-domain subtype `theorem1a_branchA_on_domain` deriving `hMono` directly from `hTrace` (`BranchA_2D.lean`), Branch B interleaving invariance & unified `theorem1a_universal_nogo` (`BranchBC_2D.lean`), and exact integer `decide` proofs for `T2b` ($T=5, Q=5, S$-period 5), `T2a` (original & symmetric-drive `[-130,+130]`), `T2c` ($T=3, Q=3$), `Q1`/`Q2` zero-event witnesses, and zero-margin rejection (`Witnesses.lean`).
   - **Analytical bridge**: mapping continuous piecewise-monotone driving protocols under `G-turn`/`G-sep`/`G-cross`/`D` to the finite elementary-trace abstraction (`JointTraceBranchA` / `SameSignRegime`) is proved analytically in S2.
-- Clean build & `#print axioms` log archived in [lean_build.log](file:///Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons/reports/lean_build.log) (16/16 jobs, 22 audited theorems).
+- Clean build & `#print axioms` log archived in [lean_build.log](../reports/lean_build.log) (16/16 jobs, 22 audited theorems).
 
 ## S4. Exact Rational Farkas/Gordan Certificate Bundles & Zero-Dependency Replay (`certificates/`)
 - Formal statement of Gordan's / Farkas' alternative for homogeneous strict linear systems: $\exists x \in \mathbb{R}^n,\, Ax > 0 \iff \neg \exists y \ge 0,\, \sum y_j = 1,\, A^T y = 0$.

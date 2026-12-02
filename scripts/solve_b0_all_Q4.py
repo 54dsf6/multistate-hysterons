@@ -19,7 +19,7 @@ from multiprocessing import Pool, cpu_count
 import sys
 from pathlib import Path
 
-PROJ = Path("/Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons")
+PROJ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJ / "scripts"))
 from solve_n2_avalanche_free import lp_feasible
 from verify_witness import verify_3state

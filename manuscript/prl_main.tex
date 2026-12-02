@@ -1,0 +1,159 @@
+\pdfoutput=1
+\documentclass[aps,prl,twocolumn,superscriptaddress,floatfix,10pt,longbibliography]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+
+\title{Geometric Constraints and Exact Subharmonic Period Selection in Coupled Ordered Multistate Hysterons}
+
+% TODO: Replace placeholder author, affiliation, and corresponding email before submission.
+\author{Authors}
+\affiliation{Department of Physics}
+
+\date{\today}
+
+\begin{abstract}
+Cyclic driving of frustrated solids and metamaterials can generate subharmonic memory repeating only after multiple cycles. We establish exact bounds on this behavior for linearly coupled ordered multistate hysterons under periodic scalar driving. Three unbiased ($b = 0$), symmetrically coupled ($C = C^T$) ordered three-state ferroelastic units under symmetric single-sweep driving admit precisely minimal periods $T \in \{1, 3, 5\}$ among robust avalanche-free orbits, excluding all even periods (including non-self-dual partner pairs). Explicit purely superelastic ($r_i > 0$) clusters realize both $T = 3$ and $T = 5$, whereas inversion-breaking biases permit $T = 2$. Conversely, a planar non-crossing theorem enforces $T = 1$ for two same-sign coupled units of arbitrary state multiplicity under generic switching and fixed deterministic terminating avalanches, and exact certification excludes avalanche-free single-sweep $T \ge 2$ at uniformly spaced $N = 2, q = 3$ under arbitrary real directed linear couplings, including nonreciprocal ones. Discrete clusters with couplings compatible with idealized two- and three-dimensional ferroelastic kernels realize the five-cycle, exhibiting testable strain, phase-fraction, and dissipation signatures.
+\end{abstract}
+
+\maketitle
+
+Cyclic mechanical, magnetic, and ferroelastic driving of disordered solids and architected metamaterials produces history-dependent responses ranging from return-point memory (RPM) to subharmonic ($T \ge 2$) limit cycles repeating only after multiple driving periods~\cite{Sethna1993,Keim2021,vanHecke2021,Paulsen2025}. Interacting binary ($q = 2$) hysteron networks obey sharp combinatorial bounds on multiperiodicity~\cite{Keim2021,Teunisse2025,Shohat2025,Muhaxheri2025,Meulblok2026,Paulsen2026}: under strictly symmetric pairwise coupling $C = C^T$, Meulblok and van Hecke~\cite{Meulblok2026} found that fundamental (avalanche-free) multiperiodic orbits require at least $N = 4$ binary units ($T_{\max} = 1$ at $N = 3$) and cap at $T_{\max} = 3$ at $N = 4$ ($62$ period-2 and $6$ period-3 classes).
+
+Ferroelastic nanodomains in martensites and strain glasses~\cite{Kartha1995,Shenoy1999,Puglisi2000,Vasseur2010}, multistable mechanical metamaterials~\cite{Yasuda2020}, and slit-snapping buckled beams~\cite{Fauli2026} may be idealized as \emph{ordered multistate} units under a suitable scalar projection: an austenitic parent phase ($s_i = 0$) mediates transitions between twin martensitic shear variants ($s_i = \pm 1$), forming a double-flag superelastic loop [Fig.~\ref{fig:model_nogo}(a)]. Lindeman and Nagel~\cite{Lindeman2025} asked how multistate hysterons differ from interacting binary networks---distinct from non-ordered four-state \emph{togglerons}~\cite{Meulblok2026}, finite-rate three-well dynamics~\cite{Lindeman2023}, or vectorial driving~\cite{Meulblok2026PRX}. Because $N = 2$ ordered three-state units already span $3^2 = 9$ configurations (exceeding $2^3 = 8$ for three binary units), how does ordered internal multistability reshape minimal unit thresholds and subharmonic period selection?
+
+Here we establish that three unbiased, symmetrically coupled ordered three-state units can repeat after five cycles yet never after two or four in the strict positive-margin avalanche-free single-sweep regime ($T \in \{1, 3, 5\}$), whereas two ordered multistate units remain trapped at $T = 1$ under generic same-sign interactions (even with deterministic terminating avalanches) and under arbitrary real directed couplings for uniformly spaced avalanche-free $q = 3$ sweeps [Fig.~\ref{fig:model_nogo}(c)]. Explicit purely superelastic $N = 3$ clusters realize $T = 3$ and $T = 5$, embed cleanly into six strictly symmetric binary units, and match idealized continuum-derived ferroelastic kernels.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_model_and_nogo.pdf}
+  \caption{(a)~Ordered three-state purely superelastic hysteron ($0 < r_i < f_i$) mediating martensitic variants $s_i = \pm 1$ via austenite $s_i = 0$. (b)~Two-dimensional quadrant-crossing obstruction (Theorem~2; Ref.~\cite{SM}, Lemma~S2.4) in difference coordinates $\Delta = (v_1 - u_1, -\sigma(v_2 - u_2))$: a single-unit flip cannot jump directly from Strict Quadrant~I ($u \ll_{-\sigma} v$) to Strict Quadrant~III [$P(v) \ll_{-\sigma} P(u)$] and is trapped in $Q_{\mathrm{II}}/Q_{\mathrm{IV}}$ by Lemma~S2.2. (c)~Fundamental (avalanche-free) period-existence map comparing strictly symmetric binary hysterons~\cite{Meulblok2026} (absorbing arbitrary biases) with ordered three-state hysterons: for $N = 3$ three-state rows, $C = C^T$, symmetric single sweep, and strict positive margin; the $N = 2$ three-state row covers arbitrary directed $C$ at uniform spacing under robust avalanche-free single sweeps. Proven allowed ($\checkmark$), proven forbidden ($\times$), and open ($?$; $T \ge 6$ aggregates unclassified finite periods $T \le 27$).}
+  \label{fig:model_nogo}
+\end{figure*}
+
+\textit{Model and coupling hierarchy.---}Consider $N$ ordered multistate hysterons with finite strictly increasing real state sets $S_i = \{v_{i,0} < \dots < v_{i,q_i-1}\} \subset \mathbb{R}$ ($q_i \ge 2$) and global state $s \in \mathcal{S} = \prod_{i=1}^N S_i$. Under a continuous piecewise-monotone periodic scalar drive $U(t)$ of duration $\tau$ [$U(0) = U(\tau)$], unit $i$ experiences the affine-linear local field
+\begin{equation}
+  h_i(U, s) = U + b_i + \sum_{j=1}^N C_{ij} s_j, \qquad C_{ii} = 0,
+  \label{eq:local_field}
+\end{equation}
+with quenched bias $b_i$ and pairwise interaction matrix $C$. We organize couplings into a three-tier hierarchy: \emph{strictly symmetric} ($C = C^T$), \emph{weighted reciprocal} ($DC = C^T D = J = J^T$ for positive diagonal $D = \diag(\alpha_1, \dots, \alpha_N)$, which properly contains $C = C^T$ and unlocks $T = 2$ at $N = 3$ for binary units~\cite{Shohat2025}; Ref.~\cite{SM}, Sec.~S5), and \emph{non-reciprocal} (no positive symmetrizer $D > 0$). Each adjacent link $(k, k+1)$ obeys strict hysteresis $d_{i,k} < a_{i,k}$ (without assuming threshold monotonicity), giving thresholds $U_i^{\uparrow}(s) = a_{i,k} - b_i - \sum_{j \neq i} C_{ij} s_j$ and $U_i^{\downarrow}(s) = d_{i,k-1} - b_i - \sum_{j \neq i} C_{ij} s_j$. Every weighted-reciprocal network possesses a scaled Lyapunov potential $\Phi(s; U)$ (End Matter) guaranteeing finite avalanche termination ($\le |\mathcal{S}| - 1$ steps) without self-loops.
+
+Our canonical ferroelastic three-state model takes $S_i = \{-1, 0, +1\}$ with inversion-symmetric local thresholds $d_{i,0} = -f_i$, $a_{i,0} = -r_i$, $d_{i,1} = +r_i$, and $a_{i,1} = +f_i$ ($-f_i < r_i < f_i$); here ``ordered three-state'' denotes three accessible ordered branches rather than simultaneous tristability at a fixed local field (in the \emph{purely superelastic} subclass $0 < r_i < f_i$, an isolated unit has zero residual strain at $h_i = 0$ and at most two coexisting equilibria at any fixed $h_i$ [Fig.~\ref{fig:model_nogo}(a)]). General avalanche dynamics use the symbolic one-sided field $W = (U^*, \mathrm{dir}) = U^* + \mathrm{dir}\cdot 0^+$ under a fixed deterministic, memoryless, terminating relaxation rule $\mathcal{R}(z, U^*, \mathrm{dir})$ [hypothesis~(D); Ref.~\cite{SM}, Sec.~S1]. \emph{Robust avalanche-free witnesses} additionally require strictly positive turning-point margins, strictly monotone interior unique triggers, and strict stability immediately after every single-unit flip (independent of $\mathcal{R}$).
+
+\textit{Exact period spectrum and superelastic $T = 5$ at $N = 3$.---}For $N = 3$ zero-bias ($b = 0$), strictly symmetric ($C = C^T$), ferroelastic three-state units under symmetric single-sweep driving $[-U_0, +U_0]$, state-field inversion $R(s) = -s$ maps the low-field stable set $\mathcal{L}$ bijectively onto the high-field stable set $\mathcal{H}$. Along any robust avalanche-free $P$-orbit $O \subseteq \mathcal{L}$ (while $F_\uparrow$ is in general a partial map on $\mathcal{L}$), inverting each unloading sweep $F_\uparrow(x) \to P(x)$ yields a robust loading sweep from $Q(x) := R(F_\uparrow(x))$ to $R(P(x))$, so $Q$ closes on $O \cup Q(O)$ with $P = Q^2$ (Ref.~\cite{SM}, Lemma~S5.1; cf.\ Ising spin-glass inversion equivariance~\cite{Deutsch2003,Deutsch2005}).
+
+\emph{Orbit-Parity Lemma.} Let $O \subseteq \mathcal{L}$ be a minimal $T$-periodic robust orbit of $P = Q^2$. Because $Q$ commutes with $P$ on $O \cup Q(O)$, $Q(O)$ is also a minimal $T$-periodic orbit of $P$. (i)~If $Q(O) = O$ (self-dual), then $Q|_O = P^j|_O$ for some integer $j$, giving $2j \equiv 1 \pmod T$ so $T$ is \emph{odd}. (ii)~If $T$ is \emph{even}, then $Q(O) \neq O$ is a disjoint partner $P$-orbit and $O \cup Q(O)$ forms a single $Q$-cycle of length $k = 2T$.
+
+Thus $\mathbb{Z}_2$ equivariance ($P = Q^2$) alone forbids only self-dual even-$T$ orbits, \emph{not} partner pairs (just as Swift and Wiesenfeld~\cite{Swift1984} suppress codimension-1 period doubling of symmetric limit cycles without globally forbidding non-symmetric even orbits). In the avalanche-free regime, an up-sweep performs only upward flips ($F_\uparrow(s_a) \ge s_a$), imposing
+\begin{equation}
+  s_a + s_b \le (0, 0, 0) \quad \text{coordinatewise}
+  \label{eq:qedge_law}
+\end{equation}
+on every feasible $Q$-edge $s_a \to s_b = -F_\uparrow(s_a)$. While $P = Q^2$ and Eq.~\eqref{eq:qedge_law} are necessary constraints, they do not analytically yield the full spectrum; no compact analytic proof excluding all partner-pair even cycles is yet known, so we resolve all cycle lengths $k \ge 3$ by exact computer-assisted rational certification (End Matter and Ref.~\cite{SM}, Sec.~S4).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_t2b_macro_hysteresis.pdf}
+  \caption{Exact macroscopic hysteresis observables of Eq.~\eqref{eq:t2b_witness}. (a)~Five-cycle dimensionless transformation strain $S(U) = \sum_{i=1}^3 s_i(U)$ (offset $\Delta S = 3.7$ per cycle; solid loading, dashed unloading) with signed branch-area integrals $\mathcal{A}_n$. (b)~Uniform-$U$ cycle-averaged austenite fraction $\langle f_A \rangle_n$ (left, teal) and signed branch area $\mathcal{A}_n$ (right, vermilion) over two super-periods (subharmonic DFT spectrum and biased $T = 2$ loops in Ref.~\cite{SM}, Fig.~S1).}
+  \label{fig:t2b_macro}
+\end{figure*}
+
+\emph{Theorem 1 (Exact Period Spectrum at $N = 3, b = 0$).} For $N = 3$ zero-bias ($b = 0$), strictly symmetric ($C = C^T$), ferroelastic three-state hysterons ($-f_i < r_i < f_i$) under symmetric single-sweep driving $[-U_0, +U_0]$ and strict positive-margin avalanche-free dynamics: (i)~every feasible canonical simple-$Q$-cycle prefix contains at most $7$ vertices [Fig.~\ref{fig:t3_spectrum}(a)], excluding all simple $Q$-cycles of length $k \ge 8$ (bounding canonical cycles, not arbitrary open transients); (ii)~the exact set of achievable minimal $Q$-periods is $\{1, 2, 3, 5\}$; and (iii)~consequently, the exact set of achievable minimal Poincar\'e periods is $T \in \{1, 3, 5\}$ [Fig.~\ref{fig:t3_spectrum}(b)]. All even periods ($T = 2, 4, 6, \dots$)---including partner pairs---are excluded in this model, and $T_{\max} = 5$ is exact (established by computer-assisted exact rational certification).
+
+The ceiling $T = 5$ is attained by a compact \emph{purely superelastic} ($r_i > 0$), zero-bias, strictly symmetric integer cluster on $U \in [-10, +10]$:
+\begin{align}
+  r &= (7, 1, 1), \qquad f = (10, 9, 4), \nonumber \\
+  (C_{12}, C_{13}, C_{23}) &= (-14, -13, -9),
+  \label{eq:t2b_witness}
+\end{align}
+initialized at $s^{(0)} = (1, -1, -1)$ ($16$ single-unit flips, zero avalanches, margins $(1, 2, 1)$; verified in exact rational arithmetic and Lean~4 kernel \texttt{decide}, Ref.~\cite{SM}, Secs.~S3 and~S5). Together with a Lean-verified purely superelastic $T = 3$ integer witness [$r = (1, 8, 9)$, $f = (29, 26, 18)$, $C_{\mathrm{off}} = (-32, -37, -41)$, $U \in [-97, +97]$, margins $(1, 1, 1)$; Ref.~\cite{SM}, Table~S3] and zero-event $Q = 1, 2$, the purely superelastic ($r_i > 0$) minimal period spectrum is likewise $T \in \{1, 3, 5\}$. At Eq.~\eqref{eq:t2b_witness}, all $7$ strictly stable low-field states enter the $T = 5$ orbit within $1$ cycle under one-sided semantics, though transient $(-1,-1,1)$ hits a zero-margin boundary at $U^* = -8$; thus strict positive-margin robustness is guaranteed for the $T = 5$ orbit and its saturation-reset paths, not uniformly for all transients (Ref.~\cite{SM}, Sec.~S5).
+
+Cycle-resolved observables all exhibit exact minimal period $5$ (prime $5$ guarantees minimal period whenever non-constant): low-field strain $S_{\mathrm{lo}} = (-1, -1, 0, -1, -1)$; uniform-$U$ (constant-$|dU/dt|$) cycle-averaged equal-volume austenite fraction $\langle f_A \rangle_n = (0.192, 0.450, 0.158, 0.375, 0.342)$ ($2.84\times$ contrast); and signed branch area $\mathcal{A}_n = \int_{-U_0}^{U_0}[S_\downarrow - S_\uparrow]\,dU = (13, 10, 5, 5, 1)$ ($13:1$ contrast), yielding sharp $f_0/5$ and $2f_0/5$ DFT peaks [Fig.~\ref{fig:t2b_macro}; Ref.~\cite{SM}, Fig.~S1(a)]. Because sub-cycles are open in state space, the discrete isothermal First Law separates $\mathcal{A}_n$, open-path work $W_n = \int_n U\,dS = (13, 0, 15, 5, 1)$, and irreversible hysteretic loss $Q_{\mathrm{diss},n} = \sum_{\text{flips}}(f_i - r_i)/2 = (6.0, 7.0, 7.0, 8.5, 5.5)$ ($1.55\times$ contrast), with $\Delta E_{\mathrm{int}}^{(n)} = W_n - Q_{\mathrm{diss},n}$; all three telescope to $34$ over the closed super-period (Ref.~\cite{SM}, Sec.~S7). A complementary ferroelastic $T = 3$ witness ($r_3 < 0$; Ref.~\cite{SM}, Sec.~S5) has constant $S_{\mathrm{lo}} \equiv -2$, hiding period $3$ until $\langle f_A \rangle_n$, $\mathcal{A}_n = W_n = (33, 26, 37)$, or $Q_{\mathrm{diss},n}$ is resolved.
+
+Equation~\eqref{eq:t2b_witness} surpasses the strictly symmetric binary $N = 4$ fundamental ceiling ($T_{\max} = 3$)~\cite{Meulblok2026} with $N = 3$ physical units, yet admits an \emph{exact} block-symmetric six-binary embedding via $s_i = x_i + y_i - 1$ (End Matter), establishing $T_{\max}^{\mathrm{bin}}(N = 6, C = C^T) \ge 5$ and separating physical unit count ($N$) from internal binary degrees of freedom ($2N$)~\cite{Lindeman2025}. Conversely, inversion-breaking biases permit $T = 2$: a ferroelastic witness with $b = (-50, -50, -70)$, $r = (10, -11, 20)$, $f = (50, 30, 30)$, and $C_{\mathrm{off}} = (-60, -80, -80)$ on $U \in [-130, +130]$ yields a robust $14$-event $T = 2$ orbit [Ref.~\cite{SM}, Fig.~S1(b)]. Because $\bar{b} = -170/3 \neq 0$ shifts the drive center and $(r, f, C, U_0)$ differ, this is existential; unrestricted-$b$ $T_{\max} \ge 5$ and zero-mean inhomogeneous bias ($\sum b_i = 0, b \neq 0$) remain open.
+
+\textit{Two-unit dimensional barrier.---}Why can $N = 2$ ordered multistate units not sustain $T \ge 2$ despite spanning $q_1 q_2 \ge 9$ states?
+
+\emph{Theorem 2 ($N = 2$ Same-Sign No-Go).} Consider $N = 2$ bilinearly coupled ordered multistate hysterons [Eq.~\eqref{eq:local_field}] with arbitrary finite ordered state sets $S_1, S_2$ ($q_1, q_2 \ge 2$), adjacent switching with strict link hysteresis $d_{i,k} < a_{i,k}$ (not necessarily monotone), and any fixed deterministic memoryless terminating relaxation rule~(D) under a continuous piecewise-monotone periodic scalar drive $U(t)$ inducing $P: \mathcal{S}_{\mathrm{stab}}(U(0)) \to \mathcal{S}_{\mathrm{stab}}(U(0))$. Under the generic turning-point and threshold-separation conditions (G-turn), (G-sep), and (G-cross) (End Matter; Ref.~\cite{SM}, Sec.~S2), assume (Branch~A) same-sign $C_{12}C_{21} > 0$, (Branch~B) unidirectional $C_{12} = 0, C_{21} \neq 0$ (or vice versa), or (Branch~C) decoupled $C_{12} = C_{21} = 0$. Then every periodic orbit of $P$ on $\mathcal{S}_{\mathrm{stab}}(U(0))$ has minimal period $T = 1$.
+
+Theorem~2 derives a planar non-crossing obstruction directly from discrete nearest-neighbor switching [Fig.~\ref{fig:model_nogo}(b); End Matter], providing a nonsmooth counterpart to planar monotone dynamical systems~\cite{deMottoni1981,Hale1983,Smith1986,Smith1986SIAM,Smith1995,Takac1992PAMS,Smith1998,Kulenovic2011,Dancer1991} that encompasses antiferromagnetic couplings beyond ferromagnetic no-passing~\cite{Middleton1992,Sethna1993,Deutsch2004,Lindeman2023Latch,Krasnoselskii1989,Visintin1994,Brokate1996} while remaining specific to ordered bilinear switching (unconstrained 2D gradient flows realize arbitrary admissible hysteresis graphs~\cite{Rachinskii2016}). Even under \emph{arbitrary real directed linear couplings, including nonreciprocal ones} ($C_{12}, C_{21} \in \mathbb{R}$), exact rational certification over $6{,}737$ linear systems (Ref.~\cite{SM}, Sec.~S4) proves that uniformly spaced $N = 2, q = 3$ units ($S_i = \{-1,0,+1\}$, general four-threshold) admit zero strict positive-margin avalanche-free single-sweep orbits of any period $T \in \{2, \dots, 9\}$ ($|\mathcal{S}| = 9$) [Fig.~\ref{fig:model_nogo}(c)].
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_elastic_kernel_realizability.pdf}
+  \caption{Compatibility with idealized ferroelastic elastic kernels. (a)~Angular lobes of the 2D square-to-rectangle Saint-Venant kernel $C(\mathbf{r})/A_0 = -\cos(4\theta)/r^2$ (blue antiferromagnetic, red ferromagnetic) with the $\mathbb{Z}^2$ cluster $\mathbf{r}_1=(0,0)$, $\mathbf{r}_2=(-4,1)$, $\mathbf{r}_3=(3,1)$ and exact rational ratios $(-161/4913, -7/250, -1/49)$. (b)~Feasible coupling-ratio slice $(C_{13}/C_{12}, C_{23}/C_{12})$ of the open polyhedral cone for the fixed $16$-event superelastic $T = 5$ orbit topology (colored by minimum margin relative to $|C_{12}|$), showing Eq.~\eqref{eq:t2b_witness} (star), the 2D Saint-Venant cluster (circle, $7.72\%$), and the 3D isotropic Eshelby ($\nu=1/3$) cluster (diamond, $4.96\%$).}
+  \label{fig:elastic_kernel}
+\end{figure*}
+
+\textit{Idealized elastic kernels and experimental signatures.---}Mapping continuum martensites onto Eq.~\eqref{eq:local_field} assumes an athermal quasistatic point-dipole approximation in an isotropic matrix (neglecting finite-size multipoles, elastic anisotropy, twin-boundary energy, and surrounding-domain screening) with equal dipole weights ($\alpha_1 = \alpha_2 = \alpha_3$, giving $C = C^T$) and weak-hysteresis thresholds ($|C_{12}|/f_i \sim 1.4$--$4.1$). In 2D square-to-rectangle ferroelasticity~\cite{Kartha1995,Shenoy1999}, Saint-Venant compatibility gives the far-field dipolar-quadrupolar coupling
+\begin{equation}
+  \begin{aligned}
+    C_{ij} &= -A_0 \frac{\cos(4\theta_{ij})}{r_{ij}^2} \\
+           &= -A_0 \frac{\Delta x_{ij}^4 - 6\Delta x_{ij}^2 \Delta y_{ij}^2 + \Delta y_{ij}^4}{(\Delta x_{ij}^2 + \Delta y_{ij}^2)^3},
+  \end{aligned}
+  \label{eq:st_venant}
+\end{equation}
+($A_0 > 0$), antiferromagnetic ($C_{ij} < 0$) inside the $\pm 22.5^\circ$ lobes along $[10]/[01]$ [Fig.~\ref{fig:elastic_kernel}(a)] and exact rational on $\mathbb{Z}^2$. Scanning $\mathbb{Z}^2$ triangles in $[-7,7]^2$ against the feasible cone of the fixed $16$-event superelastic $T = 5$ topology (Ref.~\cite{SM}, Sec.~S6) yields $38$ feasible configurations (counting permutations), led by
+\begin{equation}
+  \mathbf{r}_1 = (0, 0),\qquad \mathbf{r}_2 = (-4, 1),\qquad \mathbf{r}_3 = (3, 1),
+  \label{eq:lattice_coords}
+\end{equation}
+with exact rational ratios $(-161/4913, -7/250, -1/49)$ and $7.72\%\,|C_{12}|$ normalized margin (exact integer witness verified in exact rational arithmetic and Lean~4; Ref.~\cite{SM}, Secs.~S3 and~S5) [Fig.~\ref{fig:elastic_kernel}(a)--(b)]. Contracting the 3D isotropic Kelvin Green's tensor for pure-shear Eshelby dipoles at $\nu = 1/3$~\cite{Eshelby1957,Siems1968} similarly places $\mathbf{r}_1 = (0,0,0)$, $\mathbf{r}_2 = (2,-5,1)$, $\mathbf{r}_3 = (1,-9,-2)$ inside the same feasible region, certified rigorously over its exact irrational $r^{-3}$ couplings by $80$-bit exact-rational interval arithmetic ($\min(Ax)/|C_{12}| \ge 4.95\%$; Ref.~\cite{SM}, Sec.~S6). These establish compatibility of the discrete model with idealized elastic kernels rather than continuous-mechanics dynamics; architected mechanical metamaterials (potentially coupled multistate buckled beams~\cite{Fauli2026}, provided their switching thresholds realize Eq.~\eqref{eq:local_field}) offer a programmable testbed for equal coupling weights and tailored thresholds.
+
+Numerical Monte Carlo sweeps from fixed $s^{(0)} = (1,-1,-1)$ ($N_{\mathrm{trials}} = 2{,}000$ per point; Ref.~\cite{SM}, Sec.~S7, Table~S5, and Fig.~S1(c)) confirm strict positive-margin robustness of the $T = 5$ orbit: at $\sigma = 2\%$, observed survival exceeds $95\%$ under $10$-parameter symmetry-preserving disorder ($95.1\%$ integer / $96.8\%$ 2D lattice) and remains $76.2\%$ / $80.5\%$ under $23$ independent symmetry-breaking random variables (independent thresholds, nonreciprocal $C_{ij} \neq C_{ji}$, biases $b_i$, and endpoints).
+
+For controlled three-unit ordered-multistate metamaterials~\cite{Fauli2026} or isolated ferroelastic clusters, this yields three testable signatures: (i)~\emph{phase-fraction, branch-area, and dissipation readout}, where equal-volume austenite fraction $\langle f_A \rangle_n$ ($2.84\times$; texture-weighted in diffraction) and signed branch area $\mathcal{A}_n$ ($13:1$, after linear-elastic subtraction) expose $T = 5$ (and hidden $T = 3$), whereas discrete isothermal hysteretic loss $Q_{\mathrm{diss},n}$ shows $1.55\times$ contrast (real transient calorimetry also includes latent heat and heat transfer); (ii)~\emph{avalanche-free odd-parity selection}, strictly limited to $N = 3, b = 0, C = C^T$, symmetric single-sweep driving without avalanches under strict positive margin, where steady odd orbits lack $f_0/2$ while bias/drive offset permits $T = 2$ [Ref.~\cite{SM}, Fig.~S1(a)--(b)]; and (iii)~\emph{saturation reset and ensemble scaling}, where deterministic unique saturation from arbitrary initial states (sufficient $|U| > 37$ for Eq.~\eqref{eq:t2b_witness} and $|U| > 5.04 \times 10^6$ for the 2D lattice) ramps avalanche-free onto the $T = 5$ orbit and synchronizes identical clusters against $M^{-1/2}$ dephased RMS decay [Ref.~\cite{SM}, Secs.~S5, S7, and Fig.~S1(c)].
+
+\textit{Discussion.---}We have determined the exact odd-only period spectrum $T \in \{1, 3, 5\}$ for unbiased strictly symmetric three-unit ferroelastic (and purely superelastic) hysterons under strict positive-margin avalanche-free single-sweep driving, alongside a two-unit planar non-crossing theorem, an exact six-binary embedding, and discrete elastic-kernel compatibility. Open questions include finding an analytic proof of partner-pair even-period exclusion, settling zero-mean bias ($\sum b_i = 0, b \neq 0$) and avalanche-assisted even orbits at $b = 0$, and testing continuous three-well mechanics of coupled slit-snapping beams~\cite{Fauli2026,Muhaxheri2025}.
+
+% TODO (Author sign-off): Complete human-author verification of all proofs, certificates, and tables before submission.
+\textit{Data, code, and AI disclosure.---}Lean~4 modules, exact rational certificate archives ($85{,}135$ linear systems across three bundles), replay and negative-tamper scripts, disorder CSVs, and witnesses are provided with this submission as Supplemental Material ancillary files~\cite{SM} (a permanent public archival repository and DOI will be minted upon publication). \textit{AI-assisted research disclosure:} Large language model agents assisted in hypothesis exploration, counterexample searches, script and certificate-pipeline engineering, Lean~4 formalization, and manuscript drafting; independent executable verification checks and exact certificate replay underpin all proofs and tables, and the authors assume full responsibility for all content upon submission.
+
+\bibliography{references}
+
+\clearpage
+\onecolumngrid
+\begin{center}
+\textbf{\large End Matter}
+\end{center}
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig3_t3_full_spectrum.pdf}
+  \caption{Exact period-spectrum certification ($b = 0$, $N = 3$, $C = C^T$, symmetric single-sweep avalanche-free drive). (a)~Lossless $(Z_k \times S_3)$ canonical simple-cycle prefix tree showing extinction at $k = 8$ vertices (red floor marker denotes exact zero, not a plotted logarithm). (b)~Certified Poincar\'e period spectrum $T \in \{1, 3, 5\}$ (fixed-height existence indicator; $Q = 1, 2 \to P = 1$; $148$ and $26$ denote feasible canonical closed $Q$-path encodings, not probabilities or independent parameter regions). (c)~Five-state half-cycle $Q$-orbit ($Q = R \circ F_\uparrow$, $R = -I$; not a single full-cycle transition) of Eq.~\eqref{eq:t2b_witness} obeying $s_a + s_b \le (0, 0, 0)$ on every edge, with chronological up-sweep flip order marked.}
+  \label{fig:t3_spectrum}
+\end{figure}
+\twocolumngrid
+
+\textit{Appendix A: Weighted-reciprocal Lyapunov potential.---}For any weighted-reciprocal system ($DC = C^T D = J = J^T$, $\alpha_i > 0$) with arbitrary state spacings $\Delta v_{i,k} = v_{i,k+1} - v_{i,k} > 0$, define
+\begin{equation}
+  \begin{aligned}
+    \Phi(s; U) &= -\frac{1}{2}\sum_{i\neq j} J_{ij} s_i s_j \\
+               &\quad - \sum_i \alpha_i (U+b_i) s_i + \sum_i \alpha_i \Psi_i(s_i),
+  \end{aligned}
+  \label{eq:lyapunov}
+\end{equation}
+with $\Psi_i(v_{i,k+1}) - \Psi_i(v_{i,k}) = \Delta v_{i,k}(a_{i,k}+d_{i,k})/2$. Every enabled elementary flip at fixed $U$ lowers $\Phi$ by at least $\alpha_i \Delta v_{i,k}(a_{i,k}-d_{i,k})/2 > 0$ (strictly more at $U_\varepsilon = U^* + \mathrm{dir}\cdot\varepsilon$), guaranteeing finite avalanche termination ($\le |\mathcal{S}| - 1$ steps) without self-loops (Ref.~\cite{SM}, Secs.~S1 and~S3).
+
+\textit{Appendix B: Exact rational certification of Theorem~1.---}We exhaustively enumerated all simple $Q$-cycles of all lengths $k \ge 3$ (no artificial depth cap) by branching over all $804$ monotone half-sweep flip orderings in $\{-1,0,+1\}^3$ under a lossless $(Z_k \times S_3)$ canonical minimum-vertex reduction (with no $Z_2$ quotient on $\mathcal{L}$) and exact incremental LP pruning [Fig.~\ref{fig:t3_spectrum}(a)--(b)]. Every one of the $60{,}971$ unique linear inequality systems encountered was certified in exact rational arithmetic---$20{,}013$ integer primal witnesses ($Ax > 0$), $22{,}627$ rational Farkas/Gordan duals ($y \ge 0$, $\sum y_j = 1$, $A^T y = 0$), and $18{,}331$ opposite-row contradictions---and independently replayed from scratch by a zero-dependency standard-library verifier, with all $804$ half-sweep encodings cross-checked by scalar basis evaluation (Ref.~\cite{SM}, Sec.~S4).
+
+\textit{Appendix C: Exact six-binary strictly symmetric embedding.---}Setting $s_i = x_i + y_i - 1$ ($i \in \{1,2,3\}$) with legal bit pairs $(x_i,y_i) \in \{(0,0),(1,0),(1,1)\}$, zero intra-pair coupling, block-symmetric inter-pair coupling $K_{(i,\alpha),(j,\beta)} = C_{ij}$ ($i \neq j$), and thresholds $a_{x,i} = -r_i + \sum_{j \neq i} C_{ij}$, $d_{x,i} = -f_i + \sum_{j \neq i} C_{ij}$, $a_{y,i} = f_i + \sum_{j \neq i} C_{ij}$, $d_{y,i} = r_i + \sum_{j \neq i} C_{ij}$ embeds Eq.~\eqref{eq:t2b_witness} \emph{identically} into a six-binary strictly symmetric network ($16$ single-bit flips, $0$ avalanches, $T = 5$; Ref.~\cite{SM}, Sec.~S5). Because $r_i > 0$, illegal $(0,1)$ pairs cannot stabilize at any field (this does not automatically extend to $r_i < 0$ or arbitrary avalanches). Under the respective avalanche-free, uniform-spacing, and coupling conditions of Fig.~\ref{fig:model_nogo}(c), packing four binary bits into $N = 2$ ordered three-state units suppresses multiperiodicity completely ($T_{\max} = 1$ vs.\ $3$), whereas packing six binary bits into $N = 3$ unbiased superelastic units selectively realizes $T \in \{1, 3, 5\}$. Since $f_A = \frac{1}{3}\sum_i (x_i - y_i)$ is linear on legal states, abstract $S(U)$ or $f_A(U)$ time series alone cannot rule out all six-binary networks; distinguishing physical implementations relies on structural probes resolving a single element's parent crystal phase or direct physical element counting.
+
+\textit{Appendix D: Proof sketch of Theorem~2 and Lean~4 scope.---}The generic hypotheses are: (G-turn)~no turning point coincides with a switching threshold; (G-sep)~pairwise distinct legal thresholds in Branch~A; and (G-cross)~disjoint threshold sets $\Theta_1 \cap \Theta_2 = \emptyset$ in Branch~B (Branch~C allows simultaneous triggers). In Branch~A, $\sigma = \sgn(C_{12}) = \sgn(C_{21})$ defines dual orders $\preceq_\sigma$ and $u \ll_{-\sigma} v \iff u_1 < v_1 \wedge \sigma u_2 > \sigma v_2$. Any state $y$ strictly stable at $W$ acts as a \emph{Stable Barrier} (Ref.~\cite{SM}, Lemma~S2.2) preventing enabled flips from crossing $y$ in $\preceq_\sigma$. Under (G-sep), $P$ is $\preceq_\sigma$-monotone, so any periodic orbit is a $\ll_{-\sigma}$-chain; reversing $u \ll_{-\sigma} v$ (Quadrant~I) to $P(v) \ll_{-\sigma} P(u)$ (Quadrant~III) is impossible because a single-unit flip cannot jump directly from Quadrant~I to~III [Fig.~\ref{fig:model_nogo}(b)] and is trapped in $Q_{\mathrm{II}}/Q_{\mathrm{IV}}$ by Lemma~S2.2 (Lemma~S2.4; comparison with global~(O+) in Ref.~\cite{SM}, Sec.~S2). Branches~B and~C follow from a 1D non-monotone partial-relaxation invariance lemma (Lemma~S2.5). The finite-trace and order-theoretic core of Theorem~2 (including a stable-domain subtype theorem), Lyapunov descent, and all eight three-state integer witnesses are verified in Lean~4.36.0 ($24$ audited theorems, zero \texttt{sorry}, standard core axioms), while the continuous-drive bridge is proved analytically (Ref.~\cite{SM}, Secs.~S2 and~S3).
+
+\end{document}

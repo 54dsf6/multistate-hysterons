@@ -10,7 +10,7 @@ from itertools import product
 import sys
 from pathlib import Path
 
-PROJ = Path("/Users/taoxuchen/.gemini/antigravity/scratch/multistate-hysterons")
+PROJ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJ / "scripts"))
 from solve_n2_avalanche_free import (
     lp_feasible, build_base_rows, gen_up_paths, gen_dn_paths, add_sweep_rows
