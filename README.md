@@ -11,10 +11,10 @@ Open-source code, interactive web visualizers, exact rational certificate archiv
 ## Interactive Web Explorer (Zero-Dependency)
 
 Open [`docs/index.html`](docs/index.html) directly in any browser (or enable **GitHub Pages → Source: `main` / `/docs`** to host it live at `https://54dsf6.github.io/multistate-hysterons/`) for a four-tab interactive walkthrough:
-1. **Single Switch (`r > 0` Superelastic vs. `r < 0` Ferroelastic)** — drag the local field $h$ and watch the physical elastic blade and double-flag hysteresis loop respond live.
-2. **Exact 3-Unit $T = 5$ Step-by-Step Simulator (`T2b`)** — step through all 5 cycles and 16 exact avalanche-free flips with live local fields $h_i = U + \sum_{j \neq i} C_{ij} s_j$ and loop trajectories.
-3. **Why $N = 2$ Is Locked to $T = 1$ (Theorem 2)** — interactive 2D quadrant-crossing obstruction diagram.
-4. **Why $N = 3, b = 0, C = C^T$ Selects Odd Periods $\{1, 3, 5\}$ (Theorem 1)** — $P = Q^2$ orbit parity vs. Farkas/Gordan certificate exclusion of paired even orbits.
+1. **Single Switch ($`r > 0`$ Superelastic vs. $`r < 0`$ Ferroelastic)** — drag the local field $`h`$ and watch the physical elastic blade and double-flag hysteresis loop respond live.
+2. **Exact 3-Unit $`T = 5`$ Step-by-Step Simulator (`T2b`)** — step through all 5 cycles and 16 exact avalanche-free flips with live local fields $`h_i = U + \sum_{j \neq i} C_{ij} s_j`$ and loop trajectories.
+3. **Why $`N = 2`$ Is Locked to $`T = 1`$ (Theorem 2)** — interactive 2D quadrant-crossing obstruction diagram.
+4. **Why $`N = 3, b = 0, C = C^T`$ Selects Odd Periods $`\{1, 3, 5\}`$ (Theorem 1)** — $`P = Q^2`$ orbit parity vs. Farkas/Gordan certificate exclusion of paired even orbits.
 
 ## 1. Repository Structure
 
@@ -68,7 +68,7 @@ cd lean
 lake build
 lake env lean CheckAxioms.lean
 ```
-*Scope boundary*: Lean 4 verifies the finite-trace / order-theoretic core of Theorem 2 (including the stable-domain subtype theorem), weighted-reciprocal Lyapunov energy descent, and kernel `decide` traces of all 8 three-state integer witnesses. The continuous-drive bridge to finite traces is proved analytically in Supplemental Material Sec. S2, and the complete $N=3, b=0$ period spectrum (Theorem 1) is established by computer-assisted exact rational certification (Sec. S4).
+*Scope boundary*: Lean 4 verifies the finite-trace / order-theoretic core of Theorem 2 (including the stable-domain subtype theorem), weighted-reciprocal Lyapunov energy descent, and kernel `decide` traces of all 8 three-state integer witnesses. The continuous-drive bridge to finite traces is proved analytically in Supplemental Material Sec. S2, and the complete $`N = 3, b = 0`$ period spectrum (Theorem 1) is established by computer-assisted exact rational certification (Sec. S4).
 
 ### D. Figures, LaTeX Compilation & Official APS Length Audit
 ```bash
